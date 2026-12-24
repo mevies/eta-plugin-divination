@@ -1,0 +1,171 @@
+# `eta-plugin-divination` —— 六爻京房纳甲与紫微斗数排盘插件
+
+> **100% 确定性算法排盘 · 零心算干支幻觉 · 交互式盘面渲染 · Eta 每日运势自动化**
+
+`eta-plugin-divination`（插件标识：`divination`）是专为 **Eta**（兼容 Agent Plugin Spec `1.0.0`、Claude Code / Cursor 插件规范）构建的独立排盘与命理自动化插件。
+
+本插件将传统历法与术数中最易产生大模型心算幻觉的环节——**真太阳时校正（均时差 Equation of Time + 地理经度时差 + 早晚子时切分）、精确节气四柱、京房纳甲六十四卦装卦（世应/六亲/六神/伏神/旬空/月破/暗动/进退神/回头生克）以及紫微斗数十二宫安星与本命/大限/流年/流月/流日/流时四化叠宫**——全部交由纯本地确定性引擎计算，离线可运行，所有生辰与历史卦例仅保存在本机 `${PLUGIN_DATA}`。
+
+---
+
+## 核心特性
+
+- **双引擎 100% 确定性计算**：
+  - **六爻京房纳甲**：支持 Web Crypto 三枚铜钱加密随机仿真（严格 `1:3:3:1` 概率分布）、线下手摇输入（`6/7/8/9`）、报数起卦与传统时间起卦；完整对标《卜筮正宗》八宫世应、浑天甲子与伏神表，预计算全部生克神煞标签。
+  - **紫微斗数（基于 `iztro` 增强）**：支持公历/农历与闰月三种分界策略，自动抽取目标运限「命迁财官三方四正」「四化叠宫引动链（含自化/飞冲/双禄/叠忌预警）」及经典格局命中检测。
+- **单文件零依赖分发**：MCP Server 已预打包为标准 ESM 单文件 `dist/server.mjs`，无需在插件目录手动执行 `npm install`，只要机器装有 Node.js（>= 20）即可开箱即用。
+- **原生交互式盘面（对齐 Eta `DESIGN.md`）**：
+  - **对话内即席交互（`show_widget`）**：输出 `< 30KB` 直角网格、深浅色自适应交互盘面——紫微盘支持一键切换「本命 / 大限 / 流年 / 流日」叠宫并点击任意宫位高亮三方四正；六爻盘支持本变卦并列、伏神折叠与单爻生克速查。
+  - **定时任务静态站点（`publish_artifact`）**：通过 `artifactHtmlPath` 一键写出无外链、禁 `localStorage` 沙盒兼容的独立 `index.html`。
+- **内置解盘规程与专属顾问模板**：
+  - `skills/liuyao-reading/SKILL.md`：京房纳甲五步断法与工具调用规程；
+  - `skills/ziwei-reading/SKILL.md`：三合格局与四化叠宫解盘规程；
+  - `agents/diviner.md`：**「玄枢 · 命理与卜筮顾问」** 角色模板（恪守古法、理性克制、反迷信恐吓、给出具体可执行建议）。
+
+---
+
+## 一、安装与本机挂载启用
+
+Eta 会每 2 秒自动扫描 `<etaDataDir>/plugins/` 目录下的插件（默认用户目录为 `~/.eta/plugins/`）。将本仓库软链接（或目录联接 / 复制）到 `~/.eta/plugins/divination` 即可热加载生效：
+
+### Windows（PowerShell —— 推荐使用 Junction，无需管理员权限）
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.eta\plugins" | Out-Null
+New-Item -ItemType Junction -Path "$HOME\.eta\plugins\divination" -Target "E:\work\eta-plugin-divination"
+```
+
+> 若在 Windows CMD 中执行：
+> ```bat
+> mkdir "%USERPROFILE%\.eta\plugins" 2>nul
+> mklink /J "%USERPROFILE%\.eta\plugins\divination" "E:\work\eta-plugin-divination"
+> ```
+
+### macOS / Linux（Bash / Zsh）
+
+```bash
+mkdir -p ~/.eta/plugins
+ln -s /path/to/eta-plugin-divination ~/.eta/plugins/divination
+```
+
+### 在 Eta 界面中开启与授权
+
+1. 打开 Eta **设置 -> 插件（Settings -> Plugins）**，在列表中找到 `divination` 并启用（确认无任何错误/警告报告）。
+2. 在配置表单中填写默认生辰与经度（详见下表）。
+3. **授权使用范围**：
+   - 为日常聊天使用的 Agent（如从插件模板导入创建的 **「玄枢 · 命理与卜筮顾问」**）勾选开启 `divination` 插件；
+   - **定时自动化（Automations / Routines）双路径支持**：
+     - **方式一（群组协同 / 任务委派，零额外配置）**：在 Routine 创建页绑定一个包含「玄枢」的命理群组，Captain 定时通过 `assign_in_group` / `dispatch_task` 唤醒已开启 `divination` 插件的「玄枢」执行排盘、发布 Artifact 并回报；
+     - **方式二（Captain 直连 MCP 工具）**：若你使用的 Eta 版本支持为 Captain 开启插件（或在本机 `~/.eta/eta.sqlite` 的 `agent_plugin` 表中为 Captain 绑定 `divination`），Captain 可在独立 Routine 目录内直接通过 `import { ziwei_chart, liuyao_cast } from "mcp:divination"` 执行排盘、`publish_artifact`、`report` 与 `handoff`。
+
+> **可选运行时切换**：`mcp.json` 默认使用 `node` 启动 `${PLUGIN_ROOT}/dist/server.mjs`。若目标机器仅安装了 `bun` 而未安装 `node`，可将 `mcp.json` 中的 `"command": "node"` 与 `plugin.json` 中 `requires` 的 `"node"` 改为 `"bun"`。
+
+---
+
+## 二、7 项可视化配置说明
+
+在 Eta **设置 -> 插件 -> divination** 页面自动渲染以下 7 个配置字段，并通过环境变量注入 MCP Server（未显式指定 `profileId` 档案时作为 `"self"` 的默认回退生辰）：
+
+| 配置键（`plugin.json`） | 注入环境变量 | 类型 | 默认值 | 说明与填写示例 |
+| :--- | :--- | :--- | :--- | :--- |
+| `default_birth_date` | `DIVINATION_DEFAULT_BIRTH_DATE` | `string` | *空* | 默认出生日期（公历 `YYYY-MM-DD`），例如 `1995-08-16`。用作未建档时的默认命主（`self`）。 |
+| `default_birth_time` | `DIVINATION_DEFAULT_BIRTH_TIME` | `string` | *空* | 默认出生钟表时间（24 小时制 `HH:MM`），例如 `14:35`。结合经度自动校正真太阳时。 |
+| `default_gender` | `DIVINATION_DEFAULT_GENDER` | `select` | `"male"` | 默认性别：`male`（男 / 乾造）或 `female`（女 / 坤造），用于紫微斗数阴阳男女顺逆起大限。 |
+| `default_longitude` | `DIVINATION_DEFAULT_LONGITUDE` | `number` | `120` | 默认出生地地理经度（东经为正，范围 `-180` ~ `180`）。东八区基准为 `120`（常见城市：北京 `116.4`、上海 `121.5`、广州 `113.3`、深圳 `114.1`、成都 `104.1`、西安 `108.9`、乌鲁木齐 `87.6`）。 |
+| `use_true_solar_time` | `DIVINATION_USE_TRUE_SOLAR_TIME` | `boolean` | `true` | 是否启用真太阳时排盘。开启后同时叠加「经度地方平太阳时修正」与「Spencer/NOAA 天文均时差（Equation of Time）」校正出生时间。 |
+| `zi_hour_mode` | `DIVINATION_ZI_HOUR_MODE` | `select` | `"split"` | 早晚子时（`23:00–00:00`）切分规则：`split`（区分早晚子时，`23:00–23:59` 日柱归当日、时柱取晚子时，推荐）或 `next_day`（`23:00` 起统一归入次日早子时）。 |
+| `ziwei_algorithm` | `DIVINATION_ZIWEI_ALGORITHM` | `select` | `"default"` | 紫微斗数安星与四化流派：`default`（三合通用通行版）或 `zhongzhou`（中州派安星设定）。 |
+
+---
+
+## 三、MCP 工具一览与日常对话示例
+
+插件注册了 4 个确定性 MCP 工具（在 Eta 会话中前缀自动折叠为 `divination`）：
+
+1. `liuyao_cast`：六爻起卦与京房纳甲排盘（支持 `coin_random` / `manual_lines` / `numbers` / `datetime` 4 种模式）。
+2. `ziwei_chart`：紫微斗数本命与大限/流年/流月/流日/流时排盘及三方四正、四化引动聚焦提取。
+3. `divination_profiles`：多人物生辰档案原子管理（`list` / `upsert` / `get` / `delete`，保存在 `${PLUGIN_DATA}/profiles.json`）。
+4. `divination_history`：历史起卦与推运记录检索及事后应验反馈回写（`list` / `get` / `record_feedback`，保存在 `${PLUGIN_DATA}/history.jsonl`）。
+
+### 日常对话提问示例
+
+- **即席铜钱摇卦**：
+  > 「帮我摇一卦六爻，测下周三与客户的新季度续约谈判能否顺利达成，需要注意什么？」
+- **线下手摇铜钱装卦**：
+  > 「我刚用三枚铜钱手摇了六次，从初爻到上爻分别是 7、9、8、6、7、8，测近期跳槽去新团队的发展前景，请排盘详断。」
+- **紫微本命与流年/流日看盘**：
+  > 「排一下我的紫微斗数命盘和今日流日运势，看看今天三方四正有哪些四化引动。」
+- **多人物档案管理**：
+  > 「帮我把伴侣的生辰存为档案 `partner`：公历 1996-11-03 09:20，女，出生地成都（东经 104.1），然后排一下她今年的流年事业运。」
+- **历史卦例复盘反馈**：
+  > 「上周测客户续约那一卦应验了，今天下午已经顺利签完合同，帮我记录一下应验反馈。」
+
+---
+
+## 四、每日与每月自动化配置（Eta Automations / Routines）
+
+Eta 的定时 Routine（Prompt 模式）由 **Captain** 在独立目录 `<dataDir>/routines/<routineId>/` 下自动执行。确保已在插件设置中对 **Captain** 授权启用 `divination` 后，可在 Eta **Automations（自动化）** 页面直接新建以下两条定时任务：
+
+### 模板 A：「每日晨间紫微流日 + 日家六爻早报」
+
+- **建议触发周期**：每天早上 `08:00`（时区 `Asia/Shanghai`）
+- **Routine Brief（可直接复制粘贴）**：
+
+```markdown
+每天早上为我生成今日紫微斗数流日运势与日家六爻行动参考：
+1. 先读取上一次运行的 handoff 笔记（如有），了解昨日关注焦点。
+2. 调用 divination 插件的 ziwei_chart（profileId="self", scope="daily", artifactHtmlPath 传当前 Routine 工作目录下的绝对路径 path.resolve("./chart-ziwei/index.html")）排今日流日盘。
+3. 调用 liuyao_cast（question="今日日运与行事宜忌（日家卦）", method="coin_random", artifactHtmlPath 传当前 Routine 工作目录下的绝对路径 path.resolve("./chart-liuyao/index.html")）摇今日日家卦。
+4. 调用 publish_artifact 分别发布紫微流日交互盘（path="chart-ziwei"）与六爻纳甲盘（path="chart-liuyao"）。
+5. 严格依据盘面已标注的四化引动链与六爻用神/动变生克（严禁自行臆测干支），调用 report 输出精炼早报：
+   - 【今日总基调】一句话概括流日命迁线与本变卦象契合点；
+   - 【今日宜做（顺势）】1-2 条具体可执行建议（如沟通、签约、攻坚、收纳）；
+   - 【今日避坑（防微）】1-2 条需留意的时段或人际/财务摩擦点；
+   - 【关键时辰提醒】结合旬空填实/冲起或流日四化对应的重点时辰。
+6. 调用 handoff 记录今日卦名、动爻、流日四化重点及待次日观察的事项，然后结束运行。
+```
+
+### 模板 B：「节气/月初流月运势详批」
+
+- **建议触发周期**：每月 `1` 日早上 `08:30`（或每逢立春、惊蛰、清明等节气交节日运行，时区 `Asia/Shanghai`）
+- **Routine Brief（可直接复制粘贴）**：
+
+```markdown
+每月初为我生成本月紫微斗数流月运势详批与月运六爻行动规划：
+1. 先读取上一次运行的 handoff 笔记（如有），回顾上月关注重点与待复盘事项。
+2. 调用 divination 插件的 ziwei_chart（profileId="self", scope="monthly", artifactHtmlPath 传当前 Routine 工作目录下的绝对路径 path.resolve("./chart-ziwei-monthly/index.html")）排本月流月盘，聚焦整月流月命宫、迁移宫、财帛宫、官禄宫三方四正与四化叠宫引动。
+3. 调用 liuyao_cast（question="本月整体运势与核心行事节奏（月家卦）", method="coin_random", artifactHtmlPath 传当前 Routine 工作目录下的绝对路径 path.resolve("./chart-liuyao-monthly/index.html")）起本月月运卦。
+4. 调用 publish_artifact 分别发布本月紫微流月交互命盘（path="chart-ziwei-monthly"）与本月六爻纳甲盘（path="chart-liuyao-monthly"）。
+5. 严格依据确定性盘面标注的四化叠宫、格局预警与六爻世应用神动变（严禁自行心算干支星曜，严禁迷信恐吓），调用 report 输出结构化月度运势详批：
+   - 【本月主轴基调】概括流月命迁财官叠本命/大限宫位的核心主题与月运卦象总纲；
+   - 【事业与协作节奏】本月适合主攻的业务方向、沟通策略与贵人/助力方位；
+   - 【财务与资源配置】收支弹性评估、预算风控点与避坑提示；
+   - 【关键周次与节律节点】结合卦中旬空出空、月建生扶或流月四化落宫给出的重点推进时间窗口。
+6. 调用 handoff 记录本月流月命宫落位、流月四化链路、月运卦名及下月初待对照复盘的重点事项，然后结束运行。
+```
+
+---
+
+## 五、本地开发与测试验证
+
+如需修改源码并重新打包单文件 `dist/server.mjs`：
+
+```bash
+# 安装开发依赖
+bun install
+
+# TypeScript 严格类型检查
+bun run typecheck
+
+# 运行全量单元测试与无 node_modules 隔离目录 MCP stdio 烟雾测试
+bun test
+
+# 重新构建单文件 ESM MCP Server
+bun run build
+```
+
+### 数据持久化目录说明
+
+- Eta 运行时自动将 `PLUGIN_DATA` 指向 `<etaDataDir>/plugins/data/divination/`（独立于插件代码目录，插件升级或重装时数据完整保留）：
+  - `profiles.json`：多人物生辰档案（原子临时文件替换写入）；
+  - `history.jsonl`：历次起卦、运限排盘记录与事后应验反馈。
