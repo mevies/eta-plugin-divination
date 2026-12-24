@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build & temp artifacts (NOTE: dist/server.mjs is tracked on purpose for zero-install Git URL loading)
+dist/*
+!dist/server.mjs
+*.tsbuildinfo
+
+# Local runtime & OS files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+.tmp/

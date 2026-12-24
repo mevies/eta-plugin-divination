@@ -1,0 +1,23 @@
+{
+  "name": "eta-plugin-divination",
+  "version": "0.1.0",
+  "description": "Deterministic LiuYao (Jingfang Najia) & ZiWei DouShu MCP plugin for Eta",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "build": "bun build src/server.ts --outfile dist/server.mjs --target node --format esm"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.11.0",
+    "iztro": "^2.5.3",
+    "lunar-javascript": "^1.7.7",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.5",
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2"
+  }
+}

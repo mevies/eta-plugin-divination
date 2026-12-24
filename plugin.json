@@ -1,0 +1,111 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "divination",
+  "version": "0.1.0",
+  "description": "确定性六爻京房纳甲与紫微斗数排盘插件，支持真太阳时、多人物档案、交互式命盘与每日运势自动化。",
+  "keywords": [
+    "liuyao",
+    "ziwei",
+    "iching",
+    "astrology",
+    "automation"
+  ],
+  "extensions": {
+    "tech.0xfe.eta": {
+      "requires": [
+        "node"
+      ],
+      "config": {
+        "default_birth_date": {
+          "type": "string",
+          "title": "默认出生日期（公历）",
+          "description": "格式 YYYY-MM-DD，例如 1995-08-16。用作未指定人物档案时的默认命主（self）。",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "required": false
+        },
+        "default_birth_time": {
+          "type": "string",
+          "title": "默认出生时间（24小时制）",
+          "description": "格式 HH:MM，例如 14:35。结合出生地经度自动换算真太阳时时辰。",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+          "required": false
+        },
+        "default_gender": {
+          "type": "select",
+          "title": "默认性别",
+          "description": "用于紫微斗数阴阳男女顺逆起大限。",
+          "options": [
+            {
+              "value": "male",
+              "label": "男（乾造）"
+            },
+            {
+              "value": "female",
+              "label": "女（坤造）"
+            }
+          ],
+          "default": "male"
+        },
+        "default_longitude": {
+          "type": "number",
+          "title": "默认出生地经度（东经为正）",
+          "description": "用于真太阳时校正。东八区标准经线为 120（如北京 116.4，上海 121.5，成都 104.1，乌鲁木齐 87.6）。",
+          "min": -180,
+          "max": 180,
+          "default": 120
+        },
+        "use_true_solar_time": {
+          "type": "boolean",
+          "title": "启用真太阳时排盘",
+          "description": "开启后按出生地经度与当日均时差（Equation of Time）校正出生钟表时间。",
+          "default": true
+        },
+        "zi_hour_mode": {
+          "type": "select",
+          "title": "早晚子时切分方式（23:00–00:00）",
+          "description": "分早晚子时：23:00-23:59 日柱算当天、时柱算子时；子正换日：23:00 起直接算次日早子时。",
+          "options": [
+            {
+              "value": "split",
+              "label": "区分早晚子时（23:00 仍归当日，推荐）"
+            },
+            {
+              "value": "next_day",
+              "label": "23:00 统一归入次日子时"
+            }
+          ],
+          "default": "split"
+        },
+        "ziwei_algorithm": {
+          "type": "select",
+          "title": "紫微斗数安星流派",
+          "description": "对应 iztro 的安星与四化表设定（默认中州/三合通用派系）。",
+          "options": [
+            {
+              "value": "default",
+              "label": "三合通用（通行版）"
+            },
+            {
+              "value": "zhongzhou",
+              "label": "中州派安星设定"
+            }
+          ],
+          "default": "default"
+        }
+      },
+      "mcp": {
+        "divination": {
+          "env": {
+            "DIVINATION_DEFAULT_BIRTH_DATE": "default_birth_date",
+            "DIVINATION_DEFAULT_BIRTH_TIME": "default_birth_time",
+            "DIVINATION_DEFAULT_GENDER": "default_gender",
+            "DIVINATION_DEFAULT_LONGITUDE": "default_longitude",
+            "DIVINATION_USE_TRUE_SOLAR_TIME": "use_true_solar_time",
+            "DIVINATION_ZI_HOUR_MODE": "zi_hour_mode",
+            "DIVINATION_ZIWEI_ALGORITHM": "ziwei_algorithm"
+          }
+        }
+      }
+    }
+  }
+}
