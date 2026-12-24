@@ -1,0 +1,605 @@
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { Server } from "@modelcontextprotocol/sdk/server/index.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import {
+  CallToolRequestSchema,
+  ListToolsRequestSchema,
+  type Tool,
+} from "@modelcontextprotocol/sdk/types.js";
+import { z } from "zod";
+import { loadPluginConfig } from "./config";
+import { castLiuyaoChart } from "./engines/liuyao";
+import { buildZiweiChart } from "./engines/ziwei";
+import { renderLiuyaoArtifactHtml, renderLiuyaoWidgetHtml } from "./render/liuyao-html";
+import { renderLiuyaoPlainText, renderZiweiPlainText } from "./render/text-summary";
+import { renderZiweiArtifactHtml, renderZiweiWidgetHtml } from "./render/ziwei-html";
+import { writeTextFileAtomic } from "./store/atomic";
+import {
+  appendHistoryRecord,
+  getHistoryRecord,
+  listHistoryRecords,
+  recordHistoryFeedback,
+} from "./store/history";
+import {
+  deleteProfile,
+  getProfile,
+  listProfiles,
+  resolveProfileOrConfigFallback,
+  upsertProfile,
+} from "./store/profiles";
+import type {
+  DivinationPluginConfig,
+  LiuyaoToolOutput,
+  ZiweiBirthInput,
+  ZiweiToolOutput,
+} from "./types";
+
+const LiuyaoCastArgsSchema = z.object({
+  question: z.string().min(1, "question 不能为空"),
+  method: z
+    .enum(["coin_random", "manual_lines", "numbers", "datetime"])
+    .default("coin_random"),
+  lines: z.array(z.number().int().min(6).max(9)).length(6).optional(),
+  numbers: z.array(z.number().int().positive()).min(2).max(3).optional(),
+  castTime: z.string().optional(),
+  longitude: z.number().min(-180).max(180).optional(),
+  saveHistory: z.boolean().default(true),
+  artifactHtmlPath: z.string().optional(),
+});
+
+const ZiweiBirthArgsSchema = z.object({
+  name: z.string().optional(),
+  calendarType: z.enum(["solar", "lunar"]).optional(),
+  solarDate: z.string().optional(),
+  lunarDate: z.string().optional(),
+  isLeapMonth: z.boolean().optional(),
+  leapMonthMode: z.enum(["split_mid", "current", "next_month"]).optional(),
+  time: z.string(),
+  gender: z.enum(["male", "female"]),
+  longitude: z.number().min(-180).max(180).optional(),
+});
+
+const ZiweiChartArgsSchema = z.object({
+  profileId: z.string().default("self"),
+  birth: ZiweiBirthArgsSchema.optional(),
+  targetDate: z.string().optional(),
+  scope: z.enum(["natal", "yearly", "monthly", "daily", "hourly"]).default("daily"),
+  saveHistory: z.boolean().default(false),
+  artifactHtmlPath: z.string().optional(),
+});
+
+const DivinationProfilesArgsSchema = z.object({
+  action: z.enum(["list", "upsert", "get", "delete"]),
+  id: z.string().optional(),
+  name: z.string().optional(),
+  calendarType: z.enum(["solar", "lunar"]).optional(),
+  solarDate: z.string().optional(),
+  lunarDate: z.string().optional(),
+  isLeapMonth: z.boolean().optional(),
+  leapMonthMode: z.enum(["split_mid", "current", "next_month"]).optional(),
+  time: z.string().optional(),
+  gender: z.enum(["male", "female"]).optional(),
+  longitude: z.number().min(-180).max(180).optional(),
+  city: z.string().optional(),
+  notes: z.string().optional(),
+});
+
+const DivinationHistoryArgsSchema = z.object({
+  action: z.enum(["list", "get", "record_feedback"]),
+  recordId: z.string().optional(),
+  type: z.enum(["liuyao", "ziwei"]).optional(),
+  profileId: z.string().optional(),
+  query: z.string().optional(),
+  startDate: z.string().optional(),
+  endDate: z.string().optional(),
+  limit: z.number().int().min(1).max(200).default(20),
+  includePayload: z.boolean().default(false),
+  feedback: z.string().optional(),
+  outcome: z.enum(["accurate", "partial", "inaccurate", "pending"]).optional(),
+});
+
+export const DIVINATION_TOOLS: readonly Tool[] = [
+  {
+    name: "liuyao_cast",
+    title: "六爻起卦与京房纳甲排盘",
+    description:
+      "100% 确定性六爻京房纳甲排盘工具（支持三枚铜钱加密随机 coin_random、指定六爻 manual_lines、报数 numbers、时间起卦 datetime）。返回四柱节气旬空、本变卦八宫世应、浑天甲子六亲六神伏神、月破暗动回头生克标签、纯文本盘面与 <30KB show_widget HTML 片段，并可直写独立 Artifact HTML。",
+    inputSchema: {
+      type: "object",
+      properties: {
+        question: { type: "string", description: "所测事项（例如：今日日运与行事宜忌（日家卦））" },
+        method: {
+          type: "string",
+          enum: ["coin_random", "manual_lines", "numbers", "datetime"],
+          default: "coin_random",
+          description: "起卦方式：coin_random(默认三枚铜钱1:3:3:1) | manual_lines | numbers | datetime",
+        },
+        lines: {
+          type: "array",
+          items: { type: "integer", minimum: 6, maximum: 9 },
+          minItems: 6,
+          maxItems: 6,
+          description: "method='manual_lines' 时必填：初爻至上爻 6 个数值（6=老阴,7=少阳,8=少阴,9=老阳）",
+        },
+        numbers: {
+          type: "array",
+          items: { type: "integer", minimum: 1 },
+          minItems: 2,
+          maxItems: 3,
+          description: "method='numbers' 时必填：2 或 3 个正整数",
+        },
+        castTime: {
+          type: "string",
+          description: "起卦时间（ISO 8601 或 YYYY-MM-DD HH:MM[:SS]，默认当前系统时间）",
+        },
+        longitude: {
+          type: "number",
+          minimum: -180,
+          maximum: 180,
+          description: "可选起卦地经度（东经为正，不传则使用插件默认经度）",
+        },
+        saveHistory: {
+          type: "boolean",
+          default: true,
+          description: "是否自动写入 PLUGIN_DATA/history.jsonl（默认 true）",
+        },
+        artifactHtmlPath: {
+          type: "string",
+          description: "可选路径（如 './artifact/index.html'）：直接把独立无外链交互式 HTML 写入该路径供 publish_artifact 发布",
+        },
+      },
+      required: ["question"],
+    },
+  },
+  {
+    name: "ziwei_chart",
+    title: "紫微斗数本命与运限排盘",
+    description:
+      "100% 确定性紫微斗数排盘与运限聚焦工具（支持真太阳时校正、早晚子时切分、闰月容错、本命/大限/流年/流月/流日/流时四化叠宫与三方四正提取）。优先使用临时 birth 参数，否则读取 profileId 档案或插件默认生辰配置。",
+    inputSchema: {
+      type: "object",
+      properties: {
+        profileId: {
+          type: "string",
+          default: "self",
+          description: "已保存的人物档案 ID（默认 'self'；未建档时回退读取插件默认生辰配置）",
+        },
+        birth: {
+          type: "object",
+          description: "临时排盘生辰参数（传入时优先级高于 profileId）",
+          properties: {
+            name: { type: "string", description: "命主姓名或称谓" },
+            calendarType: { type: "string", enum: ["solar", "lunar"], default: "solar" },
+            solarDate: { type: "string", description: "公历出生日期 YYYY-MM-DD" },
+            lunarDate: { type: "string", description: "农历出生日期 YYYY-MM-DD" },
+            isLeapMonth: { type: "boolean", description: "农历出生月是否为闰月" },
+            leapMonthMode: { type: "string", enum: ["split_mid", "current", "next_month"] },
+            time: { type: "string", description: "24小时制出生时间 HH:MM" },
+            gender: { type: "string", enum: ["male", "female"] },
+            longitude: { type: "number", minimum: -180, maximum: 180 },
+          },
+          required: ["time", "gender"],
+        },
+        targetDate: {
+          type: "string",
+          description: "运限目标日期/时间（YYYY-MM-DD 或 YYYY-MM-DD HH:MM，默认当前系统时间）",
+        },
+        scope: {
+          type: "string",
+          enum: ["natal", "yearly", "monthly", "daily", "hourly"],
+          default: "daily",
+          description: "聚焦提取的运限层级",
+        },
+        saveHistory: {
+          type: "boolean",
+          default: false,
+          description: "是否将本次紫微推运记录写入 history.jsonl（默认 false）",
+        },
+        artifactHtmlPath: {
+          type: "string",
+          description: "可选路径（如 './chart-ziwei/index.html'）：直接写出完整交互式十二宫独立 HTML",
+        },
+      },
+    },
+  },
+  {
+    name: "divination_profiles",
+    title: "生辰档案管理",
+    description:
+      "管理持久化在 PLUGIN_DATA/profiles.json 中的多人物生辰档案（如 'self'、家人、朋友），支持 list / upsert / get / delete 原子读写操作。",
+    inputSchema: {
+      type: "object",
+      properties: {
+        action: { type: "string", enum: ["list", "upsert", "get", "delete"], description: "操作类型" },
+        id: { type: "string", description: "档案唯一标识（默认 'self'）" },
+        name: { type: "string", description: "档案显示名称" },
+        calendarType: { type: "string", enum: ["solar", "lunar"] },
+        solarDate: { type: "string", description: "公历出生日期 YYYY-MM-DD" },
+        lunarDate: { type: "string", description: "农历出生日期 YYYY-MM-DD" },
+        isLeapMonth: { type: "boolean" },
+        leapMonthMode: { type: "string", enum: ["split_mid", "current", "next_month"] },
+        time: { type: "string", description: "出生时间 HH:MM（upsert 时必填）" },
+        gender: { type: "string", enum: ["male", "female"], description: "性别（upsert 时必填）" },
+        longitude: { type: "number", minimum: -180, maximum: 180 },
+        city: { type: "string" },
+        notes: { type: "string" },
+      },
+      required: ["action"],
+    },
+  },
+  {
+    name: "divination_history",
+    title: "历史卦例查询与应验反馈",
+    description:
+      "查询 PLUGIN_DATA/history.jsonl 中的历史六爻卦例与紫微推运记录，或对指定 recordId 记录事后实际应验结果（record_feedback）。",
+    inputSchema: {
+      type: "object",
+      properties: {
+        action: { type: "string", enum: ["list", "get", "record_feedback"], description: "操作类型" },
+        recordId: { type: "string", description: "get 或 record_feedback 时的目标记录 ID" },
+        type: { type: "string", enum: ["liuyao", "ziwei"] },
+        profileId: { type: "string" },
+        query: { type: "string", description: "关键词检索（匹配占问、卦名摘要或应验反馈）" },
+        startDate: { type: "string", description: "起始日期 YYYY-MM-DD" },
+        endDate: { type: "string", description: "结束日期 YYYY-MM-DD" },
+        limit: { type: "integer", minimum: 1, maximum: 200, default: 20 },
+        includePayload: { type: "boolean", default: false },
+        feedback: { type: "string", description: "record_feedback 时的应验反馈内容" },
+        outcome: { type: "string", enum: ["accurate", "partial", "inaccurate", "pending"] },
+      },
+      required: ["action"],
+    },
+  },
+];
+
+function jsonResult(data: unknown) {
+  return {
+    content: [
+      {
+        type: "text" as const,
+        text: JSON.stringify(data, null, 2),
+      },
+    ],
+  };
+}
+
+function errorResult(err: unknown) {
+  let message: string;
+  if (err instanceof z.ZodError) {
+    message = err.issues.map((i) => `${i.path.join(".") || "input"}: ${i.message}`).join("; ");
+  } else if (err instanceof Error) {
+    message = err.message;
+  } else {
+    message = String(err);
+  }
+  return {
+    isError: true as const,
+    content: [
+      {
+        type: "text" as const,
+        text: JSON.stringify({ error: message }, null, 2),
+      },
+    ],
+  };
+}
+
+function writeArtifactHtmlIfRequested(
+  artifactHtmlPath: string | undefined,
+  html: string,
+): string | undefined {
+  const trimmed = artifactHtmlPath?.trim();
+  if (!trimmed) return undefined;
+  const resolvedPath = resolve(process.cwd(), trimmed);
+  writeTextFileAtomic(resolvedPath, html);
+  return resolvedPath;
+}
+
+export async function dispatchDivinationToolCall(
+  toolName: string,
+  rawArgs: unknown,
+  cfg: DivinationPluginConfig,
+) {
+  switch (toolName) {
+    case "liuyao_cast": {
+      const args = LiuyaoCastArgsSchema.parse(rawArgs ?? {});
+      const chart = castLiuyaoChart({
+        question: args.question,
+        method: args.method,
+        lines: args.lines,
+        numbers: args.numbers,
+        castTime: args.castTime,
+        longitude: args.longitude ?? cfg.defaultLongitude,
+        useTrueSolarTime: cfg.useTrueSolarTime,
+        ziHourMode: cfg.ziHourMode,
+      });
+
+      const plainTextBoard = renderLiuyaoPlainText(chart);
+      const widgetHtml = renderLiuyaoWidgetHtml(chart);
+      const artifactWrittenTo = args.artifactHtmlPath
+        ? writeArtifactHtmlIfRequested(args.artifactHtmlPath, renderLiuyaoArtifactHtml(chart))
+        : undefined;
+
+      let recordId: string | undefined;
+      if (args.saveHistory !== false) {
+        const summary = chart.changedHexagram
+          ? `${chart.primaryHexagram.fullName} 之 ${chart.changedHexagram.fullName}（动爻:${chart.movingPositions.join(",")}）`
+          : `${chart.primaryHexagram.fullName}（六静卦）`;
+        const rec = appendHistoryRecord(
+          {
+            type: "liuyao",
+            question: chart.question,
+            summary,
+            payload: chart,
+          },
+          { dataDir: cfg.pluginDataDir },
+        );
+        recordId = rec.recordId;
+      }
+
+      const output: LiuyaoToolOutput = {
+        ...(recordId ? { recordId } : {}),
+        ...chart,
+        plainTextBoard,
+        widgetHtml,
+        ...(artifactWrittenTo ? { artifactWrittenTo } : {}),
+      };
+      return jsonResult(output);
+    }
+
+    case "ziwei_chart": {
+      const args = ZiweiChartArgsSchema.parse(rawArgs ?? {});
+      let resolvedBirth: ZiweiBirthInput;
+      let usedProfileId: string | undefined;
+
+      if (args.birth) {
+        resolvedBirth = {
+          name: args.birth.name,
+          calendarType: args.birth.calendarType ?? "solar",
+          solarDate: args.birth.solarDate,
+          lunarDate: args.birth.lunarDate,
+          isLeapMonth: args.birth.isLeapMonth,
+          leapMonthMode: args.birth.leapMonthMode,
+          time: args.birth.time,
+          gender: args.birth.gender,
+          longitude: args.birth.longitude ?? cfg.defaultLongitude,
+          useTrueSolarTime: cfg.useTrueSolarTime,
+          ziHourMode: cfg.ziHourMode,
+          algorithm: cfg.ziweiAlgorithm,
+        };
+      } else {
+        const targetProfileId = args.profileId?.trim() || "self";
+        const profile = resolveProfileOrConfigFallback(targetProfileId, cfg);
+        if (!profile) {
+          throw new Error(
+            `未找到人物档案 "${targetProfileId}"，且插件尚未配置默认生辰（default_birth_date / default_birth_time）。请先调用 divination_profiles 创建档案，或在 ziwei_chart 中直接传入 birth 参数。`,
+          );
+        }
+        usedProfileId = profile.id;
+        resolvedBirth = {
+          name: profile.name,
+          calendarType: profile.calendarType ?? "solar",
+          solarDate: profile.solarDate,
+          lunarDate: profile.lunarDate,
+          isLeapMonth: profile.isLeapMonth,
+          leapMonthMode: profile.leapMonthMode,
+          time: profile.time,
+          gender: profile.gender,
+          longitude: profile.longitude ?? cfg.defaultLongitude,
+          useTrueSolarTime: cfg.useTrueSolarTime,
+          ziHourMode: cfg.ziHourMode,
+          algorithm: cfg.ziweiAlgorithm,
+        };
+      }
+
+      const chart = buildZiweiChart({
+        birth: resolvedBirth,
+        targetDate: args.targetDate,
+        scope: args.scope,
+      });
+
+      const plainTextBoard = renderZiweiPlainText(chart);
+      const widgetHtml = renderZiweiWidgetHtml(chart);
+      const artifactWrittenTo = args.artifactHtmlPath
+        ? writeArtifactHtmlIfRequested(args.artifactHtmlPath, renderZiweiArtifactHtml(chart))
+        : undefined;
+
+      let recordId: string | undefined;
+      if (args.saveHistory) {
+        const rec = appendHistoryRecord(
+          {
+            type: "ziwei",
+            ...(usedProfileId ? { profileId: usedProfileId } : {}),
+            summary: `${chart.astrolabeMeta.name} · ${chart.transit.targetSolarDate} ${chart.focusSummary.surrounded.scopeLabel}`,
+            payload: chart,
+          },
+          { dataDir: cfg.pluginDataDir },
+        );
+        recordId = rec.recordId;
+      }
+
+      const output: ZiweiToolOutput = {
+        ...(recordId ? { recordId } : {}),
+        ...chart,
+        plainTextBoard,
+        widgetHtml,
+        ...(artifactWrittenTo ? { artifactWrittenTo } : {}),
+      };
+      return jsonResult(output);
+    }
+
+    case "divination_profiles": {
+      const args = DivinationProfilesArgsSchema.parse(rawArgs ?? {});
+      const opts = { dataDir: cfg.pluginDataDir };
+
+      switch (args.action) {
+        case "list": {
+          const profiles = listProfiles(opts);
+          return jsonResult({ count: profiles.length, profiles });
+        }
+        case "get": {
+          const targetId = args.id?.trim() || "self";
+          const profile = getProfile(targetId, opts);
+          if (!profile) {
+            return jsonResult({ found: false, id: targetId, profile: null });
+          }
+          return jsonResult({ found: true, id: targetId, profile });
+        }
+        case "upsert": {
+          if (!args.time) {
+            throw new Error("upsert 档案时必须提供出生时间 time（格式 HH:MM）。");
+          }
+          if (!args.gender) {
+            throw new Error("upsert 档案时必须提供性别 gender（'male' 或 'female'）。");
+          }
+          const profile = upsertProfile(
+            {
+              id: args.id,
+              name: args.name,
+              calendarType: args.calendarType,
+              solarDate: args.solarDate,
+              lunarDate: args.lunarDate,
+              isLeapMonth: args.isLeapMonth,
+              leapMonthMode: args.leapMonthMode,
+              time: args.time,
+              gender: args.gender,
+              longitude: args.longitude,
+              city: args.city,
+              notes: args.notes,
+            },
+            opts,
+          );
+          return jsonResult({ saved: true, profile });
+        }
+        case "delete": {
+          const targetId = args.id?.trim();
+          if (!targetId) {
+            throw new Error("delete 档案时必须显式提供 id。");
+          }
+          const res = deleteProfile(targetId, opts);
+          return jsonResult(res);
+        }
+      }
+      break;
+    }
+
+    case "divination_history": {
+      const args = DivinationHistoryArgsSchema.parse(rawArgs ?? {});
+      const opts = { dataDir: cfg.pluginDataDir };
+
+      switch (args.action) {
+        case "list": {
+          const records = listHistoryRecords(
+            {
+              type: args.type,
+              profileId: args.profileId,
+              query: args.query,
+              startDate: args.startDate,
+              endDate: args.endDate,
+              limit: args.limit,
+              includePayload: args.includePayload,
+            },
+            opts,
+          );
+          return jsonResult({ count: records.length, records });
+        }
+        case "get": {
+          if (!args.recordId?.trim()) {
+            throw new Error("get 历史记录时必须提供 recordId。");
+          }
+          const record = getHistoryRecord(args.recordId, opts);
+          if (!record) {
+            return jsonResult({ found: false, recordId: args.recordId, record: null });
+          }
+          return jsonResult({ found: true, recordId: record.recordId, record });
+        }
+        case "record_feedback": {
+          if (!args.recordId?.trim()) {
+            throw new Error("record_feedback 时必须提供 recordId。");
+          }
+          if (!args.feedback?.trim()) {
+            throw new Error("record_feedback 时必须提供非空的 feedback 内容。");
+          }
+          const updated = recordHistoryFeedback(
+            {
+              recordId: args.recordId,
+              content: args.feedback,
+              outcome: args.outcome,
+            },
+            opts,
+          );
+          return jsonResult({
+            updated: true,
+            recordId: updated.recordId,
+            feedback: updated.feedback,
+          });
+        }
+      }
+      break;
+    }
+  }
+
+  throw new Error(`Unknown tool: "${toolName}"`);
+}
+
+/**
+ * Create a configured MCP server instance registering the 4 frozen divination tools.
+ */
+export function createDivinationMcpServer(
+  envOverride?: Record<string, string | undefined>,
+): Server {
+  const server = new Server(
+    {
+      name: "divination",
+      version: "0.1.0",
+    },
+    {
+      capabilities: {
+        tools: {},
+      },
+    },
+  );
+
+  const getRuntimeConfig = (): DivinationPluginConfig =>
+    loadPluginConfig(envOverride ?? process.env);
+
+  server.setRequestHandler(ListToolsRequestSchema, async () => {
+    return { tools: [...DIVINATION_TOOLS] };
+  });
+
+  server.setRequestHandler(CallToolRequestSchema, async (request) => {
+    try {
+      const cfg = getRuntimeConfig();
+      return await dispatchDivinationToolCall(
+        request.params.name,
+        request.params.arguments,
+        cfg,
+      );
+    } catch (err) {
+      return errorResult(err);
+    }
+  });
+
+  return server;
+}
+
+export async function startStdioServer(): Promise<void> {
+  const server = createDivinationMcpServer();
+  const transport = new StdioServerTransport();
+  await server.connect(transport);
+}
+
+const isDirectEntry =
+  typeof process !== "undefined" &&
+  Array.isArray(process.argv) &&
+  Boolean(process.argv[1]) &&
+  import.meta.url === pathToFileURL(resolve(process.argv[1]!)).href;
+
+if (isDirectEntry) {
+  startStdioServer().catch((err) => {
+    process.stderr.write(
+      `[eta-plugin-divination] fatal error starting MCP server: ${err instanceof Error ? err.stack || err.message : String(err)}\n`,
+    );
+    process.exit(1);
+  });
+}

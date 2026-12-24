@@ -1,0 +1,317 @@
+import { describe, expect, test } from "bun:test";
+import { spawn } from "node:child_process";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+
+interface JsonRpcResponse {
+  jsonrpc: "2.0";
+  id: number | string;
+  result?: any;
+  error?: { code: number; message: string; data?: unknown };
+}
+
+class RawStdioJsonRpcClient {
+  private proc;
+  private buffer = "";
+  private pending = new Map<
+    number,
+    { resolve: (res: JsonRpcResponse) => void; reject: (err: Error) => void }
+  >();
+  private nextId = 1;
+  public stderrText = "";
+
+  constructor(opts: { cwd: string; scriptPath: string; env: NodeJS.ProcessEnv }) {
+    this.proc = spawn("node", [opts.scriptPath], {
+      cwd: opts.cwd,
+      env: opts.env,
+      stdio: ["pipe", "pipe", "pipe"],
+    });
+
+    this.proc.stdout.setEncoding("utf8");
+    this.proc.stdout.on("data", (chunk: string) => {
+      this.buffer += chunk;
+      while (true) {
+        const nl = this.buffer.indexOf("\n");
+        if (nl === -1) break;
+        const line = this.buffer.slice(0, nl).replace(/\r$/, "").trim();
+        this.buffer = this.buffer.slice(nl + 1);
+        if (!line) continue;
+        const msg = JSON.parse(line) as JsonRpcResponse;
+        if (msg.id !== undefined && typeof msg.id === "number") {
+          const waiter = this.pending.get(msg.id);
+          if (waiter) {
+            this.pending.delete(msg.id);
+            waiter.resolve(msg);
+          }
+        }
+      }
+    });
+
+    this.proc.stderr.setEncoding("utf8");
+    this.proc.stderr.on("data", (chunk: string) => {
+      this.stderrText += chunk;
+    });
+
+    this.proc.on("exit", (code, signal) => {
+      for (const [, waiter] of this.pending) {
+        waiter.reject(
+          new Error(
+            `MCP server exited unexpectedly (code=${code}, signal=${signal}). stderr=${this.stderrText}`,
+          ),
+        );
+      }
+      this.pending.clear();
+    });
+  }
+
+  request(method: string, params?: Record<string, unknown>, timeoutMs = 15000): Promise<JsonRpcResponse> {
+    const id = this.nextId++;
+    const payload = JSON.stringify({ jsonrpc: "2.0", id, method, ...(params ? { params } : {}) });
+    return new Promise((resolveReq, rejectReq) => {
+      const timer = setTimeout(() => {
+        this.pending.delete(id);
+        rejectReq(new Error(`JSON-RPC timeout on ${method} (id=${id}). stderr=${this.stderrText}`));
+      }, timeoutMs);
+      this.pending.set(id, {
+        resolve: (res) => {
+          clearTimeout(timer);
+          resolveReq(res);
+        },
+        reject: (err) => {
+          clearTimeout(timer);
+          rejectReq(err);
+        },
+      });
+      this.proc.stdin.write(`${payload}\n`);
+    });
+  }
+
+  notify(method: string, params?: Record<string, unknown>): void {
+    const payload = JSON.stringify({ jsonrpc: "2.0", method, ...(params ? { params } : {}) });
+    this.proc.stdin.write(`${payload}\n`);
+  }
+
+  async close(): Promise<void> {
+    return new Promise((res) => {
+      if (this.proc.exitCode !== null) {
+        res();
+        return;
+      }
+      const killTimer = setTimeout(() => {
+        this.proc.kill();
+      }, 1500);
+      this.proc.once("exit", () => {
+        clearTimeout(killTimer);
+        res();
+      });
+      this.proc.stdin.end();
+    });
+  }
+}
+
+describe("Standalone single-file dist/server.mjs MCP stdio JSON-RPC smoke test (zero node_modules)", () => {
+  test("node dist/server.mjs runs from isolated temp dir without node_modules and passes MCP handshake + all 4 tools + artifactHtmlPath writes", async () => {
+    const repoRoot = resolve(import.meta.dir, "..");
+    const bundleSrc = join(repoRoot, "dist", "server.mjs");
+    expect(existsSync(bundleSrc)).toBe(true);
+
+    // Create an isolated temp directory OUTSIDE the repo tree so Node cannot resolve any parent node_modules
+    const isolatedBase = mkdtempSync(join(tmpdir(), "eta-div-isolated-mcp-"));
+    const pluginDir = join(isolatedBase, "plugin");
+    const dataDir = join(isolatedBase, "plugin-data");
+    const workCwd = join(isolatedBase, "routine-cwd");
+
+    mkdirSync(join(pluginDir, "dist"), { recursive: true });
+    mkdirSync(dataDir, { recursive: true });
+    mkdirSync(workCwd, { recursive: true });
+
+    // Copy ONLY plugin.json, mcp.json, and dist/server.mjs
+    copyFileSync(join(repoRoot, "plugin.json"), join(pluginDir, "plugin.json"));
+    copyFileSync(join(repoRoot, "mcp.json"), join(pluginDir, "mcp.json"));
+    copyFileSync(bundleSrc, join(pluginDir, "dist", "server.mjs"));
+
+    expect(readdirSync(pluginDir).sort()).toEqual(["dist", "mcp.json", "plugin.json"]);
+    expect(existsSync(join(pluginDir, "node_modules"))).toBe(false);
+    expect(existsSync(join(isolatedBase, "node_modules"))).toBe(false);
+
+    const client = new RawStdioJsonRpcClient({
+      cwd: workCwd,
+      scriptPath: join(pluginDir, "dist", "server.mjs"),
+      env: {
+        ...process.env,
+        PLUGIN_ROOT: pluginDir,
+        PLUGIN_DATA: dataDir,
+        DIVINATION_DEFAULT_LONGITUDE: "104.1",
+        DIVINATION_USE_TRUE_SOLAR_TIME: "true",
+        DIVINATION_ZI_HOUR_MODE: "split",
+        DIVINATION_ZIWEI_ALGORITHM: "default",
+      },
+    });
+
+    try {
+      // 1. MCP Handshake: initialize + notifications/initialized + tools/list
+      const initRes = await client.request("initialize", {
+        protocolVersion: "2024-11-05",
+        capabilities: {},
+        clientInfo: { name: "eta-smoke-tester", version: "1.0.0" },
+      });
+      expect(initRes.error).toBeUndefined();
+      expect(initRes.result?.serverInfo?.name).toBe("divination");
+
+      client.notify("notifications/initialized");
+
+      const listRes = await client.request("tools/list");
+      expect(listRes.error).toBeUndefined();
+      const toolNames = (listRes.result?.tools ?? []).map((t: { name: string }) => t.name);
+      expect(toolNames).toEqual([
+        "liuyao_cast",
+        "ziwei_chart",
+        "divination_profiles",
+        "divination_history",
+      ]);
+
+      // 2. Tool 3: divination_profiles (upsert self + family, list, get, delete)
+      const upsertSelfRes = await client.request("tools/call", {
+        name: "divination_profiles",
+        arguments: {
+          action: "upsert",
+          id: "self",
+          name: "测试命主",
+          calendarType: "solar",
+          solarDate: "1995-08-16",
+          time: "14:35",
+          gender: "male",
+          longitude: 104.1,
+          city: "成都",
+        },
+      });
+      expect(upsertSelfRes.result?.isError).toBeUndefined();
+      const upsertSelfJson = JSON.parse(upsertSelfRes.result.content[0].text);
+      expect(upsertSelfJson.saved).toBe(true);
+      expect(upsertSelfJson.profile.id).toBe("self");
+
+      await client.request("tools/call", {
+        name: "divination_profiles",
+        arguments: {
+          action: "upsert",
+          id: "partner",
+          name: "合作伙伴",
+          solarDate: "1993-11-08",
+          time: "08:20",
+          gender: "female",
+          longitude: 121.5,
+        },
+      });
+
+      const listProfilesRes = await client.request("tools/call", {
+        name: "divination_profiles",
+        arguments: { action: "list" },
+      });
+      const listProfilesJson = JSON.parse(listProfilesRes.result.content[0].text);
+      expect(listProfilesJson.count).toBe(2);
+      expect(listProfilesJson.profiles.map((p: { id: string }) => p.id)).toEqual(["self", "partner"]);
+
+      const getPartnerRes = await client.request("tools/call", {
+        name: "divination_profiles",
+        arguments: { action: "get", id: "partner" },
+      });
+      expect(JSON.parse(getPartnerRes.result.content[0].text).found).toBe(true);
+
+      const delPartnerRes = await client.request("tools/call", {
+        name: "divination_profiles",
+        arguments: { action: "delete", id: "partner" },
+      });
+      expect(JSON.parse(delPartnerRes.result.content[0].text).deleted).toBe(true);
+
+      // 3. Tool 2: ziwei_chart (reads saved "self" profile + writes standalone artifactHtmlPath)
+      const zwRes = await client.request("tools/call", {
+        name: "ziwei_chart",
+        arguments: {
+          profileId: "self",
+          targetDate: "2026-03-15 10:30",
+          scope: "daily",
+          artifactHtmlPath: "./chart-ziwei/index.html",
+        },
+      });
+      expect(zwRes.result?.isError).toBeUndefined();
+      const zwJson = JSON.parse(zwRes.result.content[0].text);
+      expect(zwJson.astrolabeMeta.name).toBe("测试命主");
+      expect(zwJson.palaces.length).toBe(12);
+      expect(Buffer.byteLength(zwJson.widgetHtml, "utf8")).toBeLessThan(30 * 1024);
+
+      const zwArtifactPath = join(workCwd, "chart-ziwei", "index.html");
+      expect(existsSync(zwArtifactPath)).toBe(true);
+      const zwArtifactHtml = readFileSync(zwArtifactPath, "utf8");
+      expect(zwArtifactHtml).toContain("<!doctype html>");
+      expect(zwArtifactHtml).not.toMatch(/localStorage|indexedDB|https?:\/\//i);
+
+      // 4. Tool 1: liuyao_cast (saves history + writes standalone artifactHtmlPath)
+      const lyRes = await client.request("tools/call", {
+        name: "liuyao_cast",
+        arguments: {
+          question: "今日日运与行事宜忌（日家卦）",
+          method: "coin_random",
+          castTime: "2026-03-15 08:00:00",
+          saveHistory: true,
+          artifactHtmlPath: "./chart-liuyao/index.html",
+        },
+      });
+      expect(lyRes.result?.isError).toBeUndefined();
+      const lyJson = JSON.parse(lyRes.result.content[0].text);
+      expect(lyJson.recordId).toMatch(/^ly_/);
+      expect(lyJson.lines.length).toBe(6);
+      expect(Buffer.byteLength(lyJson.widgetHtml, "utf8")).toBeLessThan(30 * 1024);
+
+      const lyArtifactPath = join(workCwd, "chart-liuyao", "index.html");
+      expect(existsSync(lyArtifactPath)).toBe(true);
+      const lyArtifactHtml = readFileSync(lyArtifactPath, "utf8");
+      expect(lyArtifactHtml).toContain("<!doctype html>");
+      expect(lyArtifactHtml).not.toMatch(/localStorage|indexedDB|https?:\/\//i);
+
+      // 5. Tool 4: divination_history (list, record_feedback, get)
+      const histListRes = await client.request("tools/call", {
+        name: "divination_history",
+        arguments: { action: "list", query: "日家卦" },
+      });
+      const histListJson = JSON.parse(histListRes.result.content[0].text);
+      expect(histListJson.count).toBe(1);
+      expect(histListJson.records[0].recordId).toBe(lyJson.recordId);
+
+      const fbRes = await client.request("tools/call", {
+        name: "divination_history",
+        arguments: {
+          action: "record_feedback",
+          recordId: lyJson.recordId,
+          feedback: "当日午后沟通顺畅，应验准确。",
+          outcome: "accurate",
+        },
+      });
+      expect(fbRes.result?.isError).toBeUndefined();
+      expect(JSON.parse(fbRes.result.content[0].text).updated).toBe(true);
+
+      const histGetRes = await client.request("tools/call", {
+        name: "divination_history",
+        arguments: { action: "get", recordId: lyJson.recordId },
+      });
+      const histGetJson = JSON.parse(histGetRes.result.content[0].text);
+      expect(histGetJson.found).toBe(true);
+      expect(histGetJson.record.feedback.outcome).toBe("accurate");
+
+      // Verify atomic persistence files in PLUGIN_DATA and zero .tmp leftovers
+      expect(readdirSync(dataDir).sort()).toEqual(["history.jsonl", "profiles.json"]);
+      expect(client.stderrText).toBe("");
+    } finally {
+      await client.close();
+      rmSync(isolatedBase, { recursive: true, force: true });
+    }
+  });
+});
