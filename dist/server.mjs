@@ -40750,6 +40750,7 @@ var require_lib3 = __commonJS(function(exports) {
 });
 
 // ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/server.ts
+import { realpathSync } from "node:fs";
 import { resolve as resolve2 } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -58163,7 +58164,16 @@ async function startStdioServer() {
   const transport = new StdioServerTransport;
   await server.connect(transport);
 }
-var isDirectEntry = typeof process !== "undefined" && Array.isArray(process.argv) && Boolean(process.argv[1]) && import.meta.url === pathToFileURL(resolve2(process.argv[1])).href;
+function isEntryHrefMatch(metaUrl, argv1) {
+  if (metaUrl === pathToFileURL(resolve2(argv1)).href)
+    return true;
+  try {
+    return realpathSync(new URL(metaUrl)) === realpathSync(resolve2(argv1));
+  } catch {
+    return false;
+  }
+}
+var isDirectEntry = typeof process !== "undefined" && Array.isArray(process.argv) && Boolean(process.argv[1]) && isEntryHrefMatch(import.meta.url, process.argv[1]);
 if (isDirectEntry) {
   startStdioServer().catch((err) => {
     process.stderr.write(`[eta-plugin-divination] fatal error starting MCP server: ${err instanceof Error ? err.stack || err.message : String(err)}

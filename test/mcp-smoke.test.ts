@@ -8,6 +8,7 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
+  symlinkSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -143,9 +144,13 @@ describe("Standalone single-file dist/server.mjs MCP stdio JSON-RPC smoke test (
     expect(existsSync(join(pluginDir, "node_modules"))).toBe(false);
     expect(existsSync(join(isolatedBase, "node_modules"))).toBe(false);
 
+    // Mount via directory Junction (Windows) / symlink (POSIX) to match ~/.eta/plugins/divination real-world mounting!
+    const mountedPluginDir = join(isolatedBase, "mounted-junction-plugin");
+    symlinkSync(pluginDir, mountedPluginDir, "junction");
+
     const client = new RawStdioJsonRpcClient({
       cwd: workCwd,
-      scriptPath: join(pluginDir, "dist", "server.mjs"),
+      scriptPath: join(mountedPluginDir, "dist", "server.mjs"),
       env: {
         ...process.env,
         PLUGIN_ROOT: pluginDir,

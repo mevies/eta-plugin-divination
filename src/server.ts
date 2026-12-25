@@ -1,3 +1,4 @@
+import { realpathSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
@@ -589,11 +590,20 @@ export async function startStdioServer(): Promise<void> {
   await server.connect(transport);
 }
 
+function isEntryHrefMatch(metaUrl: string, argv1: string): boolean {
+  if (metaUrl === pathToFileURL(resolve(argv1)).href) return true;
+  try {
+    return realpathSync(new URL(metaUrl)) === realpathSync(resolve(argv1));
+  } catch {
+    return false;
+  }
+}
+
 const isDirectEntry =
   typeof process !== "undefined" &&
   Array.isArray(process.argv) &&
   Boolean(process.argv[1]) &&
-  import.meta.url === pathToFileURL(resolve(process.argv[1]!)).href;
+  isEntryHrefMatch(import.meta.url, process.argv[1]!);
 
 if (isDirectEntry) {
   startStdioServer().catch((err) => {
