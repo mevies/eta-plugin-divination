@@ -10,10 +10,16 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import { loadPluginConfig } from "./config";
+import { castDaliurenChart } from "./engines/daliuren";
 import { castLiuyaoChart } from "./engines/liuyao";
 import { buildZiweiChart } from "./engines/ziwei";
+import { renderDaliurenArtifactHtml, renderDaliurenWidgetHtml } from "./render/daliuren-html";
 import { renderLiuyaoArtifactHtml, renderLiuyaoWidgetHtml } from "./render/liuyao-html";
-import { renderLiuyaoPlainText, renderZiweiPlainText } from "./render/text-summary";
+import {
+  renderDaliurenPlainText,
+  renderLiuyaoPlainText,
+  renderZiweiPlainText,
+} from "./render/text-summary";
 import { renderZiweiArtifactHtml, renderZiweiWidgetHtml } from "./render/ziwei-html";
 import { writeTextFileAtomic } from "./store/atomic";
 import {
@@ -30,6 +36,7 @@ import {
   upsertProfile,
 } from "./store/profiles";
 import type {
+  DaliurenToolOutput,
   DivinationPluginConfig,
   LiuyaoToolOutput,
   ZiweiBirthInput,
@@ -86,10 +93,35 @@ const DivinationProfilesArgsSchema = z.object({
   notes: z.string().optional(),
 });
 
+const BRANCH_ENUM = z.enum(["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"]);
+
+const DaliurenCastArgsSchema = z.object({
+  question: z.string().min(1, "question 不能为空"),
+  method: z.enum(["time", "number", "manual"]).default("time"),
+  castTime: z.string().optional(),
+  number: z.number().int().positive().optional(),
+  hourBranchOverride: BRANCH_ENUM.optional(),
+  yueJiangOverride: BRANCH_ENUM.optional(),
+  yueJiangMode: z.enum(["zhongqi", "solar_longitude"]).optional(),
+  yearPillarOverride: z.string().optional(),
+  monthPillarOverride: z.string().optional(),
+  dayPillarOverride: z.string().optional(),
+  hourPillarOverride: z.string().optional(),
+  nobleRule: z.enum(["jia_wu_geng", "jia_yang_wu_geng"]).optional(),
+  isDayNoble: z.boolean().optional(),
+  sheHaiMode: z.enum(["guijia", "mengzhongji"]).optional(),
+  profileId: z.string().optional(),
+  birthYear: z.number().int().min(1900).max(2100).optional(),
+  gender: z.enum(["male", "female"]).optional(),
+  longitude: z.number().min(-180).max(180).optional(),
+  saveHistory: z.boolean().default(true),
+  artifactHtmlPath: z.string().optional(),
+});
+
 const DivinationHistoryArgsSchema = z.object({
   action: z.enum(["list", "get", "record_feedback"]),
   recordId: z.string().optional(),
-  type: z.enum(["liuyao", "ziwei"]).optional(),
+  type: z.enum(["liuyao", "ziwei", "daliuren"]).optional(),
   profileId: z.string().optional(),
   query: z.string().optional(),
   startDate: z.string().optional(),
@@ -230,16 +262,107 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
     },
   },
   {
+    name: "daliuren_cast",
+    title: "大六壬起课与九宗门式盘",
+    description:
+      "100% 确定性大六壬排盘工具（支持正时 time、报数活时 number、指定干支/月将/占时 manual）。内置精确中气换月将、十干寄宫四课、九宗门发三传（含归家计克涉害/八专/伏吟/反吟）、十二天将双贵人口诀、25 项实战神煞、本命行年及《壬归》《大六壬指南》《毕法赋》精炼原典命中，输出 <30KB 传统十二宫交互方盘 HTML。",
+    inputSchema: {
+      type: "object",
+      properties: {
+        question: { type: "string", description: "所占事项（如：近期重点客户签约推进与阻碍点）" },
+        method: {
+          type: "string",
+          enum: ["time", "number", "manual"],
+          default: "time",
+          description: "起课方式：time(正时起课) | number(报数1..12活时起课) | manual(手动指定干支/月将/占时)",
+        },
+        castTime: {
+          type: "string",
+          description: "起课时间（ISO 8601 或 YYYY-MM-DD HH:MM[:SS]，默认当前系统时间）",
+        },
+        number: {
+          type: "integer",
+          minimum: 1,
+          description: "method='number' 时必填：报数正整数（1..12 对应子..亥活时，大于 12 自动取余）",
+        },
+        hourBranchOverride: {
+          type: "string",
+          enum: ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"],
+          description: "手动指定占时/活时地支（子..亥）",
+        },
+        yueJiangOverride: {
+          type: "string",
+          enum: ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"],
+          description: "手动覆写月将地支（如 '戌'=河魁，不传则按中气精确交节时刻自动定将）",
+        },
+        yueJiangMode: {
+          type: "string",
+          enum: ["zhongqi", "solar_longitude"],
+          description: "换月将规则覆写：zhongqi(中气交节，默认) | solar_longitude(太阳视黄经)",
+        },
+        yearPillarOverride: { type: "string", description: "可选手动指定年柱干支（如 '丙午'）" },
+        monthPillarOverride: { type: "string", description: "可选手动指定月柱干支（如 '辛卯'）" },
+        dayPillarOverride: { type: "string", description: "可选手动指定日柱干支（如 '甲午'）" },
+        hourPillarOverride: { type: "string", description: "可选手动指定时柱干支（如 '己巳'）" },
+        nobleRule: {
+          type: "string",
+          enum: ["jia_wu_geng", "jia_yang_wu_geng"],
+          description: "贵人口诀：jia_wu_geng(甲戊庚牛羊，默认) | jia_yang_wu_geng(《壬归》甲羊戊庚牛)",
+        },
+        isDayNoble: {
+          type: "boolean",
+          description: "手动指定昼贵(true)或夜贵(false)；不传则按占时卯~申昼贵、酉~寅夜贵",
+        },
+        sheHaiMode: {
+          type: "string",
+          enum: ["guijia", "mengzhongji"],
+          description: "涉害深浅法：guijia(归家计克法，默认) | mengzhongji(孟仲季直取法)",
+        },
+        profileId: {
+          type: "string",
+          description: "可选人物档案 ID（如 'self'）：自动提取出生年与性别计算真太岁本命与行年",
+        },
+        birthYear: {
+          type: "integer",
+          minimum: 1900,
+          maximum: 2100,
+          description: "可选直接传入占人出生公历年份（用于计算本命与行年）",
+        },
+        gender: {
+          type: "string",
+          enum: ["male", "female"],
+          description: "占人性别（男一岁起丙寅顺行、女一岁起壬申逆行计算行年）",
+        },
+        longitude: {
+          type: "number",
+          minimum: -180,
+          maximum: 180,
+          description: "可选起课地经度（东经为正，用于真太阳时校正）",
+        },
+        saveHistory: {
+          type: "boolean",
+          default: true,
+          description: "是否自动写入 PLUGIN_DATA/history.jsonl（默认 true，记录前缀 lr_）",
+        },
+        artifactHtmlPath: {
+          type: "string",
+          description: "可选路径（如 './chart-daliuren/index.html'）：直接写出独立交互式大六壬方盘 HTML",
+        },
+      },
+      required: ["question"],
+    },
+  },
+  {
     name: "divination_history",
     title: "历史卦例查询与应验反馈",
     description:
-      "查询 PLUGIN_DATA/history.jsonl 中的历史六爻卦例与紫微推运记录，或对指定 recordId 记录事后实际应验结果（record_feedback）。",
+      "查询 PLUGIN_DATA/history.jsonl 中的历史六爻卦例、紫微推运与大六壬课例记录，或对指定 recordId 记录事后实际应验结果（record_feedback）。",
     inputSchema: {
       type: "object",
       properties: {
         action: { type: "string", enum: ["list", "get", "record_feedback"], description: "操作类型" },
         recordId: { type: "string", description: "get 或 record_feedback 时的目标记录 ID" },
-        type: { type: "string", enum: ["liuyao", "ziwei"] },
+        type: { type: "string", enum: ["liuyao", "ziwei", "daliuren"] },
         profileId: { type: "string" },
         query: { type: "string", description: "关键词检索（匹配占问、卦名摘要或应验反馈）" },
         startDate: { type: "string", description: "起始日期 YYYY-MM-DD" },
@@ -429,6 +552,84 @@ export async function dispatchDivinationToolCall(
       return jsonResult(output);
     }
 
+    case "daliuren_cast": {
+      const args = DaliurenCastArgsSchema.parse(rawArgs ?? {});
+      let birthYear = args.birthYear;
+      let birthSolarDate: string | undefined;
+      let gender = args.gender;
+      let usedProfileId: string | undefined;
+
+      if (birthYear === undefined && args.profileId?.trim()) {
+        const prof = resolveProfileOrConfigFallback(args.profileId.trim(), cfg);
+        if (prof) {
+          usedProfileId = prof.id;
+          gender = gender ?? prof.gender;
+          const dateSource = prof.solarDate ?? prof.lunarDate;
+          if (dateSource && /^\d{4}-/.test(dateSource)) {
+            birthYear = Number(dateSource.slice(0, 4));
+            if ((prof.calendarType ?? "solar") === "solar" && prof.solarDate) {
+              birthSolarDate = prof.solarDate;
+            }
+          }
+        }
+      }
+
+      const chart = castDaliurenChart({
+        question: args.question,
+        method: args.method,
+        castTime: args.castTime,
+        number: args.number,
+        hourBranchOverride: args.hourBranchOverride,
+        yueJiangOverride: args.yueJiangOverride,
+        yueJiangMode: args.yueJiangMode ?? cfg.daliurenYueJiangMode,
+        yearPillarOverride: args.yearPillarOverride,
+        monthPillarOverride: args.monthPillarOverride,
+        dayPillarOverride: args.dayPillarOverride,
+        hourPillarOverride: args.hourPillarOverride,
+        nobleRule: args.nobleRule ?? cfg.daliurenNobleRule,
+        isDayNoble: args.isDayNoble,
+        sheHaiMode: args.sheHaiMode,
+        birthYear,
+        birthSolarDate,
+        gender: gender ?? cfg.defaultGender,
+        longitude: args.longitude ?? cfg.defaultLongitude,
+        useTrueSolarTime: cfg.useTrueSolarTime,
+        ziHourMode: cfg.ziHourMode,
+      });
+
+      const plainTextBoard = renderDaliurenPlainText(chart);
+      const widgetHtml = renderDaliurenWidgetHtml(chart);
+      const artifactWrittenTo = args.artifactHtmlPath
+        ? writeArtifactHtmlIfRequested(args.artifactHtmlPath, renderDaliurenArtifactHtml(chart))
+        : undefined;
+
+      let recordId: string | undefined;
+      if (args.saveHistory !== false) {
+        const chuanStr = chart.jiuZongMen.transmissions.map((t) => t.branch).join("-");
+        const summary = `${chart.fourPillars.day}日 ${chart.yueJiang}将${chart.zhanShi}时 · ${chart.jiuZongMen.zongmen}(${chart.jiuZongMen.subPattern}) 三传:${chuanStr}`;
+        const rec = appendHistoryRecord(
+          {
+            type: "daliuren",
+            question: chart.question,
+            ...(usedProfileId ? { profileId: usedProfileId } : {}),
+            summary,
+            payload: chart,
+          },
+          { dataDir: cfg.pluginDataDir },
+        );
+        recordId = rec.recordId;
+      }
+
+      const output: DaliurenToolOutput = {
+        ...(recordId ? { recordId } : {}),
+        ...chart,
+        plainTextBoard,
+        widgetHtml,
+        ...(artifactWrittenTo ? { artifactWrittenTo } : {}),
+      };
+      return jsonResult(output);
+    }
+
     case "divination_profiles": {
       const args = DivinationProfilesArgsSchema.parse(rawArgs ?? {});
       const opts = { dataDir: cfg.pluginDataDir };
@@ -544,7 +745,7 @@ export async function dispatchDivinationToolCall(
 }
 
 /**
- * Create a configured MCP server instance registering the 4 frozen divination tools.
+ * Create a configured MCP server instance registering the 5 divination tools.
  */
 export function createDivinationMcpServer(
   envOverride?: Record<string, string | undefined>,

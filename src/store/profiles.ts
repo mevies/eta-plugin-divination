@@ -230,7 +230,15 @@ export function deleteProfile(
  */
 export function resolveProfileOrConfigFallback(
   profileId = "self",
-  config: DivinationPluginConfig = loadPluginConfig(),
+  config: Pick<
+    DivinationPluginConfig,
+    | "pluginDataDir"
+    | "defaultBirthDate"
+    | "defaultBirthTime"
+    | "defaultGender"
+    | "defaultLongitude"
+  > &
+    Partial<DivinationPluginConfig> = loadPluginConfig(),
 ): DivinationProfile | undefined {
   const saved = getProfile(profileId, { dataDir: config.pluginDataDir });
   if (saved) return saved;

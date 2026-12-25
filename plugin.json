@@ -2,10 +2,11 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "divination",
   "version": "0.1.0",
-  "description": "确定性六爻京房纳甲与紫微斗数排盘插件，支持真太阳时、多人物档案、交互式命盘与每日运势自动化。",
+  "description": "确定性京房纳甲六爻、紫微斗数与大六壬排盘插件，支持真太阳时、中气换将、多人物档案、交互式方盘与每日运势自动化。",
   "keywords": [
     "liuyao",
     "ziwei",
+    "daliuren",
     "iching",
     "astrology",
     "automation"
@@ -91,6 +92,38 @@
             }
           ],
           "default": "default"
+        },
+        "daliuren_noble_rule": {
+          "type": "select",
+          "title": "大六壬昼夜贵人口诀",
+          "description": "明清《大六壬指南》通行「甲戊庚牛羊，壬癸蛇兔藏」，或宋传《壬归》古法「甲羊戊庚牛，壬兔癸蛇游」。",
+          "options": [
+            {
+              "value": "jia_wu_geng",
+              "label": "甲戊庚牛羊（《指南》明清正统，默认）"
+            },
+            {
+              "value": "jia_yang_wu_geng",
+              "label": "甲羊戊庚牛（《壬归》宋传古法）"
+            }
+          ],
+          "default": "jia_wu_geng"
+        },
+        "daliuren_yuejiang_mode": {
+          "type": "select",
+          "title": "大六壬换月将规则",
+          "description": "默认严格按二十四节气之「中气」精确交节时刻换将（雨水亥、春分戌…），可选按太阳视黄经度过宫定将。",
+          "options": [
+            {
+              "value": "zhongqi",
+              "label": "严格按中气精确交节时刻换将（默认）"
+            },
+            {
+              "value": "solar_longitude",
+              "label": "按太阳视黄经 30° 过宫定将"
+            }
+          ],
+          "default": "zhongqi"
         }
       },
       "mcp": {
@@ -102,7 +135,9 @@
             "DIVINATION_DEFAULT_LONGITUDE": "default_longitude",
             "DIVINATION_USE_TRUE_SOLAR_TIME": "use_true_solar_time",
             "DIVINATION_ZI_HOUR_MODE": "zi_hour_mode",
-            "DIVINATION_ZIWEI_ALGORITHM": "ziwei_algorithm"
+            "DIVINATION_ZIWEI_ALGORITHM": "ziwei_algorithm",
+            "DIVINATION_DALIUREN_NOBLE_RULE": "daliuren_noble_rule",
+            "DIVINATION_DALIUREN_YUEJIANG_MODE": "daliuren_yuejiang_mode"
           }
         }
       }

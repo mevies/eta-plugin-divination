@@ -32,7 +32,7 @@ var __toESM = (mod, isNodeMode, target) => {
 };
 var __commonJS = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports);
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/compile/codegen/code.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/compile/codegen/code.js
 var require_code = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.regexpCode = exports.getEsmExportName = exports.getProperty = exports.safeStringify = exports.stringify = exports.strConcat = exports.addCodeArg = exports.str = exports._ = exports.nil = exports._Code = exports.Name = exports.IDENTIFIER = exports._CodeOrName = undefined;
@@ -186,7 +186,7 @@ var require_code = __commonJS(function(exports) {
   exports.regexpCode = regexpCode;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/compile/codegen/scope.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/compile/codegen/scope.js
 var require_scope = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.ValueScope = exports.ValueScopeName = exports.Scope = exports.varKinds = exports.UsedValueState = undefined;
@@ -332,7 +332,7 @@ var require_scope = __commonJS(function(exports) {
   exports.ValueScope = ValueScope;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/compile/codegen/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/compile/codegen/index.js
 var require_codegen = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.or = exports.and = exports.not = exports.CodeGen = exports.operators = exports.varKinds = exports.ValueScopeName = exports.ValueScope = exports.Scope = exports.Name = exports.regexpCode = exports.stringify = exports.getProperty = exports.nil = exports.strConcat = exports.str = exports._ = undefined;
@@ -1042,7 +1042,7 @@ var require_codegen = __commonJS(function(exports) {
   }
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/compile/util.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/compile/util.js
 var require_util = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.checkStrictMode = exports.getErrorPath = exports.Type = exports.useFunc = exports.setEvaluated = exports.evaluatedPropsToName = exports.mergeEvaluated = exports.eachItem = exports.unescapeJsonPointer = exports.escapeJsonPointer = exports.escapeFragment = exports.unescapeFragment = exports.schemaRefOrVal = exports.schemaHasRulesButRef = exports.schemaHasRules = exports.checkUnknownRules = exports.alwaysValidSchema = exports.toHash = undefined;
@@ -1206,7 +1206,7 @@ var require_util = __commonJS(function(exports) {
   exports.checkStrictMode = checkStrictMode;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/compile/names.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/compile/names.js
 var require_names = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var codegen_1 = require_codegen();
@@ -1231,7 +1231,7 @@ var require_names = __commonJS(function(exports) {
   exports.default = names;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/compile/errors.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/compile/errors.js
 var require_errors = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.extendErrors = exports.resetErrorsCount = exports.reportExtraError = exports.reportError = exports.keyword$DataError = exports.keywordError = undefined;
@@ -1349,7 +1349,7 @@ var require_errors = __commonJS(function(exports) {
   }
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/compile/validate/boolSchema.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/compile/validate/boolSchema.js
 var require_boolSchema = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.boolOrEmptySchema = exports.topBoolOrEmptySchema = undefined;
@@ -1397,7 +1397,7 @@ var require_boolSchema = __commonJS(function(exports) {
   }
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/compile/rules.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/compile/rules.js
 var require_rules = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.getRules = exports.isJSONType = undefined;
@@ -1425,7 +1425,7 @@ var require_rules = __commonJS(function(exports) {
   exports.getRules = getRules;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/compile/validate/applicability.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/compile/validate/applicability.js
 var require_applicability = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.shouldUseRule = exports.shouldUseGroup = exports.schemaHasRulesForType = undefined;
@@ -1445,7 +1445,7 @@ var require_applicability = __commonJS(function(exports) {
   exports.shouldUseRule = shouldUseRule;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/compile/validate/dataType.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/compile/validate/dataType.js
 var require_dataType = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.reportTypeError = exports.checkDataTypes = exports.checkDataType = exports.coerceAndCheckDataType = exports.getJSONTypes = exports.getSchemaTypes = exports.DataType = undefined;
@@ -1626,7 +1626,7 @@ var require_dataType = __commonJS(function(exports) {
   }
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/compile/validate/defaults.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/compile/validate/defaults.js
 var require_defaults = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.assignDefaults = undefined;
@@ -1660,7 +1660,7 @@ var require_defaults = __commonJS(function(exports) {
   }
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/code.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/code.js
 var require_code2 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.validateUnion = exports.validateArray = exports.usePattern = exports.callValidateCode = exports.schemaProperties = exports.allSchemaProperties = exports.noPropertyInData = exports.propertyInData = exports.isOwnProperty = exports.hasPropFunc = exports.reportMissingProp = exports.checkMissingProp = exports.checkReportMissingProp = undefined;
@@ -1789,7 +1789,7 @@ var require_code2 = __commonJS(function(exports) {
   exports.validateUnion = validateUnion;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/compile/validate/keyword.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/compile/validate/keyword.js
 var require_keyword = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.validateKeywordUsage = exports.validSchemaType = exports.funcKeywordCode = exports.macroKeywordCode = undefined;
@@ -1904,7 +1904,7 @@ var require_keyword = __commonJS(function(exports) {
   exports.validateKeywordUsage = validateKeywordUsage;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/compile/validate/subschema.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/compile/validate/subschema.js
 var require_subschema = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.extendSubschemaMode = exports.extendSubschemaData = exports.getSubschema = undefined;
@@ -1984,7 +1984,7 @@ var require_subschema = __commonJS(function(exports) {
   exports.extendSubschemaMode = extendSubschemaMode;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/fast-deep-equal/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/fast-deep-equal/index.js
 var require_fast_deep_equal = __commonJS(function(exports, module) {
   module.exports = function equal(a, b) {
     if (a === b)
@@ -2026,7 +2026,7 @@ var require_fast_deep_equal = __commonJS(function(exports, module) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/json-schema-traverse/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/json-schema-traverse/index.js
 var require_json_schema_traverse = __commonJS(function(exports, module) {
   var traverse = module.exports = function(schema, opts, cb) {
     if (typeof opts == "function") {
@@ -2109,7 +2109,7 @@ var require_json_schema_traverse = __commonJS(function(exports, module) {
   }
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/compile/resolve.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/compile/resolve.js
 var require_resolve = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.getSchemaRefs = exports.resolveUrl = exports.normalizeId = exports._getFullPath = exports.getFullPath = exports.inlineRef = undefined;
@@ -2262,7 +2262,7 @@ var require_resolve = __commonJS(function(exports) {
   exports.getSchemaRefs = getSchemaRefs;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/compile/validate/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/compile/validate/index.js
 var require_validate = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.getData = exports.KeywordCxt = exports.validateFunctionCode = undefined;
@@ -2767,7 +2767,7 @@ var require_validate = __commonJS(function(exports) {
   exports.getData = getData;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/runtime/validation_error.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/runtime/validation_error.js
 var require_validation_error = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
 
@@ -2781,7 +2781,7 @@ var require_validation_error = __commonJS(function(exports) {
   exports.default = ValidationError;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/compile/ref_error.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/compile/ref_error.js
 var require_ref_error = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var resolve_1 = require_resolve();
@@ -2796,7 +2796,7 @@ var require_ref_error = __commonJS(function(exports) {
   exports.default = MissingRefError;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/compile/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/compile/index.js
 var require_compile = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.resolveSchema = exports.getCompilingSchema = exports.resolveRef = exports.compileSchema = exports.SchemaEnv = undefined;
@@ -3017,7 +3017,7 @@ var require_compile = __commonJS(function(exports) {
   }
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/refs/data.json
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/refs/data.json
 var require_data = __commonJS(function(exports, module) {
   module.exports = {
     $id: "https://raw.githubusercontent.com/ajv-validator/ajv/master/lib/refs/data.json#",
@@ -3034,7 +3034,7 @@ var require_data = __commonJS(function(exports, module) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/fast-uri/lib/utils.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/fast-uri/lib/utils.js
 var require_utils = __commonJS(function(exports, module) {
   var isUUID = RegExp.prototype.test.bind(/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/iu);
   var isIPv4 = RegExp.prototype.test.bind(/^(?:(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)$/u);
@@ -3583,7 +3583,7 @@ var require_utils = __commonJS(function(exports, module) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/fast-uri/lib/schemes.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/fast-uri/lib/schemes.js
 var require_schemes = __commonJS(function(exports, module) {
   var { isUUID } = require_utils();
   var URN_REG = /^([\da-z][\d\-a-z]{0,31}):((?:[\w!$'()*+,\-./:;=@]|%[\da-f]{2})+)$/iu;
@@ -3758,7 +3758,7 @@ var require_schemes = __commonJS(function(exports, module) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/fast-uri/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/fast-uri/index.js
 var require_fast_uri = __commonJS(function(exports, module) {
   var { normalizeIPv6, removeDotSegments, removeDotSegmentsRelative, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, serializePathEncoding, normalizeQueryFragmentEncoding, encodeQuery, encodeFragment, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils();
   var { SCHEMES, getSchemeHandler } = require_schemes();
@@ -4183,7 +4183,7 @@ var require_fast_uri = __commonJS(function(exports, module) {
   module.exports.fastUri = fastUri;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/runtime/uri.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/runtime/uri.js
 var require_uri = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var uri = require_fast_uri();
@@ -4191,7 +4191,7 @@ var require_uri = __commonJS(function(exports) {
   exports.default = uri;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/core.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/core.js
 var require_core = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.CodeGen = exports.Name = exports.nil = exports.stringify = exports.str = exports._ = exports.KeywordCxt = undefined;
@@ -4784,7 +4784,7 @@ var require_core = __commonJS(function(exports) {
   }
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/core/id.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/core/id.js
 var require_id = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var def = {
@@ -4796,7 +4796,7 @@ var require_id = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/core/ref.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/core/ref.js
 var require_ref = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.callRef = exports.getValidate = undefined;
@@ -4915,7 +4915,7 @@ var require_ref = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/core/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/core/index.js
 var require_core2 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var id_1 = require_id();
@@ -4933,7 +4933,7 @@ var require_core2 = __commonJS(function(exports) {
   exports.default = core;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/validation/limitNumber.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/validation/limitNumber.js
 var require_limitNumber = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var codegen_1 = require_codegen();
@@ -4962,7 +4962,7 @@ var require_limitNumber = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/validation/multipleOf.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/validation/multipleOf.js
 var require_multipleOf = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var codegen_1 = require_codegen();
@@ -4987,7 +4987,7 @@ var require_multipleOf = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/runtime/ucs2length.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/runtime/ucs2length.js
 var require_ucs2length = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   function ucs2length(str) {
@@ -5010,7 +5010,7 @@ var require_ucs2length = __commonJS(function(exports) {
   ucs2length.code = 'require("ajv/dist/runtime/ucs2length").default';
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/validation/limitLength.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/validation/limitLength.js
 var require_limitLength = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var codegen_1 = require_codegen();
@@ -5039,7 +5039,7 @@ var require_limitLength = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/validation/pattern.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/validation/pattern.js
 var require_pattern = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var code_1 = require_code2();
@@ -5073,7 +5073,7 @@ var require_pattern = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/validation/limitProperties.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/validation/limitProperties.js
 var require_limitProperties = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var codegen_1 = require_codegen();
@@ -5099,7 +5099,7 @@ var require_limitProperties = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/validation/required.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/validation/required.js
 var require_required = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var code_1 = require_code2();
@@ -5178,7 +5178,7 @@ var require_required = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/validation/limitItems.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/validation/limitItems.js
 var require_limitItems = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var codegen_1 = require_codegen();
@@ -5204,7 +5204,7 @@ var require_limitItems = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/runtime/equal.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/runtime/equal.js
 var require_equal = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var equal = require_fast_deep_equal();
@@ -5212,7 +5212,7 @@ var require_equal = __commonJS(function(exports) {
   exports.default = equal;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/validation/uniqueItems.js
 var require_uniqueItems = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var dataType_1 = require_dataType();
@@ -5276,7 +5276,7 @@ var require_uniqueItems = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/validation/const.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/validation/const.js
 var require_const = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var codegen_1 = require_codegen();
@@ -5302,7 +5302,7 @@ var require_const = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/validation/enum.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/validation/enum.js
 var require_enum = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var codegen_1 = require_codegen();
@@ -5348,7 +5348,7 @@ var require_enum = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/validation/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/validation/index.js
 var require_validation = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var limitNumber_1 = require_limitNumber();
@@ -5378,7 +5378,7 @@ var require_validation = __commonJS(function(exports) {
   exports.default = validation;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/applicator/additionalItems.js
 var require_additionalItems = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.validateAdditionalItems = undefined;
@@ -5428,7 +5428,7 @@ var require_additionalItems = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/applicator/items.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/applicator/items.js
 var require_items = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.validateTuple = undefined;
@@ -5482,7 +5482,7 @@ var require_items = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/applicator/prefixItems.js
 var require_prefixItems = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var items_1 = require_items();
@@ -5496,7 +5496,7 @@ var require_prefixItems = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/applicator/items2020.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/applicator/items2020.js
 var require_items2020 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var codegen_1 = require_codegen();
@@ -5528,7 +5528,7 @@ var require_items2020 = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/applicator/contains.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/applicator/contains.js
 var require_contains = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var codegen_1 = require_codegen();
@@ -5619,7 +5619,7 @@ var require_contains = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/applicator/dependencies.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/applicator/dependencies.js
 var require_dependencies = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.validateSchemaDeps = exports.validatePropertyDeps = exports.error = undefined;
@@ -5704,7 +5704,7 @@ var require_dependencies = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/applicator/propertyNames.js
 var require_propertyNames = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var codegen_1 = require_codegen();
@@ -5744,7 +5744,7 @@ var require_propertyNames = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/applicator/additionalProperties.js
 var require_additionalProperties = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var code_1 = require_code2();
@@ -5847,7 +5847,7 @@ var require_additionalProperties = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/applicator/properties.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/applicator/properties.js
 var require_properties = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var validate_1 = require_validate();
@@ -5902,7 +5902,7 @@ var require_properties = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/applicator/patternProperties.js
 var require_patternProperties = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var code_1 = require_code2();
@@ -5973,7 +5973,7 @@ var require_patternProperties = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/applicator/not.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/applicator/not.js
 var require_not = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var util_1 = require_util();
@@ -6001,7 +6001,7 @@ var require_not = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/applicator/anyOf.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/applicator/anyOf.js
 var require_anyOf = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var code_1 = require_code2();
@@ -6015,7 +6015,7 @@ var require_anyOf = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/applicator/oneOf.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/applicator/oneOf.js
 var require_oneOf = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var codegen_1 = require_codegen();
@@ -6070,7 +6070,7 @@ var require_oneOf = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/applicator/allOf.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/applicator/allOf.js
 var require_allOf = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var util_1 = require_util();
@@ -6094,7 +6094,7 @@ var require_allOf = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/applicator/if.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/applicator/if.js
 var require_if = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var codegen_1 = require_codegen();
@@ -6160,7 +6160,7 @@ var require_if = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/applicator/thenElse.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/applicator/thenElse.js
 var require_thenElse = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var util_1 = require_util();
@@ -6175,7 +6175,7 @@ var require_thenElse = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/applicator/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/applicator/index.js
 var require_applicator = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var additionalItems_1 = require_additionalItems();
@@ -6218,7 +6218,7 @@ var require_applicator = __commonJS(function(exports) {
   exports.default = getApplicator;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/format/format.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/format/format.js
 var require_format = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var codegen_1 = require_codegen();
@@ -6305,7 +6305,7 @@ var require_format = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/format/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/format/index.js
 var require_format2 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var format_1 = require_format();
@@ -6313,7 +6313,7 @@ var require_format2 = __commonJS(function(exports) {
   exports.default = format;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/metadata.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/metadata.js
 var require_metadata = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.contentVocabulary = exports.metadataVocabulary = undefined;
@@ -6333,7 +6333,7 @@ var require_metadata = __commonJS(function(exports) {
   ];
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/draft7.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/draft7.js
 var require_draft7 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var core_1 = require_core2();
@@ -6352,7 +6352,7 @@ var require_draft7 = __commonJS(function(exports) {
   exports.default = draft7Vocabularies;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/discriminator/types.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/discriminator/types.js
 var require_types = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.DiscrError = undefined;
@@ -6363,7 +6363,7 @@ var require_types = __commonJS(function(exports) {
   })(DiscrError || (exports.DiscrError = DiscrError = {}));
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/vocabularies/discriminator/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/vocabularies/discriminator/index.js
 var require_discriminator = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var codegen_1 = require_codegen();
@@ -6465,7 +6465,7 @@ var require_discriminator = __commonJS(function(exports) {
   exports.default = def;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/refs/json-schema-draft-07.json
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/refs/json-schema-draft-07.json
 var require_json_schema_draft_07 = __commonJS(function(exports, module) {
   module.exports = {
     $schema: "http://json-schema.org/draft-07/schema#",
@@ -6620,7 +6620,7 @@ var require_json_schema_draft_07 = __commonJS(function(exports, module) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv/dist/ajv.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv/dist/ajv.js
 var require_ajv = __commonJS(function(exports, module) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.MissingRefError = exports.ValidationError = exports.CodeGen = exports.Name = exports.nil = exports.stringify = exports.str = exports._ = exports.KeywordCxt = exports.Ajv = undefined;
@@ -6688,7 +6688,7 @@ var require_ajv = __commonJS(function(exports, module) {
   } });
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv-formats/dist/formats.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv-formats/dist/formats.js
 var require_formats = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.formatNames = exports.fastFormats = exports.fullFormats = undefined;
@@ -6865,7 +6865,7 @@ var require_formats = __commonJS(function(exports) {
   }
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv-formats/dist/limit.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv-formats/dist/limit.js
 var require_limit = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.formatLimitDefinition = undefined;
@@ -6934,7 +6934,7 @@ var require_limit = __commonJS(function(exports) {
   exports.default = formatLimitPlugin;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/ajv-formats/dist/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/ajv-formats/dist/index.js
 var require_dist = __commonJS(function(exports, module) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var formats_1 = require_formats();
@@ -6973,7 +6973,7 @@ var require_dist = __commonJS(function(exports, module) {
   exports.default = formatsPlugin;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/lunar-javascript/lunar.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/lunar-javascript/lunar.js
 var require_lunar = __commonJS(function(exports, module) {
   /*! lunar-javascript v1.7.9 */
   (function(root, factory) {
@@ -18610,7 +18610,7 @@ var require_lunar = __commonJS(function(exports, module) {
   });
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/lunar-javascript/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/lunar-javascript/index.js
 var require_lunar_javascript = __commonJS(function(exports, module) {
   var { Solar, Lunar, Foto, Tao, NineStar, EightChar, SolarWeek, SolarMonth, SolarSeason, SolarHalfYear, SolarYear, LunarMonth, LunarYear, LunarTime, ShouXingUtil, SolarUtil, LunarUtil, FotoUtil, TaoUtil, HolidayUtil, NineStarUtil, I18n } = require_lunar();
   module.exports = {
@@ -18639,7 +18639,7 @@ var require_lunar_javascript = __commonJS(function(exports, module) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/data/constants.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/data/constants.js
 var require_constants = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.RAT_RULE = exports.TIGER_RULE = exports.TIME_RANGE = exports.CHINESE_TIME = exports.FiveElementsClass = exports.GENDER = exports.PALACES = exports.ZODIAC = exports.EARTHLY_BRANCHES = exports.HEAVENLY_STEMS = exports.LANGUAGES = undefined;
@@ -18766,7 +18766,7 @@ var require_constants = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/data/stars.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/data/stars.js
 var require_stars = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.STARS_INFO = exports.MUTAGEN = undefined;
@@ -18863,7 +18863,7 @@ var require_stars = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/data/heavenlyStems.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/data/heavenlyStems.js
 var require_heavenlyStems = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.heavenlyStems = undefined;
@@ -18929,7 +18929,7 @@ var require_heavenlyStems = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/data/earthlyBranches.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/data/earthlyBranches.js
 var require_earthlyBranches = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.earthlyBranches = undefined;
@@ -19057,7 +19057,7 @@ var require_earthlyBranches = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/data/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/data/index.js
 var require_data2 = __commonJS(function(exports) {
   var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
     if (k2 === undefined)
@@ -19086,7 +19086,7 @@ var require_data2 = __commonJS(function(exports) {
   __exportStar(require_earthlyBranches(), exports);
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/lunar-typescript/dist/lib/index.cjs
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/lunar-typescript/dist/lib/index.cjs
 var require_lib = __commonJS(function(exports) {
   /*! lunar-typescript v1.8.8 */
 
@@ -30941,7 +30941,7 @@ var require_lib = __commonJS(function(exports) {
   exports.Yun = Yun;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/lunar-lite/lib/constants.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/lunar-lite/lib/constants.js
 var require_constants2 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.FIVE_TIGER = exports.MONTHLY_EARTHLY_BRANCHES = exports.ZODIAC = exports.EARTHLY_BRANCHES = exports.HEAVENLY_STEMS = undefined;
@@ -31013,7 +31013,7 @@ var require_constants2 = __commonJS(function(exports) {
   ];
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/lunar-lite/lib/convertor.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/lunar-lite/lib/convertor.js
 var require_convertor = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.lunar2solar = exports.solar2lunar = exports.normalizeDateStr = undefined;
@@ -31080,7 +31080,7 @@ var require_convertor = __commonJS(function(exports) {
   exports.lunar2solar = lunar2solar;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/lunar-lite/lib/misc.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/lunar-lite/lib/misc.js
 var require_misc = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.getTotalDaysOfLunarMonth = exports.getZodiac = exports.getSign = undefined;
@@ -31105,7 +31105,7 @@ var require_misc = __commonJS(function(exports) {
   exports.getTotalDaysOfLunarMonth = getTotalDaysOfLunarMonth;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/lunar-lite/lib/utils.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/lunar-lite/lib/utils.js
 var require_utils2 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.fixIndex = undefined;
@@ -31125,7 +31125,7 @@ var require_utils2 = __commonJS(function(exports) {
   exports.fixIndex = fixIndex;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/lunar-lite/lib/ganzhi.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/lunar-lite/lib/ganzhi.js
 var require_ganzhi = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.getHeavenlyStemAndEarthlyBranchBySolarDate = exports.getHeavenlyStemAndEarthlyBranchByLunarDate = undefined;
@@ -31191,7 +31191,7 @@ var require_ganzhi = __commonJS(function(exports) {
   }
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/lunar-lite/lib/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/lunar-lite/lib/index.js
 var require_lib2 = __commonJS(function(exports) {
   var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
     if (k2 === undefined)
@@ -31219,7 +31219,7 @@ var require_lib2 = __commonJS(function(exports) {
   __exportStar(require_convertor(), exports);
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/i18next/dist/cjs/i18next.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/i18next/dist/cjs/i18next.js
 var require_i18next = __commonJS(function(exports, module) {
   var isString = (obj) => typeof obj === "string";
   var defer = () => {
@@ -33851,7 +33851,7 @@ var require_i18next = __commonJS(function(exports, module) {
   module.exports = instance;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-CN/common.json
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-CN/common.json
 var require_common = __commonJS(function(exports, module) {
   module.exports = {
     decadal: "大限",
@@ -33901,7 +33901,7 @@ var require_common = __commonJS(function(exports, module) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-CN/brightness.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-CN/brightness.js
 var require_brightness = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -33915,7 +33915,7 @@ var require_brightness = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-CN/earthlyBranch.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-CN/earthlyBranch.js
 var require_earthlyBranch = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -33934,7 +33934,7 @@ var require_earthlyBranch = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-CN/fiveElementsClass.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-CN/fiveElementsClass.js
 var require_fiveElementsClass = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -33946,7 +33946,7 @@ var require_fiveElementsClass = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-CN/gender.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-CN/gender.js
 var require_gender = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -33955,7 +33955,7 @@ var require_gender = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-CN/heavenlyStem.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-CN/heavenlyStem.js
 var require_heavenlyStem = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -33972,7 +33972,7 @@ var require_heavenlyStem = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-CN/mutagen.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-CN/mutagen.js
 var require_mutagen = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -33983,7 +33983,7 @@ var require_mutagen = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-CN/palace.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-CN/palace.js
 var require_palace = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34004,7 +34004,7 @@ var require_palace = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-CN/star.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-CN/star.js
 var require_star = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34173,7 +34173,7 @@ var require_star = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-CN/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-CN/index.js
 var require_zh_CN = __commonJS(function(exports) {
   var __assign = exports && exports.__assign || function() {
     __assign = Object.assign || function(t) {
@@ -34203,7 +34203,7 @@ var require_zh_CN = __commonJS(function(exports) {
   exports.default = __assign(__assign(__assign(__assign(__assign(__assign(__assign(__assign(__assign({}, common_json_1.default), fiveElementsClass_1.default), heavenlyStem_1.default), earthlyBranch_1.default), brightness_1.default), mutagen_1.default), star_1.default), palace_1.default), gender_1.default);
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-TW/common.json
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-TW/common.json
 var require_common2 = __commonJS(function(exports, module) {
   module.exports = {
     decadal: "大限",
@@ -34253,7 +34253,7 @@ var require_common2 = __commonJS(function(exports, module) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-TW/brightness.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-TW/brightness.js
 var require_brightness2 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34267,7 +34267,7 @@ var require_brightness2 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-TW/earthlyBranch.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-TW/earthlyBranch.js
 var require_earthlyBranch2 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34286,7 +34286,7 @@ var require_earthlyBranch2 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-TW/fiveElementsClass.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-TW/fiveElementsClass.js
 var require_fiveElementsClass2 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34298,7 +34298,7 @@ var require_fiveElementsClass2 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-TW/gender.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-TW/gender.js
 var require_gender2 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34307,7 +34307,7 @@ var require_gender2 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-TW/heavenlyStem.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-TW/heavenlyStem.js
 var require_heavenlyStem2 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34324,7 +34324,7 @@ var require_heavenlyStem2 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-TW/mutagen.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-TW/mutagen.js
 var require_mutagen2 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34335,7 +34335,7 @@ var require_mutagen2 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-TW/palace.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-TW/palace.js
 var require_palace2 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34356,7 +34356,7 @@ var require_palace2 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-TW/star.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-TW/star.js
 var require_star2 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34525,7 +34525,7 @@ var require_star2 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-TW/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-TW/index.js
 var require_zh_TW = __commonJS(function(exports) {
   var __assign = exports && exports.__assign || function() {
     __assign = Object.assign || function(t) {
@@ -34555,7 +34555,7 @@ var require_zh_TW = __commonJS(function(exports) {
   exports.default = __assign(__assign(__assign(__assign(__assign(__assign(__assign(__assign(__assign({}, common_json_1.default), fiveElementsClass_1.default), heavenlyStem_1.default), earthlyBranch_1.default), brightness_1.default), mutagen_1.default), star_1.default), palace_1.default), gender_1.default);
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ko-KR/common.json
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ko-KR/common.json
 var require_common3 = __commonJS(function(exports, module) {
   module.exports = {
     lunarDate: "음력 {{year}}년 {{leapMonth}}{{month}}월 {{day}}일",
@@ -34607,7 +34607,7 @@ var require_common3 = __commonJS(function(exports, module) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ko-KR/brightness.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ko-KR/brightness.js
 var require_brightness3 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34621,7 +34621,7 @@ var require_brightness3 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ko-KR/earthlyBranch.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ko-KR/earthlyBranch.js
 var require_earthlyBranch3 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34640,7 +34640,7 @@ var require_earthlyBranch3 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ko-KR/fiveElementsClass.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ko-KR/fiveElementsClass.js
 var require_fiveElementsClass3 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34652,7 +34652,7 @@ var require_fiveElementsClass3 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ko-KR/gender.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ko-KR/gender.js
 var require_gender3 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34661,7 +34661,7 @@ var require_gender3 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ko-KR/heavenlyStem.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ko-KR/heavenlyStem.js
 var require_heavenlyStem3 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34678,7 +34678,7 @@ var require_heavenlyStem3 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ko-KR/mutagen.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ko-KR/mutagen.js
 var require_mutagen3 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34689,7 +34689,7 @@ var require_mutagen3 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ko-KR/palace.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ko-KR/palace.js
 var require_palace3 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34710,7 +34710,7 @@ var require_palace3 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ko-KR/star.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ko-KR/star.js
 var require_star3 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34879,7 +34879,7 @@ var require_star3 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ko-KR/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ko-KR/index.js
 var require_ko_KR = __commonJS(function(exports) {
   var __assign = exports && exports.__assign || function() {
     __assign = Object.assign || function(t) {
@@ -34909,7 +34909,7 @@ var require_ko_KR = __commonJS(function(exports) {
   exports.default = __assign(__assign(__assign(__assign(__assign(__assign(__assign(__assign(__assign({}, common_json_1.default), fiveElementsClass_1.default), heavenlyStem_1.default), earthlyBranch_1.default), brightness_1.default), mutagen_1.default), star_1.default), palace_1.default), gender_1.default);
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ja-JP/common.json
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ja-JP/common.json
 var require_common4 = __commonJS(function(exports, module) {
   module.exports = {
     lunarDate: "旧暦{{year}}年{{leapMonth}}{{month}}月{{day}}日",
@@ -34961,7 +34961,7 @@ var require_common4 = __commonJS(function(exports, module) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ja-JP/brightness.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ja-JP/brightness.js
 var require_brightness4 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34975,7 +34975,7 @@ var require_brightness4 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ja-JP/earthlyBranch.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ja-JP/earthlyBranch.js
 var require_earthlyBranch4 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -34994,7 +34994,7 @@ var require_earthlyBranch4 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ja-JP/fiveElementsClass.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ja-JP/fiveElementsClass.js
 var require_fiveElementsClass4 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35006,7 +35006,7 @@ var require_fiveElementsClass4 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ja-JP/gender.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ja-JP/gender.js
 var require_gender4 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35015,7 +35015,7 @@ var require_gender4 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ja-JP/heavenlyStem.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ja-JP/heavenlyStem.js
 var require_heavenlyStem4 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35032,7 +35032,7 @@ var require_heavenlyStem4 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ja-JP/mutagen.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ja-JP/mutagen.js
 var require_mutagen4 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35043,7 +35043,7 @@ var require_mutagen4 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ja-JP/palace.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ja-JP/palace.js
 var require_palace4 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35064,7 +35064,7 @@ var require_palace4 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ja-JP/star.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ja-JP/star.js
 var require_star4 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35233,7 +35233,7 @@ var require_star4 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ja-JP/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ja-JP/index.js
 var require_ja_JP = __commonJS(function(exports) {
   var __assign = exports && exports.__assign || function() {
     __assign = Object.assign || function(t) {
@@ -35263,7 +35263,7 @@ var require_ja_JP = __commonJS(function(exports) {
   exports.default = __assign(__assign(__assign(__assign(__assign(__assign(__assign(__assign(__assign({}, common_json_1.default), fiveElementsClass_1.default), heavenlyStem_1.default), earthlyBranch_1.default), brightness_1.default), mutagen_1.default), star_1.default), palace_1.default), gender_1.default);
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/en-US/common.json
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/en-US/common.json
 var require_common5 = __commonJS(function(exports, module) {
   module.exports = {
     lunarDate: "Lunar {{year}}-{{leapMonth}}{{month}}-{{day}}",
@@ -35314,7 +35314,7 @@ var require_common5 = __commonJS(function(exports, module) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/en-US/brightness.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/en-US/brightness.js
 var require_brightness5 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35328,7 +35328,7 @@ var require_brightness5 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/en-US/earthlyBranch.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/en-US/earthlyBranch.js
 var require_earthlyBranch5 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35347,7 +35347,7 @@ var require_earthlyBranch5 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/en-US/fiveElementsClass.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/en-US/fiveElementsClass.js
 var require_fiveElementsClass5 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35359,7 +35359,7 @@ var require_fiveElementsClass5 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/en-US/gender.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/en-US/gender.js
 var require_gender5 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35368,7 +35368,7 @@ var require_gender5 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/en-US/heavenlyStem.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/en-US/heavenlyStem.js
 var require_heavenlyStem5 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35385,7 +35385,7 @@ var require_heavenlyStem5 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/en-US/mutagen.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/en-US/mutagen.js
 var require_mutagen5 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35396,7 +35396,7 @@ var require_mutagen5 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/en-US/palace.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/en-US/palace.js
 var require_palace5 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35417,7 +35417,7 @@ var require_palace5 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/en-US/star.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/en-US/star.js
 var require_star5 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35586,7 +35586,7 @@ var require_star5 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/en-US/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/en-US/index.js
 var require_en_US = __commonJS(function(exports) {
   var __assign = exports && exports.__assign || function() {
     __assign = Object.assign || function(t) {
@@ -35616,7 +35616,7 @@ var require_en_US = __commonJS(function(exports) {
   exports.default = __assign(__assign(__assign(__assign(__assign(__assign(__assign(__assign(__assign({}, common_json_1.default), fiveElementsClass_1.default), heavenlyStem_1.default), earthlyBranch_1.default), brightness_1.default), mutagen_1.default), star_1.default), palace_1.default), gender_1.default);
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/vi-VN/common.json
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/vi-VN/common.json
 var require_common6 = __commonJS(function(exports, module) {
   module.exports = {
     lunarDate: "Âm lịch ngày {{day}} tháng {{leapMonth}}{{month}} năm {{year}}",
@@ -35668,7 +35668,7 @@ var require_common6 = __commonJS(function(exports, module) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/vi-VN/brightness.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/vi-VN/brightness.js
 var require_brightness6 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35682,7 +35682,7 @@ var require_brightness6 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/vi-VN/earthlyBranch.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/vi-VN/earthlyBranch.js
 var require_earthlyBranch6 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35701,7 +35701,7 @@ var require_earthlyBranch6 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/vi-VN/fiveElementsClass.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/vi-VN/fiveElementsClass.js
 var require_fiveElementsClass6 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35713,7 +35713,7 @@ var require_fiveElementsClass6 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/vi-VN/gender.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/vi-VN/gender.js
 var require_gender6 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35722,7 +35722,7 @@ var require_gender6 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/vi-VN/heavenlyStem.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/vi-VN/heavenlyStem.js
 var require_heavenlyStem6 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35739,7 +35739,7 @@ var require_heavenlyStem6 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/vi-VN/mutagen.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/vi-VN/mutagen.js
 var require_mutagen6 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35750,7 +35750,7 @@ var require_mutagen6 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/vi-VN/palace.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/vi-VN/palace.js
 var require_palace6 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35771,7 +35771,7 @@ var require_palace6 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/vi-VN/star.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/vi-VN/star.js
 var require_star6 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -35940,7 +35940,7 @@ var require_star6 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/vi-VN/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/vi-VN/index.js
 var require_vi_VN = __commonJS(function(exports) {
   var __assign = exports && exports.__assign || function() {
     __assign = Object.assign || function(t) {
@@ -35970,7 +35970,7 @@ var require_vi_VN = __commonJS(function(exports) {
   exports.default = __assign(__assign(__assign(__assign(__assign(__assign(__assign(__assign(__assign({}, common_json_1.default), fiveElementsClass_1.default), heavenlyStem_1.default), earthlyBranch_1.default), brightness_1.default), mutagen_1.default), star_1.default), palace_1.default), gender_1.default);
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/starAliases.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/starAliases.js
 var require_starAliases = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.STAR_ALIASES = undefined;
@@ -35992,47 +35992,47 @@ var require_starAliases = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/types/Brightness.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/types/Brightness.js
 var require_Brightness = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/types/EarthlyBranch.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/types/EarthlyBranch.js
 var require_EarthlyBranch = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/types/FiveElementsClass.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/types/FiveElementsClass.js
 var require_FiveElementsClass = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/types/Gender.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/types/Gender.js
 var require_Gender = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/types/HeavenlyStem.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/types/HeavenlyStem.js
 var require_HeavenlyStem = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/types/Palace.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/types/Palace.js
 var require_Palace = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/types/Star.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/types/Star.js
 var require_Star = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/types/mutagen.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/types/mutagen.js
 var require_mutagen7 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/types/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/types/index.js
 var require_types2 = __commonJS(function(exports) {
   var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
     if (k2 === undefined)
@@ -36065,7 +36065,7 @@ var require_types2 = __commonJS(function(exports) {
   __exportStar(require_mutagen7(), exports);
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/index.js
 var require_i18n = __commonJS(function(exports) {
   var __assign = exports && exports.__assign || function() {
     __assign = Object.assign || function(t) {
@@ -36215,7 +36215,7 @@ var require_i18n = __commonJS(function(exports) {
   exports.default = i18next_1.default;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/astro/config.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/astro/config.js
 var require_config = __commonJS(function(exports) {
   var __assign = exports && exports.__assign || function() {
     __assign = Object.assign || function(t) {
@@ -36350,7 +36350,7 @@ var require_config = __commonJS(function(exports) {
   exports.withConfig = withConfig;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/utils/validation.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/utils/validation.js
 var require_validation2 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.validateBoolean = exports.validateGender = exports.validateTimeIndex = exports.validateDate = undefined;
@@ -36416,7 +36416,7 @@ var require_validation2 = __commonJS(function(exports) {
   exports.validateBoolean = validateBoolean;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/utils/date.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/utils/date.js
 var require_date = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.formatLunarDate = exports.normalizeDayBoundary = undefined;
@@ -36452,7 +36452,7 @@ var require_date = __commonJS(function(exports) {
   exports.formatLunarDate = formatLunarDate;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/utils/targetMutagens.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/utils/targetMutagens.js
 var require_targetMutagens = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.targets = exports.getTargetMutagens = undefined;
@@ -36470,7 +36470,7 @@ var require_targetMutagens = __commonJS(function(exports) {
   exports.targets = targets;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/utils/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/utils/index.js
 var require_utils3 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.translateChineseDate = exports.getAgeIndex = exports.timeToIndex = exports.mergeStars = exports.fixLunarDayIndex = exports.fixLunarMonthIndex = exports.fixEarthlyBranchIndex = exports.getMutagensByHeavenlyStem = exports.getMutagen = exports.getBrightness = exports.earthlyBranchIndexToPalaceIndex = exports.fixIndex = undefined;
@@ -36617,7 +36617,7 @@ var require_utils3 = __commonJS(function(exports) {
   exports.translateChineseDate = translateChineseDate;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/astro/context.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/astro/context.js
 var require_context = __commonJS(function(exports) {
   var __spreadArray = exports && exports.__spreadArray || function(to, from, pack) {
     if (pack || arguments.length === 2)
@@ -36695,7 +36695,7 @@ var require_context = __commonJS(function(exports) {
   exports.bindContext = bindContext;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/dayjs/dayjs.min.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/dayjs/dayjs.min.js
 var require_dayjs_min = __commonJS(function(exports, module) {
   (function(t, e) {
     typeof exports == "object" && typeof module != "undefined" ? module.exports = e() : typeof define == "function" && define.amd ? define(e) : (t = typeof globalThis != "undefined" ? globalThis : t || self).dayjs = e();
@@ -36986,7 +36986,7 @@ var require_dayjs_min = __commonJS(function(exports, module) {
   });
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/utils/markdown/mutagen.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/utils/markdown/mutagen.js
 var require_mutagen8 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.registerBirth = exports.birthTargets = exports.birthAttributes = undefined;
@@ -37015,7 +37015,7 @@ var require_mutagen8 = __commonJS(function(exports) {
   exports.registerBirth = registerBirth;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-CN/markdown.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-CN/markdown.js
 var require_markdown = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -37077,7 +37077,7 @@ var require_markdown = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/zh-TW/markdown.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/zh-TW/markdown.js
 var require_markdown2 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -37139,7 +37139,7 @@ var require_markdown2 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ja-JP/markdown.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ja-JP/markdown.js
 var require_markdown3 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -37201,7 +37201,7 @@ var require_markdown3 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/ko-KR/markdown.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/ko-KR/markdown.js
 var require_markdown4 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -37263,7 +37263,7 @@ var require_markdown4 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/en-US/markdown.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/en-US/markdown.js
 var require_markdown5 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -37325,7 +37325,7 @@ var require_markdown5 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/i18n/locales/vi-VN/markdown.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/i18n/locales/vi-VN/markdown.js
 var require_markdown6 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.default = {
@@ -37387,7 +37387,7 @@ var require_markdown6 = __commonJS(function(exports) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/utils/markdown/helpers.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/utils/markdown/helpers.js
 var require_helpers = __commonJS(function(exports) {
   var __spreadArray = exports && exports.__spreadArray || function(to, from, pack) {
     if (pack || arguments.length === 2)
@@ -37497,7 +37497,7 @@ var require_helpers = __commonJS(function(exports) {
   exports.renderer = renderer;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/utils/markdown/flying.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/utils/markdown/flying.js
 var require_flying = __commonJS(function(exports) {
   var __spreadArray = exports && exports.__spreadArray || function(to, from, pack) {
     if (pack || arguments.length === 2)
@@ -37581,7 +37581,7 @@ var require_flying = __commonJS(function(exports) {
   exports.flyingSection = flyingSection;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/utils/markdown/palace.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/utils/markdown/palace.js
 var require_palace7 = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.formatFlankingPalaces = exports.formatSurpalaces = exports.formatPalace = exports.palaceSection = exports.formatStar = exports.registerTransitStars = exports.registerPalaces = undefined;
@@ -37715,7 +37715,7 @@ var require_palace7 = __commonJS(function(exports) {
   exports.formatFlankingPalaces = formatFlankingPalaces;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/utils/markdown/astrolabe.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/utils/markdown/astrolabe.js
 var require_astrolabe = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.formatAstrolabe = exports.natalPalaces = undefined;
@@ -37776,7 +37776,7 @@ var require_astrolabe = __commonJS(function(exports) {
   exports.formatAstrolabe = formatAstrolabe;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/utils/markdown/horoscope.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/utils/markdown/horoscope.js
 var require_horoscope = __commonJS(function(exports) {
   var __assign = exports && exports.__assign || function() {
     __assign = Object.assign || function(t) {
@@ -37903,7 +37903,7 @@ var require_horoscope = __commonJS(function(exports) {
   exports.formatHoroscope = formatHoroscope;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/utils/markdown/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/utils/markdown/index.js
 var require_markdown7 = __commonJS(function(exports) {
   var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
     if (k2 === undefined)
@@ -37950,7 +37950,7 @@ var require_markdown7 = __commonJS(function(exports) {
   } });
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/utils/toJSON.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/utils/toJSON.js
 var require_toJSON = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.serialize = undefined;
@@ -37998,7 +37998,7 @@ var require_toJSON = __commonJS(function(exports) {
   exports.serialize = serialize;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/star/FunctionalStar.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/star/FunctionalStar.js
 var require_FunctionalStar = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var context_1 = require_context();
@@ -38068,7 +38068,7 @@ var require_FunctionalStar = __commonJS(function(exports) {
   (0, context_1.registerContextClass)(FunctionalStar.prototype);
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/star/natalStar.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/star/natalStar.js
 var require_natalStar = __commonJS(function(exports) {
   var __assign = exports && exports.__assign || function() {
     __assign = Object.assign || function(t) {
@@ -38133,7 +38133,7 @@ var require_natalStar = __commonJS(function(exports) {
   exports.natalStar = natalStar;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/astro/FunctionalSurpalaces.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/astro/FunctionalSurpalaces.js
 var require_FunctionalSurpalaces = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.FunctionalSurpalaces = undefined;
@@ -38177,7 +38177,7 @@ var require_FunctionalSurpalaces = __commonJS(function(exports) {
   (0, context_1.registerContextClass)(FunctionalSurpalaces.prototype);
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/astro/FunctionalFlankingPalaces.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/astro/FunctionalFlankingPalaces.js
 var require_FunctionalFlankingPalaces = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.FunctionalFlankingPalaces = undefined;
@@ -38219,7 +38219,7 @@ var require_FunctionalFlankingPalaces = __commonJS(function(exports) {
   (0, context_1.registerContextClass)(FunctionalFlankingPalaces.prototype);
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/astro/analyzer.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/astro/analyzer.js
 var require_analyzer = __commonJS(function(exports) {
   var __spreadArray = exports && exports.__spreadArray || function(to, from, pack) {
     if (pack || arguments.length === 2)
@@ -38401,7 +38401,7 @@ var require_analyzer = __commonJS(function(exports) {
   exports.mutagensToStars = mutagensToStars;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/astro/FunctionalHoroscope.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/astro/FunctionalHoroscope.js
 var require_FunctionalHoroscope = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var context_1 = require_context();
@@ -38528,7 +38528,7 @@ var require_FunctionalHoroscope = __commonJS(function(exports) {
   (0, context_1.registerContextClass)(FunctionalHoroscope.prototype);
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/astro/FunctionalAstrolabe.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/astro/FunctionalAstrolabe.js
 var require_FunctionalAstrolabe = __commonJS(function(exports) {
   var __spreadArray = exports && exports.__spreadArray || function(to, from, pack) {
     if (pack || arguments.length === 2)
@@ -38865,7 +38865,7 @@ var require_FunctionalAstrolabe = __commonJS(function(exports) {
   (0, context_1.registerContextClass)(FunctionalAstrolabe.prototype);
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/astro/FunctionalPalace.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/astro/FunctionalPalace.js
 var require_FunctionalPalace = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   var context_1 = require_context();
@@ -39046,7 +39046,7 @@ var require_FunctionalPalace = __commonJS(function(exports) {
   (0, context_1.registerContextClass)(FunctionalPalace.prototype);
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/astro/astro.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/astro/astro.js
 var require_astro = __commonJS(function(exports) {
   var __assign = exports && exports.__assign || function() {
     __assign = Object.assign || function(t) {
@@ -39398,7 +39398,7 @@ var require_astro = __commonJS(function(exports) {
   exports.getMajorStarByLunarDate = getMajorStarByLunarDate;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/astro/palace.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/astro/palace.js
 var require_palace8 = __commonJS(function(exports) {
   var __assign = exports && exports.__assign || function() {
     __assign = Object.assign || function(t) {
@@ -39510,7 +39510,7 @@ var require_palace8 = __commonJS(function(exports) {
   exports.getHoroscope = getHoroscope;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/astro/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/astro/index.js
 var require_astro2 = __commonJS(function(exports) {
   var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
     if (k2 === undefined)
@@ -39545,7 +39545,7 @@ var require_astro2 = __commonJS(function(exports) {
   } });
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/star/location.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/star/location.js
 var require_location = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.getChangQuIndexByHeavenlyStem = exports.getMonthlyStarIndex = exports.getNianjieIndex = exports.getTianshiTianshangIndex = exports.getYearlyStarIndex = exports.getDahaoIndex = exports.getJieshaAdjIndex = exports.getGuGuaIndex = exports.getHuagaiXianchiIndex = exports.getLuanXiIndex = exports.getHuoLingIndex = exports.getKongJieIndex = exports.getTimelyStarIndex = exports.getDailyStarIndex = exports.getChangQuIndex = exports.getZuoYouIndex = exports.getKuiYueIndex = exports.getLuYangTuoMaIndex = exports.getStartIndex = undefined;
@@ -40049,7 +40049,7 @@ var require_location = __commonJS(function(exports) {
   exports.getChangQuIndexByHeavenlyStem = getChangQuIndexByHeavenlyStem;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/star/majorStar.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/star/majorStar.js
 var require_majorStar = __commonJS(function(exports) {
   var __assign = exports && exports.__assign || function() {
     __assign = Object.assign || function(t) {
@@ -40125,7 +40125,7 @@ var require_majorStar = __commonJS(function(exports) {
   exports.getMajorStar = getMajorStar;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/star/minorStar.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/star/minorStar.js
 var require_minorStar = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.getMinorStar = undefined;
@@ -40200,7 +40200,7 @@ var require_minorStar = __commonJS(function(exports) {
   exports.getMinorStar = getMinorStar;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/star/adjectiveStar.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/star/adjectiveStar.js
 var require_adjectiveStar = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.getAdjectiveStar = undefined;
@@ -40275,7 +40275,7 @@ var require_adjectiveStar = __commonJS(function(exports) {
   exports.getAdjectiveStar = getAdjectiveStar;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/star/decorativeStar.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/star/decorativeStar.js
 var require_decorativeStar = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.getYearly12 = exports.getJiangqian12StartIndex = exports.getBoShi12 = exports.getchangsheng12 = exports.getChangesheng12StartIndex = undefined;
@@ -40460,7 +40460,7 @@ var require_decorativeStar = __commonJS(function(exports) {
   exports.getYearly12 = getYearly12;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/star/horoscopeStar.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/star/horoscopeStar.js
 var require_horoscopeStar = __commonJS(function(exports) {
   var __importDefault = exports && exports.__importDefault || function(mod) {
     return mod && mod.__esModule ? mod : { default: mod };
@@ -40570,7 +40570,7 @@ var require_horoscopeStar = __commonJS(function(exports) {
   exports.getHoroscopeStar = getHoroscopeStar;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/star/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/star/index.js
 var require_star7 = __commonJS(function(exports) {
   var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
     if (k2 === undefined)
@@ -40606,7 +40606,7 @@ var require_star7 = __commonJS(function(exports) {
   __exportStar(require_horoscopeStar(), exports);
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/package.json
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/package.json
 var require_package = __commonJS(function(exports, module) {
   module.exports = {
     name: "iztro",
@@ -40696,14 +40696,14 @@ var require_package = __commonJS(function(exports, module) {
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/version.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/version.js
 var require_version = __commonJS(function(exports) {
   Object.defineProperty(exports, "__esModule", { value: true });
   exports.version = undefined;
   exports.version = require_package().version;
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/iztro/lib/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/iztro/lib/index.js
 var require_lib3 = __commonJS(function(exports) {
   var __createBinding = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
     if (k2 === undefined)
@@ -40749,12 +40749,12 @@ var require_lib3 = __commonJS(function(exports) {
   } });
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/server.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/server.ts
 import { realpathSync } from "node:fs";
 import { resolve as resolve2 } from "node:path";
 import { pathToFileURL } from "node:url";
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/util.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/util.js
 function getEnumValues(entries) {
   const numericValues = Object.values(entries).filter((v) => typeof v === "number");
   const values = Object.entries(entries).filter(([k, _]) => numericValues.indexOf(+k) === -1).map(([_, v]) => v);
@@ -41309,7 +41309,7 @@ function constantCatch(value) {
   return fn;
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/core.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/core.js
 var _a;
 var _zodDesc = { value: undefined, enumerable: false };
 var _E = "captureStackTrace" in Error ? Error : null;
@@ -41427,7 +41427,7 @@ function config(newConfig) {
     Object.assign(globalConfig, newConfig);
   return globalConfig;
 }
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/errors.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/errors.js
 function _getMessage() {
   const internals = this._zod;
   internals.message ?? (internals.message = JSON.stringify(internals.def, jsonStringifyReplacer, 2));
@@ -41542,7 +41542,7 @@ function formatError(error, mapper = (issue) => issue.message) {
   return fieldErrors;
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/parse.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/parse.js
 function finalizeParams(callee, params) {
   return { callee: params?.callee ?? callee, Err: params?.Err };
 }
@@ -41690,7 +41690,7 @@ var _safeEncodeAsync = (_Err) => async (schema, value, _ctx) => {
 var _safeDecodeAsync = (_Err) => async (schema, value, _ctx) => {
   return _safeParseAsync(_Err)(schema, value, _ctx);
 };
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/regexes.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/regexes.js
 var cuid = /^[cC][0-9a-z]{6,}$/;
 var cuid2 = /^[0-9a-z]+$/;
 var ulid = /^[0-7][0-9A-HJKMNP-TV-Za-hjkmnp-tv-z]{25}$/;
@@ -41749,7 +41749,7 @@ var _null = /^null$/i;
 var lowercase = /^[^A-Z]*$/;
 var uppercase = /^[^a-z]*$/;
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/checks.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/checks.js
 var $ZodCheck = /* @__PURE__ */ $constructor("$ZodCheck", (inst, def) => {
   var _a;
   inst._zod ?? (inst._zod = {});
@@ -42065,7 +42065,7 @@ var $ZodCheckOverwrite = /* @__PURE__ */ $constructor("$ZodCheckOverwrite", (ins
   };
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/doc.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/doc.js
 class Doc {
   constructor(args = [], closed = {}) {
     this.content = [];
@@ -42107,14 +42107,14 @@ ${content.join(`
   }
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/versions.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/versions.js
 var version = {
   major: 4,
   minor: 6,
   patch: 7
 };
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/schemas.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/schemas.js
 var $ZodType = /* @__PURE__ */ $constructor("$ZodType", (inst, def) => {
   var _a;
   inst ?? (inst = {});
@@ -43770,7 +43770,7 @@ function handleRefineResult(result, payload, input, inst) {
     payload.issues.push(issue(_iss));
   }
 }
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/memoizer.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/memoizer.js
 class $ZodCyclicError extends Error {
   constructor() {
     super(`Cannot parse a reference cycle that closes through a transform`);
@@ -44039,7 +44039,7 @@ function isBackEdge(ctx, value) {
   const backEdges = ctx[STATE]?.backEdges;
   return backEdges !== undefined && isRef(value) && backEdges.has(value);
 }
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/locales/en.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/locales/en.js
 var error = () => {
   const Sizable = {
     string: { unit: "characters", verb: "to have" },
@@ -44161,7 +44161,7 @@ function en_default() {
     localeError: error()
   };
 }
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/registries.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/registries.js
 var _a2;
 class $ZodRegistry {
   constructor() {
@@ -44208,7 +44208,7 @@ function registry() {
 }
 (_a2 = globalThis).__zod_globalRegistry ?? (_a2.__zod_globalRegistry = registry());
 var globalRegistry = globalThis.__zod_globalRegistry;
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/api.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/api.js
 function snapshotChecks(def) {
   if (def.checks)
     def.checks = [...def.checks];
@@ -44673,7 +44673,7 @@ function _check(fn, params) {
   ch._zod.check = fn;
   return ch;
 }
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/to-json-schema.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/to-json-schema.js
 function assignProps(target, ...sources) {
   for (const source of sources) {
     for (const key of Reflect.ownKeys(source)) {
@@ -45196,7 +45196,7 @@ var createStandardJSONSchemaMethod = (schema, io, processors = {}) => (params) =
   extractDefs(ctx, schema);
   return finalize(ctx, schema);
 };
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/json-schema-processors.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/core/json-schema-processors.js
 var narrowMin = (agg, key, value) => {
   if (agg[key] === undefined || value > agg[key])
     agg[key] = value;
@@ -45730,7 +45730,7 @@ var optionalProcessor = (schema, ctx, _json, params) => {
   const seen = ctx.seen.get(schema);
   seen.ref = def.innerType;
 };
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
 function isZ4Schema(s) {
   const schema = s;
   return !!schema._zod;
@@ -45792,7 +45792,7 @@ function getLiteralValue(schema) {
     return directValue;
   return;
 }
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/classic/errors.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/classic/errors.js
 var _installedErrorProtos = /* @__PURE__ */ new WeakSet([Object.prototype, Error.prototype]);
 function _lazyMethod(proto, key, make) {
   Object.defineProperty(proto, key, {
@@ -45837,7 +45837,7 @@ var ZodRealError = /* @__PURE__ */ $constructor("ZodError", initializer2, undefi
   Parent: Error
 });
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/classic/parse.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/classic/parse.js
 var parse3 = /* @__PURE__ */ _parse(ZodRealError);
 var parseAsync2 = /* @__PURE__ */ _parseAsync(ZodRealError);
 var safeParse3 = /* @__PURE__ */ _safeParse(ZodRealError);
@@ -45851,7 +45851,7 @@ var safeDecode2 = /* @__PURE__ */ _safeDecode(ZodRealError);
 var safeEncodeAsync2 = /* @__PURE__ */ _safeEncodeAsync(ZodRealError);
 var safeDecodeAsync2 = /* @__PURE__ */ _safeDecodeAsync(ZodRealError);
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/classic/schemas.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/classic/schemas.js
 function _ensureDefaultLocale() {
   if (!globalConfig.localeError)
     config(en_default());
@@ -46781,11 +46781,11 @@ function preprocess(fn, schema) {
     out: schema
   });
 }
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/classic/iso.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/node_modules/zod/v4/classic/iso.js
 function datetime2(params) {
   return _isoDateTime(ZodISODateTime, params);
 }
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
 var MAX_ISSUES = 10;
 function limitIssues(schema) {
   let count = 0;
@@ -47661,14 +47661,14 @@ class UrlElicitationRequiredError extends McpError {
   }
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/interfaces.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/interfaces.js
 function isTerminal(status) {
   return status === "completed" || status === "failed" || status === "cancelled";
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/zod-to-json-schema/dist/esm/Options.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/zod-to-json-schema/dist/esm/Options.js
 var ignoreOverride = Symbol("Let zodToJsonSchema decide on which parser to use");
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/zod/v3/helpers/util.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/zod/v3/helpers/util.js
 var util;
 (function(util) {
   util.assertEqual = (_) => {};
@@ -47799,7 +47799,7 @@ var getParsedType = (data) => {
   }
 };
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/zod/v3/ZodError.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/zod/v3/ZodError.js
 var ZodIssueCode = util.arrayToEnum([
   "invalid_type",
   "invalid_literal",
@@ -47913,7 +47913,7 @@ ZodError.create = (issues) => {
   return error;
 };
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/zod/v3/locales/en.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/zod/v3/locales/en.js
 var errorMap = (issue, _ctx) => {
   let message;
   switch (issue.code) {
@@ -48016,13 +48016,13 @@ var errorMap = (issue, _ctx) => {
 };
 var en_default2 = errorMap;
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/zod/v3/errors.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/zod/v3/errors.js
 var overrideErrorMap = en_default2;
 function getErrorMap() {
   return overrideErrorMap;
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/zod/v3/helpers/parseUtil.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
   const { data, path, errorMaps, issueData } = params;
   const fullPath = [...path, ...issueData.path || []];
@@ -48128,14 +48128,14 @@ var isDirty = (x) => x.status === "dirty";
 var isValid = (x) => x.status === "valid";
 var isAsync = (x) => typeof Promise !== "undefined" && x instanceof Promise;
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/zod/v3/helpers/errorUtil.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/zod/v3/helpers/errorUtil.js
 var errorUtil;
 (function(errorUtil) {
   errorUtil.errToObj = (message) => typeof message === "string" ? { message } : message || {};
   errorUtil.toString = (message) => typeof message === "string" ? message : message?.message;
 })(errorUtil || (errorUtil = {}));
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/zod/v3/types.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/zod/v3/types.js
 class ParseInputLazyPath {
   constructor(parent, value, path, key) {
     this._cachedPath = [];
@@ -51479,9 +51479,9 @@ var nullableType = ZodNullable2.create;
 var preprocessType = ZodEffects.createWithPreprocess;
 var pipelineType = ZodPipeline.create;
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/zod-to-json-schema/dist/esm/parsers/string.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/zod-to-json-schema/dist/esm/parsers/string.js
 var ALPHA_NUMERIC = new Set("ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvxyz0123456789");
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-json-schema-compat.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-json-schema-compat.js
 function getMethodLiteral(schema) {
   const shape = getObjectShape(schema);
   const methodSchema = shape?.method;
@@ -51502,7 +51502,7 @@ function parseWithCompat(schema, data) {
   return result.data;
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/protocol.js
 var DEFAULT_REQUEST_TIMEOUT_MSEC = 60000;
 
 class Protocol {
@@ -52365,7 +52365,7 @@ function mergeCapabilities(base, additional) {
   return result;
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/dist/esm/validation/ajv-provider.js
 var import_ajv = __toESM(require_ajv(), 1);
 var import_ajv_formats = __toESM(require_dist(), 1);
 function createDefaultAjvInstance() {
@@ -52405,7 +52405,7 @@ class AjvJsonSchemaValidator {
   }
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/server.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/server.js
 class ExperimentalServerTasks {
   constructor(_server) {
     this._server = _server;
@@ -52483,7 +52483,7 @@ class ExperimentalServerTasks {
   }
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/helpers.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/dist/esm/experimental/tasks/helpers.js
 function assertToolsCallTaskCapability(requests, method, entityName) {
   if (!requests) {
     throw new Error(`${entityName} does not support task creation (required for ${method})`);
@@ -52518,7 +52518,7 @@ function assertClientRequestTaskCapability(requests, method, entityName) {
   }
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/dist/esm/server/index.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/dist/esm/server/index.js
 class Server extends Protocol {
   constructor(_serverInfo, options) {
     super(options);
@@ -52842,10 +52842,10 @@ class Server extends Protocol {
   }
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
 import process2 from "node:process";
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
 var STDIO_DEFAULT_MAX_BUFFER_SIZE = 10 * 1024 * 1024;
 
 class ReadBuffer {
@@ -52885,7 +52885,7 @@ function serializeMessage(message) {
 `;
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
 class StdioServerTransport {
   constructor(_stdin = process2.stdin, _stdout = process2.stdout, options) {
     this._stdin = _stdin;
@@ -52947,7 +52947,7 @@ class StdioServerTransport {
     });
   }
 }
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/config.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/config.ts
 import { mkdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
@@ -52986,6 +52986,16 @@ function parseZiweiAlgorithmEnv(raw, fallback) {
     return raw;
   return fallback;
 }
+function parseDaliurenNobleRuleEnv(raw, fallback) {
+  if (raw === "jia_wu_geng" || raw === "jia_yang_wu_geng")
+    return raw;
+  return fallback;
+}
+function parseDaliurenYueJiangModeEnv(raw, fallback) {
+  if (raw === "zhongqi" || raw === "solar_longitude")
+    return raw;
+  return fallback;
+}
 function loadPluginConfig(env = process.env) {
   const pluginRoot = env.PLUGIN_ROOT ? resolve(env.PLUGIN_ROOT) : resolve(process.cwd());
   const pluginDataDir = env.PLUGIN_DATA ? resolve(env.PLUGIN_DATA) : join(homedir(), ".eta", "plugins", "data", "divination");
@@ -53002,7 +53012,9 @@ function loadPluginConfig(env = process.env) {
     defaultLongitude: parseLongitudeEnv(env.DIVINATION_DEFAULT_LONGITUDE, 120),
     useTrueSolarTime: parseBooleanEnv(env.DIVINATION_USE_TRUE_SOLAR_TIME, true),
     ziHourMode: parseZiHourModeEnv(env.DIVINATION_ZI_HOUR_MODE?.trim(), "split"),
-    ziweiAlgorithm: parseZiweiAlgorithmEnv(env.DIVINATION_ZIWEI_ALGORITHM?.trim(), "default")
+    ziweiAlgorithm: parseZiweiAlgorithmEnv(env.DIVINATION_ZIWEI_ALGORITHM?.trim(), "default"),
+    daliurenNobleRule: parseDaliurenNobleRuleEnv(env.DIVINATION_DALIUREN_NOBLE_RULE?.trim(), "jia_wu_geng"),
+    daliurenYueJiangMode: parseDaliurenYueJiangModeEnv(env.DIVINATION_DALIUREN_YUEJIANG_MODE?.trim(), "zhongqi")
   };
 }
 function ensurePluginDataDir(config = loadPluginConfig()) {
@@ -53010,394 +53022,10 @@ function ensurePluginDataDir(config = loadPluginConfig()) {
   return config.pluginDataDir;
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/engines/liuyao/index.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/daliuren/index.ts
 var import_lunar_javascript2 = __toESM(require_lunar_javascript(), 1);
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/engines/solar-time.ts
-var DEFAULT_STANDARD_MERIDIAN = 120;
-var BRANCHES = [
-  "子",
-  "丑",
-  "寅",
-  "卯",
-  "辰",
-  "巳",
-  "午",
-  "未",
-  "申",
-  "酉",
-  "戌",
-  "亥"
-];
-var CHINESE_HOUR_NAMES = [
-  "早子时",
-  "丑时",
-  "寅时",
-  "卯时",
-  "辰时",
-  "巳时",
-  "午时",
-  "未时",
-  "申时",
-  "酉时",
-  "戌时",
-  "亥时",
-  "晚子时"
-];
-function pad2(n) {
-  return String(n).padStart(2, "0");
-}
-function pad4(n) {
-  return String(n).padStart(4, "0");
-}
-function isLeapYear(year) {
-  return year % 4 === 0 && year % 100 !== 0 || year % 400 === 0;
-}
-function parseSolarDateString(dateStr) {
-  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(dateStr.trim());
-  if (!m) {
-    throw new Error(`Invalid solar date "${dateStr}": expected YYYY-MM-DD`);
-  }
-  const year = Number(m[1]);
-  const month = Number(m[2]);
-  const day = Number(m[3]);
-  if (month < 1 || month > 12 || day < 1 || day > 31) {
-    throw new Error(`Solar date out of range: "${dateStr}"`);
-  }
-  const check = new Date(Date.UTC(year, month - 1, day));
-  if (check.getUTCFullYear() !== year || check.getUTCMonth() + 1 !== month || check.getUTCDate() !== day) {
-    throw new Error(`Non-existent calendar date: "${dateStr}"`);
-  }
-  return { year, month, day };
-}
-function parseClockTimeString(timeStr) {
-  const m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(timeStr.trim());
-  if (!m) {
-    throw new Error(`Invalid clock time "${timeStr}": expected HH:MM or HH:MM:SS`);
-  }
-  const hour = Number(m[1]);
-  const minute = Number(m[2]);
-  const second = m[3] !== undefined ? Number(m[3]) : 0;
-  if (hour < 0 || hour > 23 || minute < 0 || minute > 59 || second < 0 || second > 59) {
-    throw new Error(`Clock time out of 24h range: "${timeStr}"`);
-  }
-  return { hour, minute, second };
-}
-function getDayOfYear(year, month, day) {
-  const startUtc = Date.UTC(year, 0, 1);
-  const targetUtc = Date.UTC(year, month - 1, day);
-  return Math.round((targetUtc - startUtc) / 86400000) + 1;
-}
-function computeLongitudeOffsetMinutes(longitude, standardMeridian = DEFAULT_STANDARD_MERIDIAN) {
-  if (!Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
-    throw new Error(`Longitude must be within [-180, 180], got ${longitude}`);
-  }
-  if (!Number.isFinite(standardMeridian) || standardMeridian < -180 || standardMeridian > 180) {
-    throw new Error(`Standard meridian must be within [-180, 180], got ${standardMeridian}`);
-  }
-  return (longitude - standardMeridian) * 4;
-}
-function computeEquationOfTimeMinutes(year, month, day, hour = 12, minute = 0, second = 0) {
-  const daysInYear = isLeapYear(year) ? 366 : 365;
-  const doy = getDayOfYear(year, month, day);
-  const fractionalHour = hour + minute / 60 + second / 3600;
-  const gamma = 2 * Math.PI / daysInYear * (doy - 1 + (fractionalHour - 12) / 24);
-  const eot = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma) - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
-  return eot;
-}
-function hourToRawTimeIndex(hour) {
-  if (hour === 0)
-    return 0;
-  if (hour === 23)
-    return 12;
-  return Math.floor((hour + 1) / 2);
-}
-function timeIndexToBranch(timeIndex) {
-  if (timeIndex < 0 || timeIndex > 12 || !Number.isInteger(timeIndex)) {
-    throw new Error(`Invalid timeIndex ${timeIndex}: expected integer 0..12`);
-  }
-  if (timeIndex === 0 || timeIndex === 12)
-    return "子";
-  return BRANCHES[timeIndex];
-}
-function shiftSolarDate(dateStr, deltaDays) {
-  const { year, month, day } = parseSolarDateString(dateStr);
-  const shifted = new Date(Date.UTC(year, month - 1, day + deltaDays));
-  return `${pad4(shifted.getUTCFullYear())}-${pad2(shifted.getUTCMonth() + 1)}-${pad2(shifted.getUTCDate())}`;
-}
-function resolveTrueSolarTime(input) {
-  const { year, month, day } = parseSolarDateString(input.date);
-  const { hour, minute, second } = parseClockTimeString(input.time);
-  const longitude = input.longitude ?? DEFAULT_STANDARD_MERIDIAN;
-  const standardMeridian = input.standardMeridian ?? DEFAULT_STANDARD_MERIDIAN;
-  const useTrueSolarTime = input.useTrueSolarTime ?? true;
-  const ziHourMode = input.ziHourMode ?? "split";
-  const clockDate = `${pad4(year)}-${pad2(month)}-${pad2(day)}`;
-  const clockTime = `${pad2(hour)}:${pad2(minute)}:${pad2(second)}`;
-  const rawLonOffset = computeLongitudeOffsetMinutes(longitude, standardMeridian);
-  const rawEot = computeEquationOfTimeMinutes(year, month, day, hour, minute, second);
-  const longitudeOffsetMinutes = useTrueSolarTime ? rawLonOffset : 0;
-  const equationOfTimeMinutes = useTrueSolarTime ? rawEot : 0;
-  const totalOffsetMinutes = longitudeOffsetMinutes + equationOfTimeMinutes;
-  const baseEpochMs = Date.UTC(year, month - 1, day, hour, minute, second);
-  const offsetSeconds = Math.round(totalOffsetMinutes * 60);
-  const trueEpochMs = baseEpochMs + offsetSeconds * 1000;
-  const trueDt = new Date(trueEpochMs);
-  const tYear = trueDt.getUTCFullYear();
-  const tMonth = trueDt.getUTCMonth() + 1;
-  const tDay = trueDt.getUTCDate();
-  const tHour = trueDt.getUTCHours();
-  const tMinute = trueDt.getUTCMinutes();
-  const tSecond = trueDt.getUTCSeconds();
-  const trueSolarDate = `${pad4(tYear)}-${pad2(tMonth)}-${pad2(tDay)}`;
-  const trueSolarTime = `${pad2(tHour)}:${pad2(tMinute)}:${pad2(tSecond)}`;
-  const baseMidnightMs = Date.UTC(year, month - 1, day);
-  const trueMidnightMs = Date.UTC(tYear, tMonth - 1, tDay);
-  const civilDayDelta = Math.round((trueMidnightMs - baseMidnightMs) / 86400000);
-  const isLateZi = tHour === 23;
-  const isEarlyZi = tHour === 0;
-  const rawTimeIndex = hourToRawTimeIndex(tHour);
-  let effectiveSolarDate = trueSolarDate;
-  let iztroTimeIndex = rawTimeIndex;
-  if (isLateZi && ziHourMode === "next_day") {
-    effectiveSolarDate = shiftSolarDate(trueSolarDate, 1);
-    iztroTimeIndex = 0;
-  }
-  const hourBranch = timeIndexToBranch(iztroTimeIndex);
-  const chineseHourName = CHINESE_HOUR_NAMES[iztroTimeIndex];
-  return {
-    clockDate,
-    clockTime,
-    longitude,
-    standardMeridian,
-    useTrueSolarTime,
-    ziHourMode,
-    longitudeOffsetMinutes,
-    equationOfTimeMinutes,
-    totalOffsetMinutes,
-    trueSolarDate,
-    trueSolarTime,
-    effectiveSolarDate,
-    civilDayDelta,
-    isLateZi,
-    isEarlyZi,
-    hourBranch,
-    chineseHourName,
-    iztroTimeIndex,
-    trueSolarComponents: {
-      year: tYear,
-      month: tMonth,
-      day: tDay,
-      hour: tHour,
-      minute: tMinute,
-      second: tSecond
-    }
-  };
-}
-function parseFlexibleDateTime(raw, now = new Date) {
-  if (!raw || raw.trim() === "") {
-    return instantToUtc8Clock(now);
-  }
-  const trimmed = raw.trim();
-  if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(trimmed)) {
-    const { year, month, day } = parseSolarDateString(trimmed);
-    const date = `${pad4(year)}-${pad2(month)}-${pad2(day)}`;
-    return {
-      date,
-      time: "12:00:00",
-      normalizedIso: `${date}T12:00:00+08:00`
-    };
-  }
-  const wallMatch = /^(\d{4}-\d{1,2}-\d{1,2})[T\s](\d{1,2}:\d{2}(?::\d{2})?)$/.exec(trimmed);
-  if (wallMatch) {
-    const { year, month, day } = parseSolarDateString(wallMatch[1]);
-    const { hour, minute, second } = parseClockTimeString(wallMatch[2]);
-    const date = `${pad4(year)}-${pad2(month)}-${pad2(day)}`;
-    const time = `${pad2(hour)}:${pad2(minute)}:${pad2(second)}`;
-    return {
-      date,
-      time,
-      normalizedIso: `${date}T${time}+08:00`
-    };
-  }
-  const parsed = new Date(trimmed);
-  if (Number.isNaN(parsed.getTime())) {
-    throw new Error(`Unrecognized datetime string: "${raw}"`);
-  }
-  return instantToUtc8Clock(parsed);
-}
-function instantToUtc8Clock(instant) {
-  const utc8Ms = instant.getTime() + 8 * 3600 * 1000;
-  const d = new Date(utc8Ms);
-  const date = `${pad4(d.getUTCFullYear())}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
-  const time = `${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}:${pad2(d.getUTCSeconds())}`;
-  return {
-    date,
-    time,
-    normalizedIso: `${date}T${time}+08:00`
-  };
-}
-
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/engines/liuyao/cast.ts
-var import_lunar_javascript = __toESM(require_lunar_javascript(), 1);
-var XIANTIAN_TRIGRAMS = [
-  { num: 1, name: "乾", bits: [1, 1, 1] },
-  { num: 2, name: "兑", bits: [1, 1, 0] },
-  { num: 3, name: "离", bits: [1, 0, 1] },
-  { num: 4, name: "震", bits: [1, 0, 0] },
-  { num: 5, name: "巽", bits: [0, 1, 1] },
-  { num: 6, name: "坎", bits: [0, 1, 0] },
-  { num: 7, name: "艮", bits: [0, 0, 1] },
-  { num: 8, name: "坤", bits: [0, 0, 0] }
-];
-function xiantianRemainderToTrigram(sum) {
-  const rem = (sum % 8 + 8) % 8;
-  const idx = rem === 0 ? 8 : rem;
-  return XIANTIAN_TRIGRAMS[idx - 1];
-}
-function remainderToMovingPosition(sum) {
-  const rem = (sum % 6 + 6) % 6;
-  return rem === 0 ? 6 : rem;
-}
-function isValidYaoValue(v) {
-  return v === 6 || v === 7 || v === 8 || v === 9;
-}
-function byteLow3BitsToYao(byte) {
-  const c0 = (byte & 1) !== 0 ? 3 : 2;
-  const c1 = (byte & 2) !== 0 ? 3 : 2;
-  const c2 = (byte & 4) !== 0 ? 3 : 2;
-  const yao = c0 + c1 + c2;
-  return { yao, coins: [c0, c1, c2] };
-}
-function castCoinRandom() {
-  const bytes = new Uint8Array(6);
-  globalThis.crypto.getRandomValues(bytes);
-  const lines = [];
-  const coinDesc = [];
-  const movingPositions = [];
-  for (let i = 0;i < 6; i++) {
-    const { yao, coins } = byteLow3BitsToYao(bytes[i]);
-    lines.push(yao);
-    coinDesc.push(`[${coins.join("+")}=${yao}]`);
-    if (yao === 6 || yao === 9) {
-      movingPositions.push(i + 1);
-    }
-  }
-  return {
-    method: "coin_random",
-    lines,
-    movingPositions,
-    castDetail: `三枚铜钱加密随机摇卦：${coinDesc.join(" ")}`
-  };
-}
-function castManualLines(rawLines) {
-  if (!Array.isArray(rawLines) || rawLines.length !== 6) {
-    throw new Error(`manual_lines requires an array of exactly 6 numbers (6|7|8|9), got length ${Array.isArray(rawLines) ? rawLines.length : "non-array"}`);
-  }
-  const lines = [];
-  const movingPositions = [];
-  for (let i = 0;i < 6; i++) {
-    const v = rawLines[i];
-    if (!isValidYaoValue(v)) {
-      throw new Error(`Invalid yao value at line ${i + 1}: ${String(v)} (expected 6, 7, 8, or 9)`);
-    }
-    lines.push(v);
-    if (v === 6 || v === 9)
-      movingPositions.push(i + 1);
-  }
-  return {
-    method: "manual_lines",
-    lines,
-    movingPositions,
-    castDetail: `手动指定六爻值（初爻->上爻）：[${lines.join(", ")}]`
-  };
-}
-function buildSingleMovingLines(lowerBits, upperBits, movingPos) {
-  const allBits = [...lowerBits, ...upperBits];
-  const lines = allBits.map((bit, idx) => {
-    const pos = idx + 1;
-    if (pos === movingPos) {
-      return bit === 1 ? 9 : 6;
-    }
-    return bit === 1 ? 7 : 8;
-  });
-  return lines;
-}
-function castByNumbers(numbers) {
-  if (!Array.isArray(numbers) || numbers.length !== 2 && numbers.length !== 3) {
-    throw new Error(`numbers method requires 2 or 3 positive integers, got ${Array.isArray(numbers) ? numbers.length : "non-array"}`);
-  }
-  for (const n of numbers) {
-    if (typeof n !== "number" || !Number.isInteger(n) || n <= 0) {
-      throw new Error(`numbers method requires positive integers (> 0), got ${String(n)}`);
-    }
-  }
-  const n1 = numbers[0];
-  const n2 = numbers[1];
-  const n3 = numbers.length === 3 ? numbers[2] : n1 + n2;
-  const upper = xiantianRemainderToTrigram(n1);
-  const lower = xiantianRemainderToTrigram(n2);
-  const movingPos = remainderToMovingPosition(n3);
-  const lines = buildSingleMovingLines(lower.bits, upper.bits, movingPos);
-  return {
-    method: "numbers",
-    lines,
-    movingPositions: [movingPos],
-    castDetail: `报数起卦 [${numbers.join(", ")}] -> 上卦${upper.name}(${upper.num})、下卦${lower.name}(${lower.num})、动爻第${movingPos}爻`
-  };
-}
-function castByDateTime(params) {
-  const { year, month, day, hour, minute, second = 0, ziHourMode = "split" } = params;
-  let solar = import_lunar_javascript.Solar.fromYmdHms(year, month, day, hour, minute, second);
-  if (hour === 23 && ziHourMode === "next_day") {
-    const nextDay = import_lunar_javascript.Solar.fromYmd(year, month, day).next(1);
-    solar = import_lunar_javascript.Solar.fromYmdHms(nextDay.getYear(), nextDay.getMonth(), nextDay.getDay(), 0, minute, second);
-  }
-  const lunar = solar.getLunar();
-  const yearBranchNum = lunar.getYearZhiIndex() + 1;
-  const lunarMonthNum = Math.abs(lunar.getMonth());
-  const lunarDayNum = lunar.getDay();
-  const hourBranchNum = lunar.getTimeZhiIndex() + 1;
-  const upperSum = yearBranchNum + lunarMonthNum + lunarDayNum;
-  const totalSum = upperSum + hourBranchNum;
-  const upper = xiantianRemainderToTrigram(upperSum);
-  const lower = xiantianRemainderToTrigram(totalSum);
-  const movingPos = remainderToMovingPosition(totalSum);
-  const lines = buildSingleMovingLines(lower.bits, upper.bits, movingPos);
-  return {
-    method: "datetime",
-    lines,
-    movingPositions: [movingPos],
-    castDetail: `时间起卦（年支数${yearBranchNum}+农历${lunarMonthNum}月+${lunarDayNum}日=${upperSum}，加时支数${hourBranchNum}=${totalSum}）-> 上卦${upper.name}、下卦${lower.name}、动爻第${movingPos}爻`
-  };
-}
-function executeCast(params) {
-  switch (params.method) {
-    case "coin_random":
-      return castCoinRandom();
-    case "manual_lines":
-      if (!params.lines) {
-        throw new Error("lines parameter is required when method is 'manual_lines'");
-      }
-      return castManualLines(params.lines);
-    case "numbers":
-      if (!params.numbers) {
-        throw new Error("numbers parameter is required when method is 'numbers'");
-      }
-      return castByNumbers(params.numbers);
-    case "datetime":
-      return castByDateTime({
-        ...params.dateTimeComponents,
-        ziHourMode: params.ziHourMode
-      });
-    default: {
-      const exhaustive = params.method;
-      throw new Error(`Unsupported cast method: ${String(exhaustive)}`);
-    }
-  }
-}
-
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/engines/liuyao/classics.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/liuyao/classics.ts
 var ZHOUYI_CLASSICS_BY_KING_WEN = {
   1: {
     greatImage: "天行健，君子以自强不息。",
@@ -54356,7 +53984,7 @@ function buildLiuyaoClassicalNotes(params) {
   return notes;
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/engines/liuyao/najia.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/liuyao/najia.ts
 var TRIGRAM_BITS_TO_NAME = {
   "111": "乾",
   "110": "兑",
@@ -54749,7 +54377,7 @@ function resolveFuShenMap(primaryMeta, primaryLines) {
   return { missingRelatives, fuShenByPosition };
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/engines/liuyao/relations.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/liuyao/relations.ts
 var SIX_SPIRIT_ORDER = [
   "青龙",
   "朱雀",
@@ -54790,7 +54418,7 @@ var STEMS = [
   "壬",
   "癸"
 ];
-var BRANCHES2 = [
+var BRANCHES = [
   "子",
   "丑",
   "寅",
@@ -54806,12 +54434,12 @@ var BRANCHES2 = [
 ];
 function computeXunKong(dayStem, dayBranch) {
   const sIdx = STEMS.indexOf(dayStem);
-  const bIdx = BRANCHES2.indexOf(dayBranch);
+  const bIdx = BRANCHES.indexOf(dayBranch);
   if (sIdx < 0 || bIdx < 0) {
     throw new Error(`Invalid stem/branch for XunKong: ${dayStem}${dayBranch}`);
   }
   const lead = (bIdx - sIdx + 12) % 12;
-  return [BRANCHES2[(lead + 10) % 12], BRANCHES2[(lead + 11) % 12]];
+  return [BRANCHES[(lead + 10) % 12], BRANCHES[(lead + 11) % 12]];
 }
 var BRANCH_CLASH = {
   子: "午",
@@ -54997,7 +54625,2230 @@ function evaluateLineRelations(params) {
   };
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/engines/liuyao/index.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/solar-time.ts
+var DEFAULT_STANDARD_MERIDIAN = 120;
+var BRANCHES2 = [
+  "子",
+  "丑",
+  "寅",
+  "卯",
+  "辰",
+  "巳",
+  "午",
+  "未",
+  "申",
+  "酉",
+  "戌",
+  "亥"
+];
+var CHINESE_HOUR_NAMES = [
+  "早子时",
+  "丑时",
+  "寅时",
+  "卯时",
+  "辰时",
+  "巳时",
+  "午时",
+  "未时",
+  "申时",
+  "酉时",
+  "戌时",
+  "亥时",
+  "晚子时"
+];
+function pad2(n) {
+  return String(n).padStart(2, "0");
+}
+function pad4(n) {
+  return String(n).padStart(4, "0");
+}
+function isLeapYear(year) {
+  return year % 4 === 0 && year % 100 !== 0 || year % 400 === 0;
+}
+function parseSolarDateString(dateStr) {
+  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(dateStr.trim());
+  if (!m) {
+    throw new Error(`Invalid solar date "${dateStr}": expected YYYY-MM-DD`);
+  }
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  if (month < 1 || month > 12 || day < 1 || day > 31) {
+    throw new Error(`Solar date out of range: "${dateStr}"`);
+  }
+  const check = new Date(Date.UTC(year, month - 1, day));
+  if (check.getUTCFullYear() !== year || check.getUTCMonth() + 1 !== month || check.getUTCDate() !== day) {
+    throw new Error(`Non-existent calendar date: "${dateStr}"`);
+  }
+  return { year, month, day };
+}
+function parseClockTimeString(timeStr) {
+  const m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec(timeStr.trim());
+  if (!m) {
+    throw new Error(`Invalid clock time "${timeStr}": expected HH:MM or HH:MM:SS`);
+  }
+  const hour = Number(m[1]);
+  const minute = Number(m[2]);
+  const second = m[3] !== undefined ? Number(m[3]) : 0;
+  if (hour < 0 || hour > 23 || minute < 0 || minute > 59 || second < 0 || second > 59) {
+    throw new Error(`Clock time out of 24h range: "${timeStr}"`);
+  }
+  return { hour, minute, second };
+}
+function getDayOfYear(year, month, day) {
+  const startUtc = Date.UTC(year, 0, 1);
+  const targetUtc = Date.UTC(year, month - 1, day);
+  return Math.round((targetUtc - startUtc) / 86400000) + 1;
+}
+function computeLongitudeOffsetMinutes(longitude, standardMeridian = DEFAULT_STANDARD_MERIDIAN) {
+  if (!Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+    throw new Error(`Longitude must be within [-180, 180], got ${longitude}`);
+  }
+  if (!Number.isFinite(standardMeridian) || standardMeridian < -180 || standardMeridian > 180) {
+    throw new Error(`Standard meridian must be within [-180, 180], got ${standardMeridian}`);
+  }
+  return (longitude - standardMeridian) * 4;
+}
+function computeEquationOfTimeMinutes(year, month, day, hour = 12, minute = 0, second = 0) {
+  const daysInYear = isLeapYear(year) ? 366 : 365;
+  const doy = getDayOfYear(year, month, day);
+  const fractionalHour = hour + minute / 60 + second / 3600;
+  const gamma = 2 * Math.PI / daysInYear * (doy - 1 + (fractionalHour - 12) / 24);
+  const eot = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma) - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
+  return eot;
+}
+function hourToRawTimeIndex(hour) {
+  if (hour === 0)
+    return 0;
+  if (hour === 23)
+    return 12;
+  return Math.floor((hour + 1) / 2);
+}
+function timeIndexToBranch(timeIndex) {
+  if (timeIndex < 0 || timeIndex > 12 || !Number.isInteger(timeIndex)) {
+    throw new Error(`Invalid timeIndex ${timeIndex}: expected integer 0..12`);
+  }
+  if (timeIndex === 0 || timeIndex === 12)
+    return "子";
+  return BRANCHES2[timeIndex];
+}
+function shiftSolarDate(dateStr, deltaDays) {
+  const { year, month, day } = parseSolarDateString(dateStr);
+  const shifted = new Date(Date.UTC(year, month - 1, day + deltaDays));
+  return `${pad4(shifted.getUTCFullYear())}-${pad2(shifted.getUTCMonth() + 1)}-${pad2(shifted.getUTCDate())}`;
+}
+function resolveTrueSolarTime(input) {
+  const { year, month, day } = parseSolarDateString(input.date);
+  const { hour, minute, second } = parseClockTimeString(input.time);
+  const longitude = input.longitude ?? DEFAULT_STANDARD_MERIDIAN;
+  const standardMeridian = input.standardMeridian ?? DEFAULT_STANDARD_MERIDIAN;
+  const useTrueSolarTime = input.useTrueSolarTime ?? true;
+  const ziHourMode = input.ziHourMode ?? "split";
+  const clockDate = `${pad4(year)}-${pad2(month)}-${pad2(day)}`;
+  const clockTime = `${pad2(hour)}:${pad2(minute)}:${pad2(second)}`;
+  const rawLonOffset = computeLongitudeOffsetMinutes(longitude, standardMeridian);
+  const rawEot = computeEquationOfTimeMinutes(year, month, day, hour, minute, second);
+  const longitudeOffsetMinutes = useTrueSolarTime ? rawLonOffset : 0;
+  const equationOfTimeMinutes = useTrueSolarTime ? rawEot : 0;
+  const totalOffsetMinutes = longitudeOffsetMinutes + equationOfTimeMinutes;
+  const baseEpochMs = Date.UTC(year, month - 1, day, hour, minute, second);
+  const offsetSeconds = Math.round(totalOffsetMinutes * 60);
+  const trueEpochMs = baseEpochMs + offsetSeconds * 1000;
+  const trueDt = new Date(trueEpochMs);
+  const tYear = trueDt.getUTCFullYear();
+  const tMonth = trueDt.getUTCMonth() + 1;
+  const tDay = trueDt.getUTCDate();
+  const tHour = trueDt.getUTCHours();
+  const tMinute = trueDt.getUTCMinutes();
+  const tSecond = trueDt.getUTCSeconds();
+  const trueSolarDate = `${pad4(tYear)}-${pad2(tMonth)}-${pad2(tDay)}`;
+  const trueSolarTime = `${pad2(tHour)}:${pad2(tMinute)}:${pad2(tSecond)}`;
+  const baseMidnightMs = Date.UTC(year, month - 1, day);
+  const trueMidnightMs = Date.UTC(tYear, tMonth - 1, tDay);
+  const civilDayDelta = Math.round((trueMidnightMs - baseMidnightMs) / 86400000);
+  const isLateZi = tHour === 23;
+  const isEarlyZi = tHour === 0;
+  const rawTimeIndex = hourToRawTimeIndex(tHour);
+  let effectiveSolarDate = trueSolarDate;
+  let iztroTimeIndex = rawTimeIndex;
+  if (isLateZi && ziHourMode === "next_day") {
+    effectiveSolarDate = shiftSolarDate(trueSolarDate, 1);
+    iztroTimeIndex = 0;
+  }
+  const hourBranch = timeIndexToBranch(iztroTimeIndex);
+  const chineseHourName = CHINESE_HOUR_NAMES[iztroTimeIndex];
+  return {
+    clockDate,
+    clockTime,
+    longitude,
+    standardMeridian,
+    useTrueSolarTime,
+    ziHourMode,
+    longitudeOffsetMinutes,
+    equationOfTimeMinutes,
+    totalOffsetMinutes,
+    trueSolarDate,
+    trueSolarTime,
+    effectiveSolarDate,
+    civilDayDelta,
+    isLateZi,
+    isEarlyZi,
+    hourBranch,
+    chineseHourName,
+    iztroTimeIndex,
+    trueSolarComponents: {
+      year: tYear,
+      month: tMonth,
+      day: tDay,
+      hour: tHour,
+      minute: tMinute,
+      second: tSecond
+    }
+  };
+}
+function parseFlexibleDateTime(raw, now = new Date) {
+  if (!raw || raw.trim() === "") {
+    return instantToUtc8Clock(now);
+  }
+  const trimmed = raw.trim();
+  if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(trimmed)) {
+    const { year, month, day } = parseSolarDateString(trimmed);
+    const date = `${pad4(year)}-${pad2(month)}-${pad2(day)}`;
+    return {
+      date,
+      time: "12:00:00",
+      normalizedIso: `${date}T12:00:00+08:00`
+    };
+  }
+  const wallMatch = /^(\d{4}-\d{1,2}-\d{1,2})[T\s](\d{1,2}:\d{2}(?::\d{2})?)$/.exec(trimmed);
+  if (wallMatch) {
+    const { year, month, day } = parseSolarDateString(wallMatch[1]);
+    const { hour, minute, second } = parseClockTimeString(wallMatch[2]);
+    const date = `${pad4(year)}-${pad2(month)}-${pad2(day)}`;
+    const time = `${pad2(hour)}:${pad2(minute)}:${pad2(second)}`;
+    return {
+      date,
+      time,
+      normalizedIso: `${date}T${time}+08:00`
+    };
+  }
+  const parsed = new Date(trimmed);
+  if (Number.isNaN(parsed.getTime())) {
+    throw new Error(`Unrecognized datetime string: "${raw}"`);
+  }
+  return instantToUtc8Clock(parsed);
+}
+function instantToUtc8Clock(instant) {
+  const utc8Ms = instant.getTime() + 8 * 3600 * 1000;
+  const d = new Date(utc8Ms);
+  const date = `${pad4(d.getUTCFullYear())}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
+  const time = `${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}:${pad2(d.getUTCSeconds())}`;
+  return {
+    date,
+    time,
+    normalizedIso: `${date}T${time}+08:00`
+  };
+}
+
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/daliuren/board.ts
+var import_lunar_javascript = __toESM(require_lunar_javascript(), 1);
+var HEAVENLY_STEMS = [
+  "甲",
+  "乙",
+  "丙",
+  "丁",
+  "戊",
+  "己",
+  "庚",
+  "辛",
+  "壬",
+  "癸"
+];
+var EARTHLY_BRANCHES = [
+  "子",
+  "丑",
+  "寅",
+  "卯",
+  "辰",
+  "巳",
+  "午",
+  "未",
+  "申",
+  "酉",
+  "戌",
+  "亥"
+];
+var STEM_ELEMENTS = {
+  甲: "木",
+  乙: "木",
+  丙: "火",
+  丁: "火",
+  戊: "土",
+  己: "土",
+  庚: "金",
+  辛: "金",
+  壬: "水",
+  癸: "水"
+};
+var BRANCH_ELEMENTS = {
+  子: "水",
+  丑: "土",
+  寅: "木",
+  卯: "木",
+  辰: "土",
+  巳: "火",
+  午: "火",
+  未: "土",
+  申: "金",
+  酉: "金",
+  戌: "土",
+  亥: "水"
+};
+var STEM_YINYANG = {
+  甲: "阳",
+  乙: "阴",
+  丙: "阳",
+  丁: "阴",
+  戊: "阳",
+  己: "阴",
+  庚: "阳",
+  辛: "阴",
+  壬: "阳",
+  癸: "阴"
+};
+var BRANCH_YINYANG = {
+  子: "阳",
+  丑: "阴",
+  寅: "阳",
+  卯: "阴",
+  辰: "阳",
+  巳: "阴",
+  午: "阳",
+  未: "阴",
+  申: "阳",
+  酉: "阴",
+  戌: "阳",
+  亥: "阴"
+};
+var DAY_STEM_JI_GONG = {
+  甲: "寅",
+  乙: "辰",
+  丙: "巳",
+  丁: "未",
+  戊: "巳",
+  己: "未",
+  庚: "申",
+  辛: "戌",
+  壬: "亥",
+  癸: "丑"
+};
+var MONTH_GENERAL_NAMES = {
+  亥: "登明",
+  戌: "河魁",
+  酉: "从魁",
+  申: "传送",
+  未: "小吉",
+  午: "胜光",
+  巳: "太乙",
+  辰: "天罡",
+  卯: "太冲",
+  寅: "功曹",
+  丑: "大吉",
+  子: "神后"
+};
+var ZHONGQI_TO_YUEJIANG = {
+  雨水: "亥",
+  春分: "戌",
+  谷雨: "酉",
+  小满: "申",
+  夏至: "未",
+  大暑: "午",
+  处暑: "巳",
+  秋分: "辰",
+  霜降: "卯",
+  小雪: "寅",
+  冬至: "丑",
+  大寒: "子"
+};
+var HEAVENLY_GENERALS_ORDER = [
+  "贵人",
+  "螣蛇",
+  "朱雀",
+  "六合",
+  "勾陈",
+  "青龙",
+  "天空",
+  "白虎",
+  "太常",
+  "玄武",
+  "太阴",
+  "天后"
+];
+var HEAVENLY_GENERAL_META = {
+  贵人: { short: "贵", element: "土", auspice: "吉", homeBranch: "丑", meaning: "百神之主，主尊长、上司、批文、提携与解厄" },
+  螣蛇: { short: "蛇", element: "火", auspice: "凶", homeBranch: "巳", meaning: "主虚惊、怪异、反复纠缠、思虑焦虑与突发波动" },
+  朱雀: { short: "雀", element: "火", auspice: "凶", homeBranch: "午", meaning: "主文书、信息、口舌是非、宣讲谈判与考试音信" },
+  六合: { short: "合", element: "木", auspice: "吉", homeBranch: "卯", meaning: "主合作、交易、媒妁婚姻、签约撮合与团队协同" },
+  勾陈: { short: "勾", element: "土", auspice: "凶", homeBranch: "辰", meaning: "主田土房产、制度牵制、拖延滞留、争执与旧事勾连" },
+  青龙: { short: "龙", element: "木", auspice: "吉", homeBranch: "寅", meaning: "主财帛喜庆、升迁获利、正财进益与文书吉庆" },
+  天空: { short: "空", element: "土", auspice: "凶", homeBranch: "戌", meaning: "主虚言、空头承诺、契约漏洞、文书创意与有名无实" },
+  白虎: { short: "虎", element: "金", auspice: "凶", homeBranch: "申", meaning: "主威权果断、急迫压力、疾痛伤损、道路奔波与刚烈变革" },
+  太常: { short: "常", element: "土", auspice: "吉", homeBranch: "未", meaning: "主衣禄宴饮、日常俸禄、礼仪职称与平稳安泰" },
+  玄武: { short: "玄", element: "水", auspice: "凶", homeBranch: "子", meaning: "主暗昧耗散、遗失盗耗、私下运作与信息不透明" },
+  太阴: { short: "阴", element: "金", auspice: "吉", homeBranch: "酉", meaning: "主阴私暗助、幕后策划、女贵扶持与周密筹谋" },
+  天后: { short: "后", element: "水", auspice: "吉", homeBranch: "亥", meaning: "主恩泽庇护、慈爱怀柔、内助福利与阴私休养" }
+};
+var NOBLE_TABLE_JIA_WU_GENG = {
+  甲: { day: "丑", night: "未" },
+  戊: { day: "丑", night: "未" },
+  庚: { day: "丑", night: "未" },
+  乙: { day: "子", night: "申" },
+  己: { day: "子", night: "申" },
+  丙: { day: "亥", night: "酉" },
+  丁: { day: "亥", night: "酉" },
+  壬: { day: "巳", night: "卯" },
+  癸: { day: "巳", night: "卯" },
+  辛: { day: "午", night: "寅" }
+};
+var NOBLE_TABLE_JIA_YANG_WU_GENG = {
+  甲: { day: "未", night: "丑" },
+  戊: { day: "丑", night: "未" },
+  庚: { day: "丑", night: "未" },
+  乙: { day: "子", night: "申" },
+  己: { day: "子", night: "申" },
+  丙: { day: "亥", night: "酉" },
+  丁: { day: "亥", night: "酉" },
+  壬: { day: "卯", night: "巳" },
+  癸: { day: "巳", night: "卯" },
+  辛: { day: "午", night: "寅" }
+};
+function stemIndex(stem) {
+  return HEAVENLY_STEMS.indexOf(stem);
+}
+function branchIndex(branch) {
+  return EARTHLY_BRANCHES.indexOf(branch);
+}
+function elementProduces2(a, b) {
+  return a === "木" && b === "火" || a === "火" && b === "土" || a === "土" && b === "金" || a === "金" && b === "水" || a === "水" && b === "木";
+}
+function elementOvercomes2(a, b) {
+  return a === "木" && b === "土" || a === "土" && b === "水" || a === "水" && b === "火" || a === "火" && b === "金" || a === "金" && b === "木";
+}
+function computeSixRelative(dayStemElement, targetElement) {
+  if (dayStemElement === targetElement)
+    return "兄弟";
+  if (elementProduces2(dayStemElement, targetElement))
+    return "子孙";
+  if (elementOvercomes2(dayStemElement, targetElement))
+    return "妻财";
+  if (elementOvercomes2(targetElement, dayStemElement))
+    return "官鬼";
+  return "父母";
+}
+function clashBranch(b) {
+  return EARTHLY_BRANCHES[(branchIndex(b) + 6) % 12];
+}
+function sixHarmonyBranch(b) {
+  const map = {
+    子: "丑",
+    丑: "子",
+    寅: "亥",
+    亥: "寅",
+    卯: "戌",
+    戌: "卯",
+    辰: "酉",
+    酉: "辰",
+    巳: "申",
+    申: "巳",
+    午: "未",
+    未: "午"
+  };
+  return map[b];
+}
+function stemCombinePartner(s) {
+  return HEAVENLY_STEMS[(stemIndex(s) + 5) % 10];
+}
+function punishBranch(b) {
+  const map = {
+    寅: "巳",
+    巳: "申",
+    申: "寅",
+    丑: "戌",
+    戌: "未",
+    未: "丑",
+    子: "卯",
+    卯: "子",
+    辰: "辰",
+    午: "午",
+    酉: "酉",
+    亥: "亥"
+  };
+  return map[b];
+}
+function computeYiMa(branch) {
+  if (branch === "申" || branch === "子" || branch === "辰")
+    return "寅";
+  if (branch === "寅" || branch === "午" || branch === "戌")
+    return "申";
+  if (branch === "巳" || branch === "酉" || branch === "丑")
+    return "亥";
+  return "巳";
+}
+function nextTrineBranch(branch) {
+  return EARTHLY_BRANCHES[(branchIndex(branch) + 4) % 12];
+}
+function isDefaultDaytimeBranch(zhanShi) {
+  const idx = branchIndex(zhanShi);
+  return idx >= 3 && idx <= 8;
+}
+function computeSolarEclipticLongitude(year, month, day, hour, minute, second) {
+  const utcMs = Date.UTC(year, month - 1, day, hour - 8, minute, second);
+  const jd = utcMs / 86400000 + 2440587.5;
+  const T = (jd - 2451545) / 36525;
+  const L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+  const M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+  const Mrad = M * Math.PI / 180;
+  const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(Mrad) + (0.019993 - 0.000101 * T) * Math.sin(2 * Mrad) + 0.000289 * Math.sin(3 * Mrad);
+  const trueLong = L0 + C;
+  const omega = 125.04 - 1934.136 * T;
+  const apparent = trueLong - 0.00569 - 0.00478 * Math.sin(omega * Math.PI / 180);
+  return (apparent % 360 + 360) % 360;
+}
+var ECLIPTIC_SECTOR_TO_YUEJIANG = [
+  "戌",
+  "酉",
+  "申",
+  "未",
+  "午",
+  "巳",
+  "辰",
+  "卯",
+  "寅",
+  "丑",
+  "子",
+  "亥"
+];
+function resolveYueJiang(params) {
+  if (params.override) {
+    return {
+      yueJiang: params.override,
+      yueJiangName: MONTH_GENERAL_NAMES[params.override],
+      detail: "手动指定月将：" + params.override + "（" + MONTH_GENERAL_NAMES[params.override] + "）"
+    };
+  }
+  const solar = import_lunar_javascript.Solar.fromYmdHms(params.year, params.month, params.day, params.hour, params.minute, params.second);
+  const lunar = solar.getLunar();
+  if (params.mode === "solar_longitude") {
+    const lon = computeSolarEclipticLongitude(params.year, params.month, params.day, params.hour, params.minute, params.second);
+    const sector = Math.floor(lon / 30) % 12;
+    const yj = ECLIPTIC_SECTOR_TO_YUEJIANG[sector];
+    return {
+      yueJiang: yj,
+      yueJiangName: MONTH_GENERAL_NAMES[yj],
+      detail: "太阳视黄经 " + lon.toFixed(2) + "° 过宫定将：" + yj + "（" + MONTH_GENERAL_NAMES[yj] + "）"
+    };
+  }
+  const prevQi = lunar.getPrevQi(false);
+  const nextQi = lunar.getNextQi(false);
+  const qiName = prevQi ? prevQi.getName() : "春分";
+  const qiTime = prevQi ? prevQi.getSolar().toYmdHms() : "";
+  const nextName = nextQi ? nextQi.getName() : "";
+  const nextTime = nextQi ? nextQi.getSolar().toYmdHms() : "";
+  const yj = ZHONGQI_TO_YUEJIANG[qiName] ?? "戌";
+  return {
+    yueJiang: yj,
+    yueJiangName: MONTH_GENERAL_NAMES[yj],
+    detail: "中气换将：已交" + qiName + "（" + qiTime + "）用" + yj + "将" + MONTH_GENERAL_NAMES[yj] + (nextName ? "，未交" + nextName + "（" + nextTime + "）" : "")
+  };
+}
+function heavenBranchAtEarth(earthBranch, yueJiang, zhanShi) {
+  const shift = (branchIndex(yueJiang) - branchIndex(zhanShi) + 12) % 12;
+  return EARTHLY_BRANCHES[(branchIndex(earthBranch) + shift) % 12];
+}
+function earthBranchUnderHeaven(heavenBranch, yueJiang, zhanShi) {
+  const shift = (branchIndex(yueJiang) - branchIndex(zhanShi) + 12) % 12;
+  return EARTHLY_BRANCHES[(branchIndex(heavenBranch) - shift + 12) % 12];
+}
+function computeXunAndDunGan(dayStem, dayBranch) {
+  const sIdx = stemIndex(dayStem);
+  const bIdx = branchIndex(dayBranch);
+  const xunStartBranchIdx = (bIdx - sIdx + 12) % 12;
+  const xunShouBranch = EARTHLY_BRANCHES[xunStartBranchIdx];
+  const xunKong = computeXunKong(dayStem, dayBranch);
+  const dunGanByBranch = {};
+  for (const b of EARTHLY_BRANCHES) {
+    dunGanByBranch[b] = null;
+  }
+  for (let i = 0;i < 10; i++) {
+    const branch = EARTHLY_BRANCHES[(xunStartBranchIdx + i) % 12];
+    dunGanByBranch[branch] = HEAVENLY_STEMS[i];
+  }
+  return {
+    xunName: "甲" + xunShouBranch + "旬",
+    xunShou: "甲",
+    xunShouBranch,
+    xunKong,
+    dunGanByBranch
+  };
+}
+function buildHeavenlyGeneralsMap(params) {
+  const isDayNoble = params.isDayNobleOverride !== undefined ? params.isDayNobleOverride : isDefaultDaytimeBranch(params.zhanShi);
+  const table = params.nobleRule === "jia_yang_wu_geng" ? NOBLE_TABLE_JIA_YANG_WU_GENG : NOBLE_TABLE_JIA_WU_GENG;
+  const entry = table[params.dayStem];
+  const nobleHeavenBranch = isDayNoble ? entry.day : entry.night;
+  const nobleEarthBranch = earthBranchUnderHeaven(nobleHeavenBranch, params.yueJiang, params.zhanShi);
+  const earthIdx = branchIndex(nobleEarthBranch);
+  const isClockwise = earthIdx === 11 || earthIdx >= 0 && earthIdx <= 4;
+  const nobleDirection = isClockwise ? "顺行" : "逆行";
+  const generalByHeavenBranch = {};
+  const nobleHeavenIdx = branchIndex(nobleHeavenBranch);
+  for (let offset = 0;offset < 12; offset++) {
+    const hIdx = isClockwise ? (nobleHeavenIdx + offset) % 12 : (nobleHeavenIdx - offset + 12) % 12;
+    const hb = EARTHLY_BRANCHES[hIdx];
+    generalByHeavenBranch[hb] = HEAVENLY_GENERALS_ORDER[offset];
+  }
+  return {
+    isDayNoble,
+    nobleHeavenBranch,
+    nobleEarthBranch,
+    nobleDirection,
+    generalByHeavenBranch
+  };
+}
+var HOSTED_STEMS_BY_EARTH_BRANCH = (() => {
+  const map = {};
+  for (const b of EARTHLY_BRANCHES)
+    map[b] = [];
+  for (const s of HEAVENLY_STEMS) {
+    map[DAY_STEM_JI_GONG[s]].push(s);
+  }
+  return map;
+})();
+function buildPalacesAndFourLessons(params) {
+  const { fourPillars, yueJiang, zhanShi, dunGanByBranch, generalByHeavenBranch } = params;
+  const dayStem = fourPillars.dayStem;
+  const dayBranch = fourPillars.dayBranch;
+  const dayElem = STEM_ELEMENTS[dayStem];
+  const monthBranch = fourPillars.monthBranch;
+  const [kongA, kongB] = fourPillars.xunKong;
+  const palaces = EARTHLY_BRANCHES.map((eb) => {
+    const hb = heavenBranchAtEarth(eb, yueJiang, zhanShi);
+    const hElem = BRANCH_ELEMENTS[hb];
+    const gen = generalByHeavenBranch[hb];
+    const genMeta = HEAVENLY_GENERAL_META[gen];
+    const monthStrength = computeMonthStrength(monthBranch, hElem);
+    return {
+      earthBranch: eb,
+      earthElement: BRANCH_ELEMENTS[eb],
+      heavenBranch: hb,
+      heavenElement: hElem,
+      monthGeneralName: MONTH_GENERAL_NAMES[hb],
+      general: gen,
+      generalShort: genMeta.short,
+      generalElement: genMeta.element,
+      generalAuspice: genMeta.auspice,
+      dunStem: dunGanByBranch[hb],
+      isHeavenXunKong: hb === kongA || hb === kongB,
+      isEarthXunKong: eb === kongA || eb === kongB,
+      monthStrength,
+      relativeToDay: computeSixRelative(dayElem, hElem),
+      hostedDayStems: [...HOSTED_STEMS_BY_EARTH_BRANCH[eb]],
+      shenSha: []
+    };
+  });
+  function evaluateLessonRelation(topElem, bottomElem) {
+    if (elementOvercomes2(bottomElem, topElem))
+      return "下贼上";
+    if (elementOvercomes2(topElem, bottomElem))
+      return "上克下";
+    if (elementProduces2(bottomElem, topElem))
+      return "下生上";
+    if (elementProduces2(topElem, bottomElem))
+      return "上生下";
+    return "比和";
+  }
+  function makeLesson(index, label, bottomLabel, bottomElement, earthPalace) {
+    const topBranch = heavenBranchAtEarth(earthPalace, yueJiang, zhanShi);
+    const topElement = BRANCH_ELEMENTS[topBranch];
+    const general = generalByHeavenBranch[topBranch];
+    return {
+      index,
+      label,
+      topBranch,
+      topElement,
+      bottomLabel,
+      bottomElement,
+      earthPalace,
+      general,
+      generalShort: HEAVENLY_GENERAL_META[general].short,
+      dunStem: dunGanByBranch[topBranch],
+      isXunKong: topBranch === kongA || topBranch === kongB,
+      relativeToDay: computeSixRelative(dayElem, topElement),
+      relation: evaluateLessonRelation(topElement, bottomElement)
+    };
+  }
+  const jiGong = DAY_STEM_JI_GONG[dayStem];
+  const l1 = makeLesson(1, "一课(干阳)", dayStem, dayElem, jiGong);
+  const l2 = makeLesson(2, "二课(干阴)", l1.topBranch, l1.topElement, l1.topBranch);
+  const l3 = makeLesson(3, "三课(支阳)", dayBranch, BRANCH_ELEMENTS[dayBranch], dayBranch);
+  const l4 = makeLesson(4, "四课(支阴)", l3.topBranch, l3.topElement, l3.topBranch);
+  return {
+    palaces,
+    fourLessons: [l1, l2, l3, l4]
+  };
+}
+function parseGanZhiPillar(raw, fieldLabel = "干支") {
+  const trimmed = raw.trim();
+  if (trimmed.length !== 2) {
+    throw new Error(fieldLabel + ' "' + raw + '" 格式无效：应为 2 字六十甲子干支（如 "甲子"）');
+  }
+  const stem = trimmed[0];
+  const branch = trimmed[1];
+  const sIdx = stemIndex(stem);
+  const bIdx = branchIndex(branch);
+  if (sIdx < 0 || bIdx < 0) {
+    throw new Error(fieldLabel + ' "' + raw + '" 含非法天干或地支');
+  }
+  if (sIdx % 2 !== bIdx % 2) {
+    throw new Error(fieldLabel + ' "' + raw + '" 阴阳失配，不在六十甲子之列');
+  }
+  return { stem, branch, pillar: stem + branch };
+}
+function computeNianMing(params) {
+  const {
+    birthYear,
+    birthSolarDate,
+    gender,
+    yueJiang,
+    zhanShi,
+    generalByHeavenBranch
+  } = params;
+  let benMingStem;
+  let benMingBranch;
+  let effectiveBirthTaiSuiYear = birthYear;
+  if (birthSolarDate && /^\d{4}-\d{1,2}-\d{1,2}$/.test(birthSolarDate.trim())) {
+    const parts = birthSolarDate.trim().split("-").map(Number);
+    const solar = import_lunar_javascript.Solar.fromYmdHms(parts[0], parts[1], parts[2], 12, 0, 0);
+    const ec = solar.getLunar().getEightChar();
+    benMingStem = ec.getYearGan();
+    benMingBranch = ec.getYearZhi();
+    const stdStemIdx = ((parts[0] - 4) % 10 + 10) % 10;
+    if (stemIndex(benMingStem) !== stdStemIdx) {
+      effectiveBirthTaiSuiYear = parts[0] - 1;
+    } else {
+      effectiveBirthTaiSuiYear = parts[0];
+    }
+  } else {
+    const sIdx = ((birthYear - 4) % 10 + 10) % 10;
+    const bIdx = ((birthYear - 4) % 12 + 12) % 12;
+    benMingStem = HEAVENLY_STEMS[sIdx];
+    benMingBranch = EARTHLY_BRANCHES[bIdx];
+  }
+  let effectiveCastTaiSuiYear = params.castYear;
+  const castStdStemIdx = ((params.castYear - 4) % 10 + 10) % 10;
+  if (stemIndex(params.castYearStem) === (castStdStemIdx - 1 + 10) % 10) {
+    effectiveCastTaiSuiYear = params.castYear - 1;
+  } else if (stemIndex(params.castYearStem) === (castStdStemIdx + 1) % 10) {
+    effectiveCastTaiSuiYear = params.castYear + 1;
+  }
+  const nominalAge = Math.max(1, effectiveCastTaiSuiYear - effectiveBirthTaiSuiYear + 1);
+  const offset = nominalAge - 1;
+  const jiaZiIdx = gender === "male" ? (2 + offset) % 60 : ((8 - offset % 60) % 60 + 60) % 60;
+  const xingNianStem = HEAVENLY_STEMS[jiaZiIdx % 10];
+  const xingNianBranch = EARTHLY_BRANCHES[jiaZiIdx % 12];
+  const benMingTopBranch = heavenBranchAtEarth(benMingBranch, yueJiang, zhanShi);
+  const xingNianTopBranch = heavenBranchAtEarth(xingNianBranch, yueJiang, zhanShi);
+  return {
+    birthYear: effectiveBirthTaiSuiYear,
+    gender,
+    genderLabel: gender === "male" ? "男（乾造）" : "女（坤造）",
+    nominalAge,
+    benMingStemBranch: benMingStem + benMingBranch,
+    benMingBranch,
+    benMingTopBranch,
+    benMingTopGeneral: generalByHeavenBranch[benMingTopBranch],
+    xingNianStemBranch: xingNianStem + xingNianBranch,
+    xingNianBranch,
+    xingNianTopBranch,
+    xingNianTopGeneral: generalByHeavenBranch[xingNianTopBranch]
+  };
+}
+
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/daliuren/classics.ts
+var RENGUI_DOCTRINE_CLASSICS = {
+  tiGang: {
+    source: "《壬归·卷一·总纲》",
+    quote: "占时为先锋门，月将为值事门，日干为外事门，日辰为内事门，初传为发端门，中传为移易门，末传为归计门，年命为变体门。"
+  },
+  keChuan: {
+    source: "《壬归·卷一·课传总论》",
+    quote: "四课明主客之定象，三传决事体之初终；课吉传凶者先成后败，课凶传吉者先阻后通。"
+  },
+  nianMing: {
+    source: "《壬归·卷二·变体门》",
+    quote: "三传定事之成败，年命主己之吉凶；传凶而年命乘吉神生干者终免于祸，传吉而年命乘凶将克干者美中生忧。"
+  },
+  kongWang: {
+    source: "《大六壬指南·卷一·空亡论》",
+    quote: "空亡最忌发用与末传：初空则事无发端，中空则半途稽留，末空则终无结果；唯忧讼病灾逢空反吉。"
+  }
+};
+var JIUZONGMEN_CLASSICS = {
+  元首: {
+    source: "《大六壬指南·九宗门》",
+    quote: "元首课，一上克下，尊统乎卑，事自外来，顺天应人，公明正大。"
+  },
+  重审: {
+    source: "《大六壬指南·九宗门》",
+    quote: "重审课，一下贼上，事起于内，先难后易，凡事须再三详审而后可动。"
+  },
+  知一: {
+    source: "《大六壬指南·九宗门》",
+    quote: "知一课，二克取比，两事并起而择一从己，恩威皆出于同类。"
+  },
+  涉害: {
+    source: "《大六壬指南·九宗门》",
+    quote: "涉害课，历归本家计克深浅，主经历风波险阻而后得成，深谋持重则吉。"
+  },
+  见机: {
+    source: "《大六壬指南·九宗门》",
+    quote: "涉害同深取四孟为见机，贵在察微知著，乘机速断则无滞。"
+  },
+  察微: {
+    source: "《大六壬指南·九宗门》",
+    quote: "涉害同深无孟取四仲为察微，宜审察秋毫，防微杜渐。"
+  },
+  缀瑕: {
+    source: "《六壬大全·涉害篇》",
+    quote: "涉害深浅孟仲俱同，刚日取干上为缀瑕，主美中微疵，须自修省。"
+  },
+  复等: {
+    source: "《六壬大全·涉害篇》",
+    quote: "涉害同深孟仲相等，柔日取支上为复等，主彼此钧敌，宜守内待时。"
+  },
+  蒿矢: {
+    source: "《大六壬指南·九宗门》",
+    quote: "遥克神克日为蒿矢，如蒿作矢，远来相射而力弱，外有虚警而实害轻。"
+  },
+  弹射: {
+    source: "《大六壬指南·九宗门》",
+    quote: "遥克日克神为弹射，如持弹射物，用力于远，中否须审旺衰与空实。"
+  },
+  虎视: {
+    source: "《大六壬指南·九宗门》",
+    quote: "刚日昴星名虎视转蓬，外刚内惧，俯仰受制，进退宜守正待机。"
+  },
+  冬蛇掩目: {
+    source: "《大六壬指南·九宗门》",
+    quote: "柔日昴星名冬蛇掩目，晦迹韬光，潜藏隐伏，妄动招尤，静守免咎。"
+  },
+  别责: {
+    source: "《大六壬指南·九宗门》",
+    quote: "三课不备入别责，主求全责备、借力旁求，中末归干终须自任其责。"
+  },
+  八专: {
+    source: "《大六壬指南·九宗门》",
+    quote: "两课无克号八专，干支同位，主客不分，专权独断则易生偏颇。"
+  },
+  独足: {
+    source: "《大六壬指南·八专章》",
+    quote: "己未日酉加未三传皆酉名独足，孤立难行，只宜静守本分，不宜远举。"
+  },
+  自任: {
+    source: "《大六壬指南·伏吟章》",
+    quote: "六甲伏吟名自任，天地不动，呻吟淹滞，以静制动则安，躁进则困。"
+  },
+  自信: {
+    source: "《大六壬指南·伏吟章》",
+    quote: "柔日伏吟无克名自信，事多稽留牵绊，宜退守内审，待冲开之期。"
+  },
+  不虞: {
+    source: "《大六壬指南·伏吟章》",
+    quote: "伏吟下贼名不虞，静中忽起风波，防意外掣肘与内部生变。"
+  },
+  "无依(井栏射)": {
+    source: "《大六壬指南·反吟章》",
+    quote: "反吟无克名无依井栏射，驿马发用，主反复动摇、去来不定，事难一蹴而就。"
+  },
+  反吟: {
+    source: "《大六壬指南·反吟章》",
+    quote: "反吟主反复无常、去而复返；新谋合作逢之易散，久病久讼逢冲反解。"
+  }
+};
+var GENERAL_CLASSICS = {
+  贵人: {
+    source: "《大六壬指南·天将论》",
+    quote: "贵人为百神之主，顺治则名正言顺、上人提携，逆治则令多阻隔、先逆后顺。"
+  },
+  螣蛇: {
+    source: "《大六壬指南·天将论》",
+    quote: "螣蛇火神，主虚惊怪异、忧疑缠绵；生干乘旺则奇巧应变，克干休囚则惊恐纠葛。"
+  },
+  朱雀: {
+    source: "《大六壬指南·天将论》",
+    quote: "朱雀主文书词讼、信息口舌；旺相生干则捷报成文，克干作鬼则是非口角。"
+  },
+  六合: {
+    source: "《大六壬指南·天将论》",
+    quote: "六合木神，主和合交易、婚姻媒妁、成就签约；忌落空亡反成虚约。"
+  },
+  勾陈: {
+    source: "《大六壬指南·天将论》",
+    quote: "勾陈土将，主田土印信、勾连迟滞、争讼牵绊；旺相为掌印专责，休囚为株连拖延。"
+  },
+  青龙: {
+    source: "《大六壬指南·天将论》",
+    quote: "青龙万福之神，主财帛喜庆、婚姻迁官；最喜乘旺生干，忌落空陷与受克。"
+  },
+  天空: {
+    source: "《大六壬指南·天将论》",
+    quote: "天空主奏书契约、奴婢虚诈；占文策学术则高明出众，占财物信约则防空言失信。"
+  },
+  白虎: {
+    source: "《大六壬指南·天将论》",
+    quote: "白虎金神，主威权果决、道路奔波、疾损惊危；制鬼生干反主威权速发，克干则防急迫折损。"
+  },
+  太常: {
+    source: "《大六壬指南·天将论》",
+    quote: "太常主衣冠俸禄、酒食宴会、印绶礼仪；乘旺生合主职禄安稳、财食丰足。"
+  },
+  玄武: {
+    source: "《大六壬指南·天将论》",
+    quote: "玄武水神，主暗昧遗失、盗耗奸私；旺相制鬼为巧计奇谋，克干临财则防暗耗欺瞒。"
+  },
+  太阴: {
+    source: "《大六壬指南·天将论》",
+    quote: "太阴主阴私隐秘、女贵暗扶、幕后筹策；生合日干主暗中得助，刑冲则防阴私牵累。"
+  },
+  天后: {
+    source: "《大六壬指南·天将论》",
+    quote: "天后水神，主恩泽怀柔、内助庇荫；乘吉生干主恩宠休祥，休囚空陷则溺爱迁延。"
+  }
+};
+var PATTERN_CLASSICS = {
+  san_qi: {
+    source: "《大六壬指南·课经》",
+    quote: "旬奇发用或入三传，百祸潜消，凡谋皆遂，转凶为吉。"
+  },
+  liu_yi: {
+    source: "《大六壬指南·课经》",
+    quote: "旬首六仪入传，如得尊长纲维，众事有统，顺理成章。"
+  },
+  zhu_yin: {
+    source: "《凌福之·毕法赋》",
+    quote: "戌巳丙丁俱入传，铸印乘轩官爵迁；若逢午冲名破印，好事临门防折损。"
+  },
+  zhuo_lun: {
+    source: "《凌福之·毕法赋》",
+    quote: "卯临申位发初传，斫轮格成名利全；良工雕琢方成器，先历辛勤后执权。"
+  },
+  xuan_yuan: {
+    source: "《大六壬指南·课经》",
+    quote: "三马聚传号轩辕，出行迁改速如弦；求官赴任皆神速，久病占之防变迁。"
+  },
+  lian_zhu_forward: {
+    source: "《凌福之·毕法赋》",
+    quote: "三传进茹顺连珠，步步登高势有余；占求升进皆顺遂，唯忌空亡半途虚。"
+  },
+  lian_zhu_backward: {
+    source: "《凌福之·毕法赋》",
+    quote: "三传退茹逆连珠，宜退宜藏莫强图；急流勇退方无咎，妄进贪求反受辜。"
+  },
+  jian_chuan_forward: {
+    source: "《凌福之·毕法赋》",
+    quote: "三传顺间进间传，跨越腾骧势向前；中间隔位防超躐，循序周详事可圆。"
+  },
+  jian_chuan_backward: {
+    source: "《凌福之·毕法赋》",
+    quote: "三传逆间退间传，抽身退步保周全；事宜收敛休轻进，守旧安常免悔愆。"
+  },
+  di_sheng: {
+    source: "《凌福之·毕法赋》",
+    quote: "三传递生人举荐，展转相生福泽绵；众力扶持事易就，求官求财皆吉占。"
+  },
+  di_ke: {
+    source: "《凌福之·毕法赋》",
+    quote: "三传递克众人欺，层层受制事多违；只宜谨慎防连累，莫信虚言妄作为。"
+  },
+  zhan_guan: {
+    source: "《凌福之·毕法赋》",
+    quote: "天罡河魁加干支，发用名为斩关时；利逃利出超羁绊，破旧开新莫迟疑。"
+  },
+  you_zi: {
+    source: "《大六壬指南·课经》",
+    quote: "三传皆土又逢丁马天马，名游子课，主行人远出、动摇迁徙、居处不宁。"
+  },
+  du_e: {
+    source: "《大六壬指南·课经》",
+    quote: "四课三上克下或三下贼上，名度厄课，主上下交困、处境维艰，宜忍耐修省以度厄关。"
+  },
+  wu_lu_jue_si: {
+    source: "《大六壬指南·课经》",
+    quote: "四课四上俱克下名无禄，四下俱贼上名绝嗣；孤立无援、内外逼迫，切忌轻举妄动。"
+  },
+  fu_gui: {
+    source: "《凌福之·毕法赋》",
+    quote: "贵人乘旺临干支，更入三传富贵奇；财官禄马相扶助，名利双收百事宜。"
+  },
+  rong_hua: {
+    source: "《大六壬指南·课经》",
+    quote: "禄马贵人入课传，名荣华课，君子迁官进职，常人获利亨通。"
+  },
+  de_qing: {
+    source: "《凌福之·毕法赋》",
+    quote: "德禄入传更乘吉将，名德庆课，主以德获福、上人嘉许、庆贺临门。"
+  },
+  he_huan: {
+    source: "《大六壬指南·课经》",
+    quote: "干支相合或三传三合成局乘六合青龙，名合欢课，主合作投契、婚姻成就、众志成城。"
+  },
+  he_mei: {
+    source: "《凌福之·毕法赋》",
+    quote: "干支上神相生相合，主客和美，彼此情投意合，商议求谋无不顺遂。"
+  },
+  san_he_ju: {
+    source: "《凌福之·毕法赋》",
+    quote: "三传合局事相连，众力同心缔结坚；吉事逢之绵远固，凶讼逢之久纠缠。"
+  },
+  gui_lin_chen_xu: {
+    source: "《凌福之·毕法赋》",
+    quote: "贵人履狱临辰戌，公私不宁心怀疑；尊长受困难施力，凡事韬光且待时。"
+  },
+  chu_zao_jia_kong: {
+    source: "《凌福之·毕法赋》",
+    quote: "初遭夹克不由己，发用空亡事莫追；开端受制宜审慎，待出本旬始有为。"
+  },
+  gui_mu_gan_zhi: {
+    source: "《凌福之·毕法赋》",
+    quote: "日辰上见墓神覆，昏晦迷蒙事欠明；冲开墓库方醒悟，守静徐图莫强行。"
+  }
+};
+function buildDaliurenClassicalNotes(params) {
+  const { jiuZongMen, fourLessons, patterns, nianMing } = params;
+  const notes = [];
+  const seenQuotes = new Set;
+  function pushNote(entry, target, trigger) {
+    if (seenQuotes.has(entry.quote))
+      return;
+    seenQuotes.add(entry.quote);
+    notes.push({
+      source: entry.source,
+      target,
+      quote: entry.quote,
+      trigger
+    });
+  }
+  pushNote(RENGUI_DOCTRINE_CLASSICS.tiGang, "八门提纲", "大六壬《壬归》先锋/值事/外事/内事/发端/移易/归计/变体八门总纲");
+  const subKey = jiuZongMen.subPattern.replace(/^反吟·/, "").replace(/·杜传$/, "").replace(/\(伏吟\)$/, "");
+  const jzmEntry = JIUZONGMEN_CLASSICS[jiuZongMen.subPattern] ?? JIUZONGMEN_CLASSICS[subKey] ?? (jiuZongMen.isFanYin ? JIUZONGMEN_CLASSICS["反吟"] : undefined) ?? JIUZONGMEN_CLASSICS[jiuZongMen.zongmen];
+  if (jzmEntry) {
+    pushNote(jzmEntry, jiuZongMen.zongmen + "·" + jiuZongMen.subPattern, jiuZongMen.derivation);
+  }
+  const chu = jiuZongMen.transmissions[0];
+  const chuGenEntry = GENERAL_CLASSICS[chu.general];
+  pushNote(chuGenEntry, "初传" + chu.branch + "乘" + chu.general, "发端门初传" + chu.branch + "乘" + chu.general + "（" + chu.relativeToDay + "）");
+  const ganTop = fourLessons[0];
+  if (ganTop.general !== chu.general) {
+    pushNote(GENERAL_CLASSICS[ganTop.general], "干上" + ganTop.topBranch + "乘" + ganTop.general, "外事门第一课干上" + ganTop.topBranch + "乘" + ganTop.general);
+  } else {
+    const zhiTop = fourLessons[2];
+    if (zhiTop.general !== chu.general) {
+      pushNote(GENERAL_CLASSICS[zhiTop.general], "支上" + zhiTop.topBranch + "乘" + zhiTop.general, "内事门第三课支上" + zhiTop.topBranch + "乘" + zhiTop.general);
+    }
+  }
+  for (const pat of patterns) {
+    if (notes.length >= 8)
+      break;
+    pushNote({ source: pat.classicalSource, quote: pat.classicalQuote }, pat.name, pat.evidence);
+  }
+  const kongSteps = jiuZongMen.transmissions.filter((t) => t.isXunKong);
+  if (kongSteps.length > 0 && notes.length < 9) {
+    pushNote(RENGUI_DOCTRINE_CLASSICS.kongWang, kongSteps.map((k) => k.label + k.branch + "旬空").join("、"), "三传逢空：" + kongSteps.map((k) => k.label + k.branch).join("、"));
+  }
+  if (nianMing && notes.length < 10) {
+    pushNote(RENGUI_DOCTRINE_CLASSICS.nianMing, "本命" + nianMing.benMingStemBranch + "/行年" + nianMing.xingNianStemBranch, "本命上神" + nianMing.benMingTopBranch + "(" + nianMing.benMingTopGeneral + ")，行年上神" + nianMing.xingNianTopBranch + "(" + nianMing.xingNianTopGeneral + ")");
+  }
+  if (notes.length < 4) {
+    pushNote(RENGUI_DOCTRINE_CLASSICS.keChuan, "四课三传权衡", "四课主客定象与三传初终演变");
+  }
+  return notes.slice(0, 10);
+}
+
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/daliuren/jiuzongmen.ts
+function getPalaceRank(branch) {
+  if (branch === "寅" || branch === "申" || branch === "巳" || branch === "亥") {
+    return { label: "孟", score: 3 };
+  }
+  if (branch === "子" || branch === "午" || branch === "卯" || branch === "酉") {
+    return { label: "仲", score: 2 };
+  }
+  return { label: "季", score: 1 };
+}
+function evaluateSheHaiGuiJia(lesson, modeType) {
+  const startIdx = branchIndex(lesson.earthPalace);
+  const homeIdx = branchIndex(lesson.topBranch);
+  const topElem = lesson.topElement;
+  let depth = 0;
+  const steps = [];
+  let cur = startIdx;
+  for (let step = 0;step < 12; step++) {
+    if (cur === homeIdx && step > 0)
+      break;
+    const eb = EARTHLY_BRANCHES[cur];
+    const hits = [];
+    if (modeType === "zei") {
+      if (elementOvercomes2(BRANCH_ELEMENTS[eb], topElem)) {
+        depth++;
+        hits.push(eb);
+      }
+      for (const hs of HOSTED_STEMS_BY_EARTH_BRANCH[eb]) {
+        if (elementOvercomes2(STEM_ELEMENTS[hs], topElem)) {
+          depth++;
+          hits.push(hs);
+        }
+      }
+    } else {
+      if (elementOvercomes2(topElem, BRANCH_ELEMENTS[eb])) {
+        depth++;
+        hits.push(eb);
+      }
+      for (const hs of HOSTED_STEMS_BY_EARTH_BRANCH[eb]) {
+        if (elementOvercomes2(topElem, STEM_ELEMENTS[hs])) {
+          depth++;
+          hits.push(hs);
+        }
+      }
+    }
+    if (hits.length > 0) {
+      steps.push(eb + "(" + hits.join(",") + ")");
+    }
+    if (cur === homeIdx && step === 0)
+      break;
+    cur = (cur + 1) % 12;
+    if (cur === homeIdx)
+      break;
+  }
+  return {
+    depth,
+    trace: steps.length > 0 ? steps.join("→") : "归家零克"
+  };
+}
+function deriveJiuZongMen(params) {
+  const {
+    dayStem,
+    dayBranch,
+    xunKong,
+    yueJiang,
+    zhanShi,
+    fourLessons,
+    dunGanByBranch,
+    generalByHeavenBranch
+  } = params;
+  const sheHaiMode = params.sheHaiMode ?? "guijia";
+  const isYangDay = STEM_YINYANG[dayStem] === "阳";
+  const dayElem = STEM_ELEMENTS[dayStem];
+  const [kongA, kongB] = xunKong;
+  const H = (eb) => heavenBranchAtEarth(eb, yueJiang, zhanShi);
+  const E = (hb) => earthBranchUnderHeaven(hb, yueJiang, zhanShi);
+  const isFuYin = yueJiang === zhanShi;
+  const isFanYin = clashBranch(yueJiang) === zhanShi;
+  const distinctLessonCount = new Set(fourLessons.map((l) => l.topBranch)).size;
+  const [l1, l2, l3, l4] = fourLessons;
+  const zeiLessons = fourLessons.filter((l) => l.relation === "下贼上");
+  const keLessons = fourLessons.filter((l) => l.relation === "上克下");
+  function buildTransmissions(branches) {
+    const labels = ["初传", "中传", "末传"];
+    const gates = ["发端门", "移易门", "归计门"];
+    const items = branches.map((b, idx) => {
+      const elem = BRANCH_ELEMENTS[b];
+      const gen = generalByHeavenBranch[b];
+      const eb = E(b);
+      const isKong = b === kongA || b === kongB;
+      const isEarthKong = eb === kongA || eb === kongB;
+      const kongState = isKong ? "旬空" : isEarthKong ? "陷空" : "不空";
+      return {
+        step: idx + 1,
+        label: labels[idx],
+        gateName: gates[idx],
+        branch: b,
+        element: elem,
+        monthGeneralName: MONTH_GENERAL_NAMES[b],
+        general: gen,
+        generalShort: HEAVENLY_GENERAL_META[gen].short,
+        dunStem: dunGanByBranch[b],
+        isXunKong: isKong,
+        kongState,
+        earthBranch: eb,
+        relativeToDay: computeSixRelative(dayElem, elem),
+        shenSha: []
+      };
+    });
+    return [items[0], items[1], items[2]];
+  }
+  if (isFuYin) {
+    if (zeiLessons.length > 0 || keLessons.length > 0) {
+      const hit = zeiLessons[0] ?? keLessons[0];
+      const isZei = zeiLessons.length > 0;
+      const chu = hit.topBranch;
+      let zhong = punishBranch(chu);
+      let usedClashZhong = false;
+      if (zhong === chu) {
+        zhong = clashBranch(chu);
+        usedClashZhong = true;
+      }
+      let mo = punishBranch(zhong);
+      if (mo === zhong || mo === chu) {
+        mo = clashBranch(zhong);
+      }
+      return {
+        zongmen: "伏吟",
+        subPattern: isZei ? "不虞" : "元首(伏吟)",
+        distinctLessonCount,
+        isFuYin: true,
+        isFanYin: false,
+        sheHaiMode,
+        derivation: "天地伏吟而第" + hit.index + "课有" + (isZei ? "下贼上（不虞）" : "上克下") + "，取" + chu + "发初传，" + (usedClashZhong ? "初传自刑取冲" : "初传三刑取") + zhong + "为中传，再取" + mo + "为末传。",
+        transmissions: buildTransmissions([chu, zhong, mo])
+      };
+    }
+    const chu = isYangDay ? l1.topBranch : l3.topBranch;
+    let zhong = punishBranch(chu);
+    let isDuChuan = false;
+    if (zhong === chu) {
+      zhong = isYangDay ? l3.topBranch : l1.topBranch;
+      isDuChuan = true;
+    }
+    let mo = punishBranch(zhong);
+    if (mo === zhong || mo === chu) {
+      mo = clashBranch(zhong);
+    }
+    const baseSub = isYangDay ? "自任" : "自信";
+    const subPattern = isDuChuan ? baseSub + "·杜传" : baseSub;
+    return {
+      zongmen: "伏吟",
+      subPattern,
+      distinctLessonCount,
+      isFuYin: true,
+      isFanYin: false,
+      sheHaiMode,
+      derivation: "六甲伏吟无贼克，" + (isYangDay ? "刚日自任取干上" : "柔日自信取支上") + chu + "为初传；" + (isDuChuan ? "初传自刑杜传，改取" + (isYangDay ? "支上" : "干上") + zhong + "为中传" : "初传刑取" + zhong + "为中传") + "，末传取" + mo + "。",
+      transmissions: buildTransmissions([chu, zhong, mo])
+    };
+  }
+  function resolveCandidates(rawCandidates, modeType, originKind) {
+    const byTop = new Map;
+    const orderPref = isYangDay ? [1, 2, 3, 4] : [3, 4, 1, 2];
+    for (const item of rawCandidates) {
+      const existing = byTop.get(item.topBranch);
+      if (!existing) {
+        byTop.set(item.topBranch, item);
+      } else if (orderPref.indexOf(item.index) < orderPref.indexOf(existing.index)) {
+        byTop.set(item.topBranch, item);
+      }
+    }
+    const candidates = Array.from(byTop.values());
+    if (candidates.length === 1) {
+      const only = candidates[0];
+      const sub = modeType === "zei" ? "重审" : "元首";
+      return {
+        zongmen: isFanYin ? "反吟" : "贼克",
+        subPattern: isFanYin ? "反吟·" + sub : sub,
+        chu: only.topBranch,
+        derivation: (modeType === "zei" ? "四课唯第" + only.index + "课下贼上（重审）" : "四课无下贼上，唯第" + only.index + "课上克下（元首）") + "，取" + only.topBranch + "发初传，顺取天盘上神为中末传。"
+      };
+    }
+    const dayYY = STEM_YINYANG[dayStem];
+    const biMatches = candidates.filter((c) => BRANCH_YINYANG[c.topBranch] === dayYY);
+    if (biMatches.length === 1) {
+      const chosen = biMatches[0];
+      return {
+        zongmen: isFanYin ? "反吟" : originKind === "yaoke" ? "遥克" : "比用",
+        subPattern: isFanYin ? "反吟·知一" : "知一",
+        chu: chosen.topBranch,
+        derivation: "四课有" + candidates.length + "处" + (modeType === "zei" ? "下贼上" : "上克下") + "（" + candidates.map((c) => c.topBranch).join("、") + "），唯" + chosen.topBranch + "与日干" + dayStem + "同属" + dayYY + "（比用知一），发为初传。"
+      };
+    }
+    const pool = biMatches.length >= 2 ? biMatches : candidates;
+    const evaluated = pool.map((c) => {
+      const gj = evaluateSheHaiGuiJia(c, modeType);
+      const rk = getPalaceRank(c.earthPalace);
+      return {
+        lesson: c,
+        depth: gj.depth,
+        trace: gj.trace,
+        rankLabel: rk.label,
+        rankScore: rk.score
+      };
+    });
+    const sheHaiDetails = evaluated.map((e) => ({
+      lessonIndex: e.lesson.index,
+      topBranch: e.lesson.topBranch,
+      earthPalace: e.lesson.earthPalace,
+      depth: e.depth,
+      palaceRank: e.rankLabel,
+      trace: e.trace
+    }));
+    if (sheHaiMode === "guijia") {
+      evaluated.sort((a, b) => b.depth - a.depth);
+      const maxDepth = evaluated[0].depth;
+      const topDepth = evaluated.filter((e) => e.depth === maxDepth);
+      if (topDepth.length === 1) {
+        const chosen = topDepth[0];
+        return {
+          zongmen: isFanYin ? "反吟" : "涉害",
+          subPattern: isFanYin ? "反吟·涉害" : "涉害",
+          chu: chosen.lesson.topBranch,
+          sheHaiDetails,
+          derivation: "多克" + (biMatches.length >= 2 ? "俱比" : "俱不比") + "入涉害（归家计克）：" + evaluated.map((e) => e.lesson.topBranch + "临" + e.lesson.earthPalace + "涉" + e.depth + "克").join("，") + "，取涉害最深之" + chosen.lesson.topBranch + "发初传。"
+        };
+      }
+      topDepth.sort((a, b) => b.rankScore - a.rankScore);
+      const maxRank = topDepth[0].rankScore;
+      const topRank = topDepth.filter((e) => e.rankScore === maxRank);
+      if (topRank.length === 1) {
+        const chosen = topRank[0];
+        const sub = maxRank === 3 ? "见机" : maxRank === 2 ? "察微" : "涉害";
+        return {
+          zongmen: isFanYin ? "反吟" : "涉害",
+          subPattern: isFanYin ? "反吟·" + sub : sub,
+          chu: chosen.lesson.topBranch,
+          sheHaiDetails,
+          derivation: "涉害同深（皆" + maxDepth + "克），" + chosen.lesson.topBranch + "临地盘四" + chosen.rankLabel + chosen.lesson.earthPalace + "宫（" + sub + "），发为初传。"
+        };
+      }
+      topRank.sort((a, b) => orderPref.indexOf(a.lesson.index) - orderPref.indexOf(b.lesson.index));
+      const chosen = topRank[0];
+      const sub = isYangDay ? "缀瑕" : "复等";
+      return {
+        zongmen: isFanYin ? "反吟" : "涉害",
+        subPattern: isFanYin ? "反吟·" + sub : sub,
+        chu: chosen.lesson.topBranch,
+        sheHaiDetails,
+        derivation: "涉害深浅与孟仲俱同，依" + (isYangDay ? "刚日取干上（缀瑕）" : "柔日取支上（复等）") + "定" + chosen.lesson.topBranch + "为初传。"
+      };
+    }
+    evaluated.sort((a, b) => b.rankScore - a.rankScore);
+    const maxRank = evaluated[0].rankScore;
+    const topRank = evaluated.filter((e) => e.rankScore === maxRank);
+    if (topRank.length === 1) {
+      const chosen = topRank[0];
+      const sub = maxRank === 3 ? "见机" : maxRank === 2 ? "察微" : "涉害";
+      return {
+        zongmen: isFanYin ? "反吟" : "涉害",
+        subPattern: isFanYin ? "反吟·" + sub : sub,
+        chu: chosen.lesson.topBranch,
+        sheHaiDetails,
+        derivation: "孟仲季直取涉害法：取临地盘四" + chosen.rankLabel + chosen.lesson.earthPalace + "宫之" + chosen.lesson.topBranch + "（" + sub + "）发初传。"
+      };
+    }
+    topRank.sort((a, b) => orderPref.indexOf(a.lesson.index) - orderPref.indexOf(b.lesson.index));
+    const chosen = topRank[0];
+    const sub = isYangDay ? "缀瑕" : "复等";
+    return {
+      zongmen: isFanYin ? "反吟" : "涉害",
+      subPattern: isFanYin ? "反吟·" + sub : sub,
+      chu: chosen.lesson.topBranch,
+      sheHaiDetails,
+      derivation: "孟仲季直取法同临四" + chosen.rankLabel + "，依" + (isYangDay ? "刚日取干上（缀瑕）" : "柔日取支上（复等）") + "定" + chosen.lesson.topBranch + "为初传。"
+    };
+  }
+  if (zeiLessons.length > 0) {
+    const res = resolveCandidates(zeiLessons, "zei", "direct");
+    const zhong = H(res.chu);
+    const mo = H(zhong);
+    return {
+      zongmen: res.zongmen,
+      subPattern: res.subPattern,
+      distinctLessonCount,
+      isFuYin: false,
+      isFanYin,
+      sheHaiMode,
+      derivation: res.derivation,
+      ...res.sheHaiDetails ? { sheHaiDetails: res.sheHaiDetails } : {},
+      transmissions: buildTransmissions([res.chu, zhong, mo])
+    };
+  }
+  if (keLessons.length > 0) {
+    const res = resolveCandidates(keLessons, "ke", "direct");
+    const zhong = H(res.chu);
+    const mo = H(zhong);
+    return {
+      zongmen: res.zongmen,
+      subPattern: res.subPattern,
+      distinctLessonCount,
+      isFuYin: false,
+      isFanYin,
+      sheHaiMode,
+      derivation: res.derivation,
+      ...res.sheHaiDetails ? { sheHaiDetails: res.sheHaiDetails } : {},
+      transmissions: buildTransmissions([res.chu, zhong, mo])
+    };
+  }
+  if (isFanYin) {
+    const chu = computeYiMa(dayBranch);
+    const zhong = l3.topBranch;
+    const mo = l1.topBranch;
+    return {
+      zongmen: "反吟",
+      subPattern: "无依(井栏射)",
+      distinctLessonCount,
+      isFuYin: false,
+      isFanYin: true,
+      sheHaiMode,
+      derivation: "天地反吟而四课无克（井栏射/无依），取日支" + dayBranch + "之驿马" + chu + "为初传，支上" + zhong + "为中传，干上" + mo + "为末传。",
+      transmissions: buildTransmissions([chu, zhong, mo])
+    };
+  }
+  const isBaZhuanDay = DAY_STEM_JI_GONG[dayStem] === dayBranch;
+  if (isBaZhuanDay && distinctLessonCount === 2) {
+    const chu = isYangDay ? EARTHLY_BRANCHES[(branchIndex(l1.topBranch) + 2) % 12] : EARTHLY_BRANCHES[(branchIndex(l4.topBranch) - 2 + 12) % 12];
+    const zhong = l1.topBranch;
+    const mo = l1.topBranch;
+    const isDuZu = chu === zhong;
+    return {
+      zongmen: "八专",
+      subPattern: isDuZu ? "独足" : "八专",
+      distinctLessonCount,
+      isFuYin: false,
+      isFanYin: false,
+      sheHaiMode,
+      derivation: dayStem + dayBranch + "日干支同位两课无克入八专，" + (isYangDay ? "刚日从干阳" + l1.topBranch + "顺数三神取" + chu : "柔日从支阴" + l4.topBranch + "逆数三神取" + chu) + "为初传，中末俱归干上" + zhong + (isDuZu ? "（三传皆酉名独足）" : "") + "。",
+      transmissions: buildTransmissions([chu, zhong, mo])
+    };
+  }
+  const upperLessons = [l2, l3, l4];
+  const haoShi = upperLessons.filter((l) => elementOvercomes2(l.topElement, dayElem));
+  const danShe = upperLessons.filter((l) => elementOvercomes2(dayElem, l.topElement));
+  if (haoShi.length > 0 || danShe.length > 0) {
+    const isHaoShi = haoShi.length > 0;
+    const rawYao = isHaoShi ? haoShi : danShe;
+    const yaoName = isHaoShi ? "蒿矢" : "弹射";
+    const byTop = new Map;
+    for (const item of rawYao) {
+      if (!byTop.has(item.topBranch))
+        byTop.set(item.topBranch, item);
+    }
+    const uniqueYao = Array.from(byTop.values());
+    let chu;
+    let tieNote = "";
+    if (uniqueYao.length === 1) {
+      chu = uniqueYao[0].topBranch;
+    } else {
+      const dayYY = STEM_YINYANG[dayStem];
+      const bi = uniqueYao.filter((c) => BRANCH_YINYANG[c.topBranch] === dayYY);
+      if (bi.length === 1) {
+        chu = bi[0].topBranch;
+        tieNote = "，复以比用取与日干同" + dayYY + "之" + chu;
+      } else {
+        const res = resolveCandidates(uniqueYao, "ke", "yaoke");
+        chu = res.chu;
+        tieNote = "，复经涉害取" + chu;
+      }
+    }
+    const zhong = H(chu);
+    const mo = H(zhong);
+    return {
+      zongmen: "遥克",
+      subPattern: yaoName,
+      distinctLessonCount,
+      isFuYin: false,
+      isFanYin: false,
+      sheHaiMode,
+      derivation: "四课无上下贼克，" + (isHaoShi ? "上神遥克日干（蒿矢）" : "日干遥克上神（弹射）") + tieNote + "，取" + chu + "发初传，顺取中传" + zhong + "、末传" + mo + "。",
+      transmissions: buildTransmissions([chu, zhong, mo])
+    };
+  }
+  if (distinctLessonCount === 3) {
+    let chu;
+    let detailPart;
+    if (isYangDay) {
+      const partnerStem = stemCombinePartner(dayStem);
+      const partnerPalace = DAY_STEM_JI_GONG[partnerStem];
+      chu = H(partnerPalace);
+      detailPart = "刚日取日干" + dayStem + "五合之" + partnerStem + "（寄" + partnerPalace + "宫）上神" + chu;
+    } else {
+      chu = nextTrineBranch(dayBranch);
+      detailPart = "柔日取日支" + dayBranch + "前一位三合支" + chu;
+    }
+    const zhong = l1.topBranch;
+    const mo = l1.topBranch;
+    return {
+      zongmen: "别责",
+      subPattern: "别责",
+      distinctLessonCount,
+      isFuYin: false,
+      isFanYin: false,
+      sheHaiMode,
+      derivation: "三课备而无贼克无遥克入别责（不备），" + detailPart + "为初传，中末传俱归干上" + zhong + "。",
+      transmissions: buildTransmissions([chu, zhong, mo])
+    };
+  }
+  if (isYangDay) {
+    const chu = H("酉");
+    const zhong = l3.topBranch;
+    const mo = l1.topBranch;
+    return {
+      zongmen: "昴星",
+      subPattern: "虎视",
+      distinctLessonCount,
+      isFuYin: false,
+      isFanYin: false,
+      sheHaiMode,
+      derivation: "四课全备无贼克无遥克入昴星（虎视转蓬），刚日仰取地盘酉宫上神" + chu + "为初传，支上" + zhong + "为中传，干上" + mo + "为末传。",
+      transmissions: buildTransmissions([chu, zhong, mo])
+    };
+  }
+  const chu = E("酉");
+  const zhong = l1.topBranch;
+  const mo = l3.topBranch;
+  return {
+    zongmen: "昴星",
+    subPattern: "冬蛇掩目",
+    distinctLessonCount,
+    isFuYin: false,
+    isFanYin: false,
+    sheHaiMode,
+    derivation: "四课全备无贼克无遥克入昴星（冬蛇掩目），柔日俯取天盘从魁酉下地盘" + chu + "为初传，干上" + zhong + "为中传，支上" + mo + "为末传。",
+    transmissions: buildTransmissions([chu, zhong, mo])
+  };
+}
+
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/daliuren/shensha.ts
+var DAY_LU_MAP = {
+  甲: "寅",
+  乙: "卯",
+  丙: "巳",
+  丁: "午",
+  戊: "巳",
+  己: "午",
+  庚: "申",
+  辛: "酉",
+  壬: "亥",
+  癸: "子"
+};
+function computeDayDe(dayStem) {
+  const yangStems = ["甲", "丙", "戊", "庚", "壬"];
+  if (yangStems.includes(dayStem)) {
+    return DAY_LU_MAP[dayStem];
+  }
+  const partner = stemCombinePartner(dayStem);
+  return DAY_STEM_JI_GONG[partner];
+}
+function computeTianMa(monthBranch) {
+  const map = {
+    寅: "午",
+    卯: "申",
+    辰: "戌",
+    巳: "子",
+    午: "寅",
+    未: "辰",
+    申: "午",
+    酉: "申",
+    戌: "戌",
+    亥: "子",
+    子: "寅",
+    丑: "辰"
+  };
+  return map[monthBranch];
+}
+function computeDingMa(xunShouBranch) {
+  return EARTHLY_BRANCHES[(branchIndex(xunShouBranch) + 3) % 12];
+}
+function getSeason(monthBranch) {
+  if (monthBranch === "寅" || monthBranch === "卯" || monthBranch === "辰")
+    return "春";
+  if (monthBranch === "巳" || monthBranch === "午" || monthBranch === "未")
+    return "夏";
+  if (monthBranch === "申" || monthBranch === "酉" || monthBranch === "戌")
+    return "秋";
+  return "冬";
+}
+function computeHuangEn(monthBranch) {
+  const map = {
+    寅: "戌",
+    卯: "丑",
+    辰: "寅",
+    巳: "巳",
+    午: "酉",
+    未: "未",
+    申: "戌",
+    酉: "丑",
+    戌: "寅",
+    亥: "巳",
+    子: "酉",
+    丑: "未"
+  };
+  return map[monthBranch];
+}
+function computePoSui(monthBranch) {
+  if (monthBranch === "寅" || monthBranch === "申" || monthBranch === "巳" || monthBranch === "亥") {
+    return "酉";
+  }
+  if (monthBranch === "子" || monthBranch === "午" || monthBranch === "卯" || monthBranch === "酉") {
+    return "巳";
+  }
+  return "丑";
+}
+function computeGuChenGuaSu(branch) {
+  if (branch === "亥" || branch === "子" || branch === "丑")
+    return { guChen: "寅", guaSu: "戌" };
+  if (branch === "寅" || branch === "卯" || branch === "辰")
+    return { guChen: "巳", guaSu: "丑" };
+  if (branch === "巳" || branch === "午" || branch === "未")
+    return { guChen: "申", guaSu: "辰" };
+  return { guChen: "亥", guaSu: "未" };
+}
+function computeTaoHua(branch) {
+  if (branch === "申" || branch === "子" || branch === "辰")
+    return "酉";
+  if (branch === "寅" || branch === "午" || branch === "戌")
+    return "卯";
+  if (branch === "巳" || branch === "酉" || branch === "丑")
+    return "午";
+  return "子";
+}
+function computeJieSha(branch) {
+  if (branch === "申" || branch === "子" || branch === "辰")
+    return "巳";
+  if (branch === "寅" || branch === "午" || branch === "戌")
+    return "亥";
+  if (branch === "巳" || branch === "酉" || branch === "丑")
+    return "寅";
+  return "申";
+}
+function computeWangShen(branch) {
+  if (branch === "申" || branch === "子" || branch === "辰")
+    return "亥";
+  if (branch === "寅" || branch === "午" || branch === "戌")
+    return "巳";
+  if (branch === "巳" || branch === "酉" || branch === "丑")
+    return "申";
+  return "寅";
+}
+function computeHuaGai(branch) {
+  if (branch === "申" || branch === "子" || branch === "辰")
+    return "辰";
+  if (branch === "寅" || branch === "午" || branch === "戌")
+    return "戌";
+  if (branch === "巳" || branch === "酉" || branch === "丑")
+    return "丑";
+  return "未";
+}
+function computeAndAttachShenSha(params) {
+  const { fourPillars, xunShouBranch, palaces, fourLessons, transmissions } = params;
+  const { yearBranch, monthBranch, dayStem, dayBranch } = fourPillars;
+  const season = getSeason(monthBranch);
+  const mIdx = branchIndex(monthBranch);
+  const yIdx = branchIndex(yearBranch);
+  const seasonHuangShu = {
+    春: "寅",
+    夏: "巳",
+    秋: "申",
+    冬: "亥"
+  };
+  const seasonTianXi = {
+    春: "戌",
+    夏: "丑",
+    秋: "辰",
+    冬: "未"
+  };
+  const seasonTianZhao = {
+    春: "亥",
+    夏: "寅",
+    秋: "巳",
+    冬: "申"
+  };
+  const shengQi = EARTHLY_BRANCHES[(mIdx - 2 + 12) % 12];
+  const siQi = clashBranch(shengQi);
+  const tianYi = EARTHLY_BRANCHES[(mIdx + 2) % 12];
+  const diYi = clashBranch(tianYi);
+  const sangMen = EARTHLY_BRANCHES[(yIdx + 2) % 12];
+  const diaoKe = EARTHLY_BRANCHES[(yIdx - 2 + 12) % 12];
+  const { guChen, guaSu } = computeGuChenGuaSu(monthBranch);
+  const { guChen: suiGu, guaSu: suiGua } = computeGuChenGuaSu(yearBranch);
+  const rawDefs = [
+    { name: "日禄", branch: DAY_LU_MAP[dayStem], category: "吉神", description: "十干正禄，主俸禄、薪资、食神生养与职位根基" },
+    { name: "日德", branch: computeDayDe(dayStem), category: "吉神", description: "日干德神，主化凶为吉、贵人扶助与正道解厄" },
+    { name: "日马", branch: computeYiMa(dayBranch), category: "枢机", description: "日支驿马，主出行迁移、调动差旅与事态速动" },
+    { name: "岁马", branch: computeYiMa(yearBranch), category: "枢机", description: "太岁驿马，主远行迁动、年度大变动与外埠机缘" },
+    { name: "天马", branch: computeTianMa(monthBranch), category: "吉神", description: "月建天马，主升迁诏命、快速推进与文书速达" },
+    { name: "丁马", branch: computeDingMa(xunShouBranch), category: "枢机", description: "旬中丁神，主突发变更、动摇迁移与财爻策动（三马聚会主大动）" },
+    { name: "皇书", branch: seasonHuangShu[season], category: "吉神", description: "四时皇书，主官方批文、科名录用、合同证照与喜讯" },
+    { name: "天诏", branch: seasonTianZhao[season], category: "吉神", description: "天诏飞魂，主上级征召、公文传唤与远方音信" },
+    { name: "天喜", branch: seasonTianXi[season], category: "吉神", description: "四时天喜，主婚庆喜事、升职嘉奖与人际欢愉" },
+    { name: "皇恩", branch: computeHuangEn(monthBranch), category: "吉神", description: "皇恩大赦，主上级宽宥、政策红利与化讼解忧" },
+    { name: "生气", branch: shengQi, category: "吉神", description: "月建后二辰生气，主生机萌发、新项目启动与病体康复" },
+    { name: "死气", branch: siQi, category: "凶煞", description: "生气对冲死气，主生机阻滞、旧事终结与进展僵化" },
+    { name: "天医", branch: tianYi, category: "吉神", description: "月建前二辰天医，主医药得力、良医对症与纠偏修复" },
+    { name: "地医", branch: diYi, category: "吉神", description: "天医对冲地医，主辅助调理、针药调养与基层修复" },
+    { name: "丧门", branch: sangMen, category: "凶煞", description: "岁前二辰丧门，主孝服悲伤、情绪低落与器物损折" },
+    { name: "吊客", branch: diaoKe, category: "凶煞", description: "岁后二辰吊客，主探病问丧、远方忧讯与奔波劳神" },
+    { name: "破碎", branch: computePoSui(monthBranch), category: "凶煞", description: "月建破碎煞，主合作破裂、财物残损与半途分歧" },
+    { name: "月孤", branch: guChen, category: "凶煞", description: "月建孤辰（旬孤），主独立无援、隔膜冷战与单打独斗" },
+    { name: "月寡", branch: guaSu, category: "凶煞", description: "月建寡宿，主独守静待、伙伴缺位与配合迟缓" },
+    { name: "岁孤", branch: suiGu, category: "凶煞", description: "太岁孤辰，主年度人际疏离或独立创业承压" },
+    { name: "岁寡", branch: suiGua, category: "凶煞", description: "太岁寡宿，主清高自守、伴侣聚少离多" },
+    { name: "桃花", branch: computeTaoHua(dayBranch), category: "枢机", description: "咸池桃花，主人缘魅力、婚恋应酬或感情风波" },
+    { name: "劫煞", branch: computeJieSha(dayBranch), category: "凶煞", description: "日支劫煞，主突发截胡、额外破耗与竞争损耗" },
+    { name: "亡神", branch: computeWangShen(dayBranch), category: "凶煞", description: "日支亡神，主心神消耗、城府谋略与暗中失算" },
+    { name: "华盖", branch: computeHuaGai(dayBranch), category: "枢机", description: "三合墓库华盖，主学术思考、艺术宗教与孤高清贵" }
+  ];
+  const items = rawDefs.map((def) => {
+    const hits = [];
+    for (const l of fourLessons) {
+      if (l.topBranch === def.branch)
+        hits.push("第" + l.index + "课上神");
+    }
+    for (const t of transmissions) {
+      if (t.branch === def.branch)
+        hits.push(t.label);
+    }
+    return {
+      ...def,
+      hitsInChart: hits
+    };
+  });
+  for (const p of palaces) {
+    p.shenSha = items.filter((s) => s.branch === p.heavenBranch).map((s) => s.name);
+  }
+  for (const t of transmissions) {
+    t.shenSha = items.filter((s) => s.branch === t.branch).map((s) => s.name);
+  }
+  return items;
+}
+
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/daliuren/patterns.ts
+var XUN_QI_BRANCH = {
+  戌: "丑",
+  子: "丑",
+  申: "子",
+  午: "子",
+  辰: "亥",
+  寅: "亥",
+  丑: "丑",
+  卯: "亥",
+  巳: "子",
+  未: "子",
+  酉: "子",
+  亥: "丑"
+};
+var DAY_TOMB_BRANCH = {
+  木: "未",
+  火: "戌",
+  金: "丑",
+  水: "辰",
+  土: "辰"
+};
+function isTrineSet(branches) {
+  const s = new Set(branches);
+  if (s.size !== 3)
+    return null;
+  if (s.has("申") && s.has("子") && s.has("辰"))
+    return "申子辰水局";
+  if (s.has("亥") && s.has("卯") && s.has("未"))
+    return "亥卯未木局";
+  if (s.has("寅") && s.has("午") && s.has("戌"))
+    return "寅午戌火局";
+  if (s.has("巳") && s.has("酉") && s.has("丑"))
+    return "巳酉丑金局";
+  return null;
+}
+function detectDaliurenPatterns(params) {
+  const {
+    fourPillars,
+    xunShouBranch,
+    nobleEarthBranch,
+    fourLessons,
+    jiuZongMen,
+    shenSha
+  } = params;
+  const hits = [];
+  const [t1, t2, t3] = jiuZongMen.transmissions;
+  const chuanBranches = [
+    t1.branch,
+    t2.branch,
+    t3.branch
+  ];
+  const [l1, , l3] = fourLessons;
+  function addHit(code, name, category, evidence) {
+    const cls = PATTERN_CLASSICS[code];
+    if (!cls)
+      return;
+    hits.push({
+      code,
+      name,
+      category,
+      evidence,
+      classicalSource: cls.source,
+      classicalQuote: cls.quote
+    });
+  }
+  const xunQi = XUN_QI_BRANCH[xunShouBranch];
+  const dunStems = jiuZongMen.transmissions.map((t) => t.dunStem).filter(Boolean);
+  const hasYiBingDing = dunStems.includes("乙") && dunStems.includes("丙") && dunStems.includes("丁");
+  if (hasYiBingDing || chuanBranches.includes(xunQi)) {
+    addHit("san_qi", "三奇课", "指南课体", hasYiBingDing ? "三传遁干齐备乙、丙、丁三奇" : "本旬旬奇" + xunQi + "入三传（" + chuanBranches.join("-") + "）");
+  }
+  if (chuanBranches.includes(xunShouBranch)) {
+    addHit("liu_yi", "六仪课", "指南课体", "本旬旬首六仪甲" + xunShouBranch + "入三传");
+  }
+  if (t1.branch === "戌" && t1.earthBranch === "巳" || chuanBranches.includes("戌") && chuanBranches.includes("巳")) {
+    addHit("zhu_yin", "铸印课", "毕法赋", "火神太乙巳与河魁戌同入传（天炉铸印）");
+  }
+  if (t1.branch === "卯" && (t1.earthBranch === "申" || t1.earthBranch === "酉")) {
+    addHit("zhuo_lun", "斫轮课", "毕法赋", "太冲卯木临地盘" + t1.earthBranch + "金发用（以金斫木成轮）");
+  }
+  const maSet = new Set(shenSha.filter((s) => s.name === "日马" || s.name === "天马" || s.name === "丁马").map((s) => s.branch));
+  const chuanMaHits = chuanBranches.filter((b) => maSet.has(b));
+  if (chuanMaHits.length >= 2 && maSet.size >= 2) {
+    const distinctHitMa = new Set(chuanMaHits);
+    if (distinctHitMa.size >= 2) {
+      addHit("xuan_yuan", "轩辕课", "指南课体", "驿马/天马/丁马多马聚于三传（" + Array.from(distinctHitMa).join("、") + "）");
+    }
+  }
+  const i1 = branchIndex(t1.branch);
+  const i2 = branchIndex(t2.branch);
+  const i3 = branchIndex(t3.branch);
+  if ((i1 + 1) % 12 === i2 && (i2 + 1) % 12 === i3) {
+    addHit("lian_zhu_forward", "进茹连珠", "毕法赋", "三传" + chuanBranches.join("→") + "顺次进茹相连");
+  } else if ((i1 + 11) % 12 === i2 && (i2 + 11) % 12 === i3) {
+    addHit("lian_zhu_backward", "退茹连珠", "毕法赋", "三传" + chuanBranches.join("→") + "逆次退茹相连");
+  }
+  if ((i1 + 2) % 12 === i2 && (i2 + 2) % 12 === i3) {
+    addHit("jian_chuan_forward", "顺间传", "毕法赋", "三传" + chuanBranches.join("→") + "隔位顺间而进");
+  } else if ((i1 + 10) % 12 === i2 && (i2 + 10) % 12 === i3) {
+    addHit("jian_chuan_backward", "逆间传", "毕法赋", "三传" + chuanBranches.join("→") + "隔位逆间而退");
+  }
+  const trineName = isTrineSet(chuanBranches);
+  if (trineName) {
+    addHit("san_he_ju", "三传合局", "毕法赋", "三传合成" + trineName);
+  }
+  if (elementProduces2(t1.element, t2.element) && elementProduces2(t2.element, t3.element) || elementProduces2(t3.element, t2.element) && elementProduces2(t2.element, t1.element)) {
+    addHit("di_sheng", "三传递生", "毕法赋", "三传五行（" + t1.element + "→" + t2.element + "→" + t3.element + "）展转递相生扶");
+  }
+  if (elementOvercomes2(t1.element, t2.element) && elementOvercomes2(t2.element, t3.element) || elementOvercomes2(t3.element, t2.element) && elementOvercomes2(t2.element, t1.element)) {
+    addHit("di_ke", "三传递克", "毕法赋", "三传五行（" + t1.element + "→" + t2.element + "→" + t3.element + "）层层递克");
+  }
+  if ((t1.branch === "辰" || t1.branch === "戌") && (l1.topBranch === t1.branch || l3.topBranch === t1.branch)) {
+    addHit("zhan_guan", "斩关课", "毕法赋", (t1.branch === "辰" ? "天罡辰" : "河魁戌") + "加临干支发用");
+  }
+  const dingMa = shenSha.find((s) => s.name === "丁马")?.branch;
+  const tianMa = shenSha.find((s) => s.name === "天马")?.branch;
+  if (t1.element === "土" && t2.element === "土" && t3.element === "土" && (dingMa && chuanBranches.includes(dingMa) || tianMa && chuanBranches.includes(tianMa))) {
+    addHit("you_zi", "游子课", "指南课体", "三传皆土（" + chuanBranches.join("-") + "）且会丁马/天马");
+  }
+  const keCount = fourLessons.filter((l) => l.relation === "上克下").length;
+  const zeiCount = fourLessons.filter((l) => l.relation === "下贼上").length;
+  if (keCount === 4) {
+    addHit("wu_lu_jue_si", "无禄课", "指南课体", "四课四上俱克下（无禄孤立）");
+  } else if (zeiCount === 4) {
+    addHit("wu_lu_jue_si", "绝嗣课", "指南课体", "四课四下俱贼上（绝嗣受侵）");
+  } else if (keCount === 3 || zeiCount === 3) {
+    addHit("du_e", "度厄课", "指南课体", keCount === 3 ? "四课三上克下（度厄）" : "四课三下贼上（度厄）");
+  }
+  const dayLu = DAY_LU_MAP[fourPillars.dayStem];
+  const dayDe = computeDayDe(fourPillars.dayStem);
+  const dayYiMa = shenSha.find((s) => s.name === "日马")?.branch;
+  const nobleInGanZhi = l1.general === "贵人" || l3.general === "贵人";
+  const nobleInChuan = jiuZongMen.transmissions.some((t) => t.general === "贵人");
+  const allLessonAndChuanBranches = new Set([
+    l1.topBranch,
+    l3.topBranch,
+    ...chuanBranches
+  ]);
+  if (nobleInGanZhi && nobleInChuan && !t1.isXunKong) {
+    addHit("fu_gui", "富贵课", "毕法赋", "天乙贵人临干支且入三传主事");
+  }
+  if (allLessonAndChuanBranches.has(dayLu) && dayYiMa !== undefined && allLessonAndChuanBranches.has(dayYiMa) && (nobleInGanZhi || nobleInChuan)) {
+    addHit("rong_hua", "荣华课", "指南课体", "日禄（" + dayLu + "）、驿马（" + dayYiMa + "）与贵人同聚课传");
+  }
+  const auspiciousGens = new Set(["贵人", "青龙", "六合", "太常", "太阴", "天后"]);
+  if ((chuanBranches.includes(dayDe) || chuanBranches.includes(dayLu)) && auspiciousGens.has(t1.general) && !t1.isXunKong) {
+    addHit("de_qing", "德庆课", "毕法赋", "日德/日禄（" + (chuanBranches.includes(dayDe) ? dayDe : dayLu) + "）入传且初传乘吉将" + t1.general);
+  }
+  if (trineName && jiuZongMen.transmissions.some((t) => t.general === "六合" || t.general === "青龙")) {
+    addHit("he_huan", "合欢课", "指南课体", "三传合" + trineName + "且乘六合/青龙吉将");
+  }
+  const ganZhiTopHarmony = sixHarmonyBranch(l1.topBranch) === l3.topBranch;
+  const ganZhiTopProduce = elementProduces2(l1.topElement, l3.topElement) || elementProduces2(l3.topElement, l1.topElement);
+  if (ganZhiTopHarmony || ganZhiTopProduce && auspiciousGens.has(l1.general) && auspiciousGens.has(l3.general)) {
+    addHit("he_mei", "和美课", "毕法赋", ganZhiTopHarmony ? "干上" + l1.topBranch + "与支上" + l3.topBranch + "作六合和美" : "干上" + l1.topBranch + "(" + l1.general + ")与支上" + l3.topBranch + "(" + l3.general + ")相生乘吉");
+  }
+  if (nobleEarthBranch === "辰" || nobleEarthBranch === "戌") {
+    addHit("gui_lin_chen_xu", "贵人履狱", "毕法赋", "天乙贵人临地盘" + nobleEarthBranch + "（天罗地网之狱）");
+  }
+  if (t1.isXunKong) {
+    addHit("chu_zao_jia_kong", "发用旬空", "毕法赋", "初传" + t1.branch + "落本旬空亡");
+  }
+  const dayTomb = DAY_TOMB_BRANCH[STEM_ELEMENTS[fourPillars.dayStem]];
+  if (l1.topBranch === dayTomb) {
+    addHit("gui_mu_gan_zhi", "墓神覆日", "毕法赋", "日干" + fourPillars.dayStem + "（" + STEM_ELEMENTS[fourPillars.dayStem] + "）上见墓神" + dayTomb + "覆临");
+  }
+  return hits;
+}
+
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/daliuren/index.ts
+function buildFourPillarsFromComponents(comp, ziHourMode) {
+  const solar = import_lunar_javascript2.Solar.fromYmdHms(comp.year, comp.month, comp.day, comp.hour, comp.minute, comp.second);
+  const lunar = solar.getLunar();
+  const eightChar = lunar.getEightChar();
+  eightChar.setSect(ziHourMode === "next_day" ? 1 : 2);
+  const yearStem = eightChar.getYearGan();
+  const yearBranch = eightChar.getYearZhi();
+  const monthStem = eightChar.getMonthGan();
+  const monthBranch = eightChar.getMonthZhi();
+  const dayStem = eightChar.getDayGan();
+  const dayBranch = eightChar.getDayZhi();
+  const hourStem = eightChar.getTimeGan();
+  const hourBranch = eightChar.getTimeZhi();
+  const xunKong = computeXunKong(dayStem, dayBranch);
+  const prevJq = lunar.getPrevJieQi(false);
+  const nextJq = lunar.getNextJieQi(false);
+  return {
+    year: yearStem + yearBranch,
+    yearStem,
+    yearBranch,
+    month: monthStem + monthBranch,
+    monthStem,
+    monthBranch,
+    day: dayStem + dayBranch,
+    dayStem,
+    dayBranch,
+    hour: hourStem + hourBranch,
+    hourStem,
+    hourBranch,
+    xunKong,
+    prevJieQi: prevJq ? prevJq.getName() : "",
+    prevJieQiTime: prevJq ? prevJq.getSolar().toYmdHms() : undefined,
+    nextJieQi: nextJq ? nextJq.getName() : "",
+    nextJieQiTime: nextJq ? nextJq.getSolar().toYmdHms() : undefined,
+    lunarDateText: lunar.getYearInChinese() + "年" + lunar.getMonthInChinese() + "月" + lunar.getDayInChinese(),
+    solarDateText: solar.toYmdHms()
+  };
+}
+function castDaliurenChart(input, options) {
+  const question = input.question?.trim() ?? "";
+  if (!question) {
+    throw new Error("question 不能为空");
+  }
+  const method = input.method ?? "time";
+  const ziHourMode = input.ziHourMode ?? "split";
+  const useTrueSolarTime = input.useTrueSolarTime ?? true;
+  const longitude = input.longitude ?? 120;
+  const yueJiangMode = input.yueJiangMode ?? "zhongqi";
+  const nobleRule = input.nobleRule ?? "jia_wu_geng";
+  const sheHaiMode = input.sheHaiMode ?? "guijia";
+  const parsedClock = parseFlexibleDateTime(input.castTime, options?.now);
+  const solarTime = resolveTrueSolarTime({
+    date: parsedClock.date,
+    time: parsedClock.time,
+    longitude,
+    useTrueSolarTime,
+    ziHourMode
+  });
+  let fourPillars = buildFourPillarsFromComponents(solarTime.trueSolarComponents, ziHourMode);
+  if (input.yearPillarOverride) {
+    const p = parseGanZhiPillar(input.yearPillarOverride, "年柱");
+    fourPillars = { ...fourPillars, year: p.pillar, yearStem: p.stem, yearBranch: p.branch };
+  }
+  if (input.monthPillarOverride) {
+    const p = parseGanZhiPillar(input.monthPillarOverride, "月柱");
+    fourPillars = { ...fourPillars, month: p.pillar, monthStem: p.stem, monthBranch: p.branch };
+  }
+  if (input.dayPillarOverride) {
+    const p = parseGanZhiPillar(input.dayPillarOverride, "日柱");
+    const xk = computeXunKong(p.stem, p.branch);
+    fourPillars = {
+      ...fourPillars,
+      day: p.pillar,
+      dayStem: p.stem,
+      dayBranch: p.branch,
+      xunKong: xk
+    };
+  }
+  if (input.hourPillarOverride) {
+    const p = parseGanZhiPillar(input.hourPillarOverride, "时柱");
+    fourPillars = { ...fourPillars, hour: p.pillar, hourStem: p.stem, hourBranch: p.branch };
+  }
+  let zhanShi = fourPillars.hourBranch;
+  let castDetail;
+  if (method === "number") {
+    if (input.number === undefined || !Number.isInteger(input.number) || input.number < 1) {
+      throw new Error('method="number" 时必须提供正整数 number（1..12 对应子..亥活时）');
+    }
+    const idx = (input.number - 1) % 12;
+    zhanShi = EARTHLY_BRANCHES[idx];
+    castDetail = "报数活时起课：报数 " + input.number + " -> 折算第 " + (idx + 1) + " 支「" + zhanShi + "时」（正时为" + fourPillars.hour + "）";
+  } else if (method === "manual") {
+    if (input.hourBranchOverride) {
+      zhanShi = input.hourBranchOverride;
+    }
+    castDetail = "指定课式起课：日柱" + fourPillars.day + "，占时「" + zhanShi + "时」";
+  } else {
+    if (input.hourBranchOverride) {
+      zhanShi = input.hourBranchOverride;
+      castDetail = "正时四柱兼活时覆写：四柱正时" + fourPillars.hour + "，改用活时「" + zhanShi + "时」";
+    } else {
+      castDetail = "正时起课：真太阳时 " + solarTime.trueSolarDate + " " + solarTime.trueSolarTime + "（" + fourPillars.hour + "）";
+    }
+  }
+  const yjRes = resolveYueJiang({
+    ...solarTime.trueSolarComponents,
+    mode: yueJiangMode,
+    override: input.yueJiangOverride
+  });
+  const xunInfo = computeXunAndDunGan(fourPillars.dayStem, fourPillars.dayBranch);
+  const nobleInfo = buildHeavenlyGeneralsMap({
+    dayStem: fourPillars.dayStem,
+    zhanShi,
+    yueJiang: yjRes.yueJiang,
+    nobleRule,
+    isDayNobleOverride: input.isDayNoble
+  });
+  const { palaces, fourLessons } = buildPalacesAndFourLessons({
+    fourPillars,
+    yueJiang: yjRes.yueJiang,
+    zhanShi,
+    dunGanByBranch: xunInfo.dunGanByBranch,
+    generalByHeavenBranch: nobleInfo.generalByHeavenBranch
+  });
+  const jiuZongMen = deriveJiuZongMen({
+    dayStem: fourPillars.dayStem,
+    dayBranch: fourPillars.dayBranch,
+    xunKong: xunInfo.xunKong,
+    yueJiang: yjRes.yueJiang,
+    zhanShi,
+    fourLessons,
+    dunGanByBranch: xunInfo.dunGanByBranch,
+    generalByHeavenBranch: nobleInfo.generalByHeavenBranch,
+    sheHaiMode
+  });
+  const shenSha = computeAndAttachShenSha({
+    fourPillars,
+    xunShouBranch: xunInfo.xunShouBranch,
+    palaces,
+    fourLessons,
+    transmissions: jiuZongMen.transmissions
+  });
+  const nianMing = input.birthYear !== undefined ? computeNianMing({
+    birthYear: input.birthYear,
+    birthSolarDate: input.birthSolarDate,
+    gender: input.gender ?? "male",
+    castYear: solarTime.trueSolarComponents.year,
+    castYearStem: fourPillars.yearStem,
+    castYearBranch: fourPillars.yearBranch,
+    yueJiang: yjRes.yueJiang,
+    zhanShi,
+    generalByHeavenBranch: nobleInfo.generalByHeavenBranch
+  }) : undefined;
+  const patterns2 = detectDaliurenPatterns({
+    fourPillars,
+    xunShouBranch: xunInfo.xunShouBranch,
+    nobleEarthBranch: nobleInfo.nobleEarthBranch,
+    palaces,
+    fourLessons,
+    jiuZongMen,
+    shenSha
+  });
+  const classicalNotes = buildDaliurenClassicalNotes({
+    jiuZongMen,
+    fourLessons,
+    patterns: patterns2,
+    nianMing
+  });
+  return {
+    question,
+    castTimeIso: parsedClock.normalizedIso,
+    solarTime,
+    method,
+    castDetail,
+    fourPillars,
+    zhanShi,
+    yueJiang: yjRes.yueJiang,
+    yueJiangName: yjRes.yueJiangName,
+    yueJiangMode,
+    yueJiangDetail: yjRes.detail,
+    dayStemJiGong: DAY_STEM_JI_GONG[fourPillars.dayStem],
+    xunName: xunInfo.xunName,
+    xunShou: xunInfo.xunShou,
+    nobleRule,
+    isDayNoble: nobleInfo.isDayNoble,
+    nobleHeavenBranch: nobleInfo.nobleHeavenBranch,
+    nobleEarthBranch: nobleInfo.nobleEarthBranch,
+    nobleDirection: nobleInfo.nobleDirection,
+    palaces,
+    fourLessons,
+    jiuZongMen,
+    ...nianMing ? { nianMing } : {},
+    shenSha,
+    patterns: patterns2,
+    classicalNotes
+  };
+}
+
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/liuyao/index.ts
+var import_lunar_javascript4 = __toESM(require_lunar_javascript(), 1);
+
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/liuyao/cast.ts
+var import_lunar_javascript3 = __toESM(require_lunar_javascript(), 1);
+var XIANTIAN_TRIGRAMS = [
+  { num: 1, name: "乾", bits: [1, 1, 1] },
+  { num: 2, name: "兑", bits: [1, 1, 0] },
+  { num: 3, name: "离", bits: [1, 0, 1] },
+  { num: 4, name: "震", bits: [1, 0, 0] },
+  { num: 5, name: "巽", bits: [0, 1, 1] },
+  { num: 6, name: "坎", bits: [0, 1, 0] },
+  { num: 7, name: "艮", bits: [0, 0, 1] },
+  { num: 8, name: "坤", bits: [0, 0, 0] }
+];
+function xiantianRemainderToTrigram(sum) {
+  const rem = (sum % 8 + 8) % 8;
+  const idx = rem === 0 ? 8 : rem;
+  return XIANTIAN_TRIGRAMS[idx - 1];
+}
+function remainderToMovingPosition(sum) {
+  const rem = (sum % 6 + 6) % 6;
+  return rem === 0 ? 6 : rem;
+}
+function isValidYaoValue(v) {
+  return v === 6 || v === 7 || v === 8 || v === 9;
+}
+function byteLow3BitsToYao(byte) {
+  const c0 = (byte & 1) !== 0 ? 3 : 2;
+  const c1 = (byte & 2) !== 0 ? 3 : 2;
+  const c2 = (byte & 4) !== 0 ? 3 : 2;
+  const yao = c0 + c1 + c2;
+  return { yao, coins: [c0, c1, c2] };
+}
+function castCoinRandom() {
+  const bytes = new Uint8Array(6);
+  globalThis.crypto.getRandomValues(bytes);
+  const lines = [];
+  const coinDesc = [];
+  const movingPositions = [];
+  for (let i = 0;i < 6; i++) {
+    const { yao, coins } = byteLow3BitsToYao(bytes[i]);
+    lines.push(yao);
+    coinDesc.push(`[${coins.join("+")}=${yao}]`);
+    if (yao === 6 || yao === 9) {
+      movingPositions.push(i + 1);
+    }
+  }
+  return {
+    method: "coin_random",
+    lines,
+    movingPositions,
+    castDetail: `三枚铜钱加密随机摇卦：${coinDesc.join(" ")}`
+  };
+}
+function castManualLines(rawLines) {
+  if (!Array.isArray(rawLines) || rawLines.length !== 6) {
+    throw new Error(`manual_lines requires an array of exactly 6 numbers (6|7|8|9), got length ${Array.isArray(rawLines) ? rawLines.length : "non-array"}`);
+  }
+  const lines = [];
+  const movingPositions = [];
+  for (let i = 0;i < 6; i++) {
+    const v = rawLines[i];
+    if (!isValidYaoValue(v)) {
+      throw new Error(`Invalid yao value at line ${i + 1}: ${String(v)} (expected 6, 7, 8, or 9)`);
+    }
+    lines.push(v);
+    if (v === 6 || v === 9)
+      movingPositions.push(i + 1);
+  }
+  return {
+    method: "manual_lines",
+    lines,
+    movingPositions,
+    castDetail: `手动指定六爻值（初爻->上爻）：[${lines.join(", ")}]`
+  };
+}
+function buildSingleMovingLines(lowerBits, upperBits, movingPos) {
+  const allBits = [...lowerBits, ...upperBits];
+  const lines = allBits.map((bit, idx) => {
+    const pos = idx + 1;
+    if (pos === movingPos) {
+      return bit === 1 ? 9 : 6;
+    }
+    return bit === 1 ? 7 : 8;
+  });
+  return lines;
+}
+function castByNumbers(numbers) {
+  if (!Array.isArray(numbers) || numbers.length !== 2 && numbers.length !== 3) {
+    throw new Error(`numbers method requires 2 or 3 positive integers, got ${Array.isArray(numbers) ? numbers.length : "non-array"}`);
+  }
+  for (const n of numbers) {
+    if (typeof n !== "number" || !Number.isInteger(n) || n <= 0) {
+      throw new Error(`numbers method requires positive integers (> 0), got ${String(n)}`);
+    }
+  }
+  const n1 = numbers[0];
+  const n2 = numbers[1];
+  const n3 = numbers.length === 3 ? numbers[2] : n1 + n2;
+  const upper = xiantianRemainderToTrigram(n1);
+  const lower = xiantianRemainderToTrigram(n2);
+  const movingPos = remainderToMovingPosition(n3);
+  const lines = buildSingleMovingLines(lower.bits, upper.bits, movingPos);
+  return {
+    method: "numbers",
+    lines,
+    movingPositions: [movingPos],
+    castDetail: `报数起卦 [${numbers.join(", ")}] -> 上卦${upper.name}(${upper.num})、下卦${lower.name}(${lower.num})、动爻第${movingPos}爻`
+  };
+}
+function castByDateTime(params) {
+  const { year, month, day, hour, minute, second = 0, ziHourMode = "split" } = params;
+  let solar = import_lunar_javascript3.Solar.fromYmdHms(year, month, day, hour, minute, second);
+  if (hour === 23 && ziHourMode === "next_day") {
+    const nextDay = import_lunar_javascript3.Solar.fromYmd(year, month, day).next(1);
+    solar = import_lunar_javascript3.Solar.fromYmdHms(nextDay.getYear(), nextDay.getMonth(), nextDay.getDay(), 0, minute, second);
+  }
+  const lunar = solar.getLunar();
+  const yearBranchNum = lunar.getYearZhiIndex() + 1;
+  const lunarMonthNum = Math.abs(lunar.getMonth());
+  const lunarDayNum = lunar.getDay();
+  const hourBranchNum = lunar.getTimeZhiIndex() + 1;
+  const upperSum = yearBranchNum + lunarMonthNum + lunarDayNum;
+  const totalSum = upperSum + hourBranchNum;
+  const upper = xiantianRemainderToTrigram(upperSum);
+  const lower = xiantianRemainderToTrigram(totalSum);
+  const movingPos = remainderToMovingPosition(totalSum);
+  const lines = buildSingleMovingLines(lower.bits, upper.bits, movingPos);
+  return {
+    method: "datetime",
+    lines,
+    movingPositions: [movingPos],
+    castDetail: `时间起卦（年支数${yearBranchNum}+农历${lunarMonthNum}月+${lunarDayNum}日=${upperSum}，加时支数${hourBranchNum}=${totalSum}）-> 上卦${upper.name}、下卦${lower.name}、动爻第${movingPos}爻`
+  };
+}
+function executeCast(params) {
+  switch (params.method) {
+    case "coin_random":
+      return castCoinRandom();
+    case "manual_lines":
+      if (!params.lines) {
+        throw new Error("lines parameter is required when method is 'manual_lines'");
+      }
+      return castManualLines(params.lines);
+    case "numbers":
+      if (!params.numbers) {
+        throw new Error("numbers parameter is required when method is 'numbers'");
+      }
+      return castByNumbers(params.numbers);
+    case "datetime":
+      return castByDateTime({
+        ...params.dateTimeComponents,
+        ziHourMode: params.ziHourMode
+      });
+    default: {
+      const exhaustive = params.method;
+      throw new Error(`Unsupported cast method: ${String(exhaustive)}`);
+    }
+  }
+}
+
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/liuyao/index.ts
 var POSITION_LABELS = [
   "初爻",
   "二爻",
@@ -55040,7 +56891,7 @@ function yaoToMark(v) {
 }
 function buildFourPillars(params) {
   const { year, month, day, hour, minute, second = 0, ziHourMode = "split" } = params;
-  const solar = import_lunar_javascript2.Solar.fromYmdHms(year, month, day, hour, minute, second);
+  const solar = import_lunar_javascript4.Solar.fromYmdHms(year, month, day, hour, minute, second);
   const lunar = solar.getLunar();
   const eightChar = lunar.getEightChar();
   eightChar.setSect(ziHourMode === "next_day" ? 1 : 2);
@@ -55266,11 +57117,11 @@ function castLiuyaoChart(input) {
   };
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/engines/ziwei/index.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/ziwei/index.ts
 var import_iztro = __toESM(require_lib3(), 1);
-var import_lunar_javascript3 = __toESM(require_lunar_javascript(), 1);
+var import_lunar_javascript5 = __toESM(require_lunar_javascript(), 1);
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/engines/ziwei/classics.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/ziwei/classics.ts
 var ZIWEI_MAJOR_STAR_CLASSICS = {
   紫微: {
     star: "紫微",
@@ -55541,7 +57392,7 @@ function buildZiweiClassicalNotes(params) {
   return notes;
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/engines/ziwei/transit.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/ziwei/transit.ts
 var MUTAGEN_ORDER = [
   "禄",
   "权",
@@ -56130,7 +57981,7 @@ function buildZiweiFocusSummary(params) {
   };
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/engines/ziwei/index.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/engines/ziwei/index.ts
 function parseLunarDateString(lunarStr) {
   const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(lunarStr.trim());
   if (!m) {
@@ -56169,7 +58020,7 @@ function normalizeZiweiBirthInput(birth) {
       throw new Error("lunarDate (YYYY-MM-DD) is required when calendarType is 'lunar'");
     }
     const parsed = parseLunarDateString(birth.lunarDate);
-    const leapMonthInYear = import_lunar_javascript3.LunarYear.fromYear(parsed.year).getLeapMonth();
+    const leapMonthInYear = import_lunar_javascript5.LunarYear.fromYear(parsed.year).getLeapMonth();
     const requestedLeap = Boolean(birth.isLeapMonth);
     if (requestedLeap && leapMonthInYear !== parsed.month) {
       leapMonthAdjustedNote = `农历${parsed.year}年无闰${parsed.month}月（该年${leapMonthInYear === 0 ? "无闰月" : `闰${leapMonthInYear}月`}），已自动容错按平月${parsed.month}月排盘。`;
@@ -56180,10 +58031,10 @@ function normalizeZiweiBirthInput(birth) {
     const signedMonth = actualIsLeapMonth ? -parsed.month : parsed.month;
     let lunarObj;
     try {
-      lunarObj = import_lunar_javascript3.Lunar.fromYmd(parsed.year, signedMonth, parsed.day);
+      lunarObj = import_lunar_javascript5.Lunar.fromYmd(parsed.year, signedMonth, parsed.day);
     } catch {
       if (parsed.day === 30) {
-        lunarObj = import_lunar_javascript3.Lunar.fromYmd(parsed.year, signedMonth, 29);
+        lunarObj = import_lunar_javascript5.Lunar.fromYmd(parsed.year, signedMonth, 29);
         const note = `农历${parsed.year}年${actualIsLeapMonth ? "闰" : ""}${parsed.month}月为小月（29天），已容错调整为廿九。`;
         leapMonthAdjustedNote = leapMonthAdjustedNote ? `${leapMonthAdjustedNote} ${note}` : note;
       } else {
@@ -56212,7 +58063,7 @@ function normalizeZiweiBirthInput(birth) {
   const iztroTimeIndex = solarTime.iztroTimeIndex;
   const chineseHourName = solarTime.chineseHourName;
   const [eY, eM, eD] = effectiveSolarDate.split("-").map(Number);
-  const effectiveLunar = import_lunar_javascript3.Solar.fromYmd(eY, eM, eD).getLunar();
+  const effectiveLunar = import_lunar_javascript5.Solar.fromYmd(eY, eM, eD).getLunar();
   const effIsLeap = effectiveLunar.getMonth() < 0;
   actualLunarYear = effectiveLunar.getYear();
   actualLunarMonth = Math.abs(effectiveLunar.getMonth());
@@ -56222,7 +58073,7 @@ function normalizeZiweiBirthInput(birth) {
     const nextYm = advanceLunarMonth(actualLunarYear, actualLunarMonth);
     let targetDay = actualLunarDay;
     try {
-      import_lunar_javascript3.Lunar.fromYmd(nextYm.year, nextYm.month, targetDay);
+      import_lunar_javascript5.Lunar.fromYmd(nextYm.year, nextYm.month, targetDay);
     } catch {
       targetDay = 29;
     }
@@ -56504,7 +58355,7 @@ function buildZiweiChart(input) {
   };
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/render/theme.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/render/theme.ts
 function escapeHtml(raw) {
   const str = String(raw ?? "");
   return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -56652,7 +58503,123 @@ ${extraPayloadJson ? `<script type="application/json" id="eta-divination-chart-d
 `;
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/render/liuyao-html.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/render/daliuren-html.ts
+var EARTH_GRID_POS = {
+  巳: [1, 1],
+  午: [1, 2],
+  未: [1, 3],
+  申: [1, 4],
+  辰: [2, 1],
+  酉: [2, 4],
+  卯: [3, 1],
+  戌: [3, 4],
+  寅: [4, 1],
+  丑: [4, 2],
+  子: [4, 3],
+  亥: [4, 4]
+};
+var DALIUREN_CSS = [
+  BASE_DIVINATION_CSS,
+  ".lr-card{border:1px solid var(--dv-border);background:var(--dv-bg)}",
+  ".lr-bar{padding:8px 10px;border-bottom:1px solid var(--dv-border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;background:var(--dv-surface)}",
+  ".lr-title{font-size:13px;font-weight:600}",
+  ".lr-meta{padding:6px 10px;border-bottom:1px solid var(--dv-border);display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:var(--dv-muted)}",
+  ".lr-meta b{color:var(--dv-fg);font-weight:600}",
+  ".lr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(88px,auto));border-bottom:1px solid var(--dv-border)}",
+  ".lr-cell{border:1px solid var(--dv-border);margin:-0.5px;padding:6px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;cursor:pointer;background:var(--dv-bg);transition:background-color 60ms linear,border-color 60ms linear}",
+  ".lr-cell:hover{background:var(--dv-surface)}",
+  '.lr-cell[data-active="true"]{background:var(--dv-selected);outline:2px solid var(--dv-active);outline-offset:-2px;z-index:3}',
+  ".lr-c-top{display:flex;align-items:center;justify-content:space-between;gap:4px}",
+  ".lr-gen{font-size:11px;font-weight:600;padding:0 3px;border:1px solid var(--dv-border)}",
+  '.lr-gen[data-aus="吉"]{color:var(--dv-ok-fg);background:var(--dv-ok-bg);border-color:var(--dv-ok-fg)}',
+  '.lr-gen[data-aus="凶"]{color:var(--dv-err-fg);background:var(--dv-err-bg);border-color:var(--dv-err-fg)}',
+  ".lr-c-mid{display:flex;align-items:baseline;justify-content:space-between;gap:4px}",
+  ".lr-hb{font-size:16px;font-weight:700;font-family:var(--dv-mono);color:var(--dv-fg)}",
+  ".lr-dun{font-size:11px;font-family:var(--dv-mono);color:var(--dv-muted)}",
+  ".lr-c-bot{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:10px;color:var(--dv-muted);border-top:1px dashed var(--dv-border);padding-top:3px}",
+  ".lr-eb{font-family:var(--dv-mono);font-weight:600}",
+  ".lr-center{grid-row:2/4;grid-column:2/4;border:1px solid var(--dv-border);margin:-0.5px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;background:var(--dv-surface)}",
+  ".lr-chuan-list{display:flex;flex-direction:column;gap:4px}",
+  ".lr-chuan-row{display:grid;grid-template-columns:38px 34px 44px 42px 1fr;align-items:center;gap:4px;padding:3px 6px;border:1px solid var(--dv-border);background:var(--dv-bg);cursor:pointer;font-size:11px;transition:background-color 60ms linear}",
+  ".lr-chuan-row:hover{background:var(--dv-selected)}",
+  '.lr-chuan-row[data-active="true"]{outline:2px solid var(--dv-active);outline-offset:-2px;background:var(--dv-selected)}',
+  ".lr-sike{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}",
+  ".lr-ke-col{border:1px solid var(--dv-border);background:var(--dv-bg);padding:4px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-size:11px;transition:background-color 60ms linear}",
+  ".lr-ke-col:hover{background:var(--dv-selected)}",
+  '.lr-ke-col[data-active="true"]{outline:2px solid var(--dv-active);outline-offset:-2px;background:var(--dv-selected)}',
+  ".lr-ke-hd{font-size:10px;color:var(--dv-muted)}",
+  ".lr-ke-br{font-family:var(--dv-mono);font-weight:700;font-size:13px}",
+  ".lr-insp{padding:8px 10px;border-bottom:1px solid var(--dv-border);background:var(--dv-bg);font-size:11px;line-height:16px}",
+  ".lr-classics{padding:8px 10px;display:flex;flex-direction:column;gap:4px;background:var(--dv-surface);font-size:11px;line-height:16px}",
+  ".lr-citem{padding-left:6px;border-left:2px solid var(--dv-border-strong)}",
+  ".lr-csrc{font-weight:600;color:var(--dv-fg)}",
+  "@media (max-width:600px){.lr-center{grid-row:auto;grid-column:1/-1;order:-1}.lr-grid{grid-template-rows:auto}}"
+].join(`
+`);
+function renderDaliurenWidgetHtml(chart) {
+  const fp = chart.fourPillars;
+  const jzm = chart.jiuZongMen;
+  const nm = chart.nianMing;
+  const rootId = "eta-lr-" + fp.dayStem + fp.dayBranch + "-" + chart.yueJiang + chart.zhanShi;
+  const chuanSet = new Map;
+  for (const t of jzm.transmissions) {
+    if (!chuanSet.has(t.branch))
+      chuanSet.set(t.branch, t.label.slice(0, 1));
+  }
+  function renderPalaceCell(p) {
+    const [row, col] = EARTH_GRID_POS[p.earthBranch];
+    const chuanBadge = chuanSet.get(p.heavenBranch);
+    const nmMarks = [];
+    if (nm?.benMingBranch === p.earthBranch)
+      nmMarks.push("命");
+    if (nm?.xingNianBranch === p.earthBranch)
+      nmMarks.push("年");
+    const genClassic = GENERAL_CLASSICS[p.general];
+    const genMeta = HEAVENLY_GENERAL_META[p.general];
+    const detail = "【" + p.heavenBranch + "临" + p.earthBranch + "宫】天盘" + (p.dunStem ?? "空") + p.heavenBranch + "(" + p.monthGeneralName + "·" + p.heavenElement + "·月" + p.monthStrength + "·" + p.relativeToDay + ")" + (p.isHeavenXunKong ? " [旬空]" : p.isEarthXunKong ? " [坐空]" : "") + " | 乘将：" + p.general + "(" + genMeta.meaning + ") | " + genClassic.source + "：「" + genClassic.quote + "」" + (p.shenSha.length > 0 ? " | 神煞：" + p.shenSha.join("、") : "");
+    return `<div class="lr-cell" style="grid-row:${row};grid-column:${col}" tabindex="0" role="button" data-lr-item="palace-${escapeHtml(p.earthBranch)}" data-hb="${escapeHtml(p.heavenBranch)}" data-eb="${escapeHtml(p.earthBranch)}" data-detail="${escapeHtml(detail)}">` + `<div class="lr-c-top">` + `<span class="lr-gen" data-aus="${escapeHtml(p.generalAuspice)}">${escapeHtml(p.generalShort)}</span>` + `<span class="eta-div-mono" style="font-size:10px;color:var(--dv-muted)">${escapeHtml(p.relativeToDay.slice(0, 1))}${p.isHeavenXunKong ? "·空" : ""}</span>` + `</div>` + `<div class="lr-c-mid">` + `<span><span class="lr-dun">${escapeHtml(p.dunStem ?? "○")}</span><span class="lr-hb">${escapeHtml(p.heavenBranch)}</span></span>` + `<span>${chuanBadge ? `<span class="eta-div-badge eta-div-badge--info">${escapeHtml(chuanBadge)}传</span>` : ""}${nmMarks.length > 0 ? `<span class="eta-div-badge eta-div-badge--warn">${escapeHtml(nmMarks.join(""))}</span>` : ""}</span>` + `</div>` + `<div class="lr-c-bot">` + `<span class="lr-eb">地${escapeHtml(p.earthBranch)}${p.hostedDayStems.includes(fp.dayStem) ? "·干" : fp.dayBranch === p.earthBranch ? "·支" : ""}</span>` + `<span>${escapeHtml(p.monthStrength)}${p.shenSha[0] ? "·" + escapeHtml(p.shenSha[0]) : ""}</span>` + `</div>` + `</div>`;
+  }
+  const [l1, l2, l3, l4] = chart.fourLessons;
+  const sikeLeftToRight = [l4, l3, l2, l1];
+  const sikeHtml = sikeLeftToRight.map((l) => {
+    const genClassic = GENERAL_CLASSICS[l.general];
+    const detail = "【" + l.label + "】上神" + (l.dunStem ?? "空") + l.topBranch + "(" + l.general + "·" + l.relativeToDay + (l.isXunKong ? "·旬空" : "") + ") 临下神" + l.bottomLabel + " -> " + l.relation + " | " + genClassic.source + "：「" + genClassic.quote + "」";
+    const shortTitle = l.index === 1 ? "一课干" : l.index === 2 ? "二课阴" : l.index === 3 ? "三课支" : "四课阴";
+    const relTone = l.relation === "下贼上" ? "eta-div-badge--err" : l.relation === "上克下" ? "eta-div-badge--warn" : "";
+    return `<div class="lr-ke-col" tabindex="0" role="button" data-lr-item="ke-${l.index}" data-hb="${escapeHtml(l.topBranch)}" data-detail="${escapeHtml(detail)}">` + `<span class="lr-ke-hd">${shortTitle}</span>` + `<span style="font-size:10px;font-weight:600">${escapeHtml(l.generalShort)}</span>` + `<span class="lr-ke-br">${escapeHtml((l.dunStem ?? "○") + l.topBranch)}</span>` + `<span class="eta-div-mono" style="font-size:12px;color:var(--dv-muted)">${escapeHtml(l.bottomLabel)}</span>` + `<span class="eta-div-badge ${relTone}" style="font-size:9px;height:14px">${escapeHtml(l.relation)}</span>` + `</div>`;
+  }).join("");
+  const sanChuanHtml = jzm.transmissions.map((t, idx) => {
+    const genClassic = GENERAL_CLASSICS[t.general];
+    const nmTags = [];
+    if (nm?.benMingBranch === t.branch)
+      nmTags.push("本命");
+    if (nm?.xingNianBranch === t.branch)
+      nmTags.push("行年");
+    const detail = "【" + t.label + "·" + t.gateName + "】" + t.relativeToDay + " " + (t.dunStem ?? "空") + t.branch + "(" + t.monthGeneralName + "·临地盘" + t.earthBranch + "·" + t.kongState + ") 乘" + t.general + (t.shenSha.length > 0 ? " | 神煞：" + t.shenSha.join("、") : "") + " | " + genClassic.source + "：「" + genClassic.quote + "」";
+    return `<div class="lr-chuan-row" tabindex="0" role="button" data-lr-item="chuan-${t.step}" data-hb="${escapeHtml(t.branch)}" data-active="${idx === 0 ? "true" : "false"}" data-detail="${escapeHtml(detail)}">` + `<span style="font-weight:600">${escapeHtml(t.label)}</span>` + `<span style="color:var(--dv-muted)">${escapeHtml(t.relativeToDay)}</span>` + `<span class="eta-div-mono" style="font-weight:700;font-size:13px">${escapeHtml((t.dunStem ?? "○") + t.branch)}</span>` + `<span>${escapeHtml(t.general)}</span>` + `<span style="display:flex;flex-wrap:wrap;gap:2px;justify-content:flex-end">` + `${t.kongState !== "不空" ? `<span class="eta-div-badge eta-div-badge--err">${escapeHtml(t.kongState)}</span>` : ""}` + `${nmTags.map((m) => `<span class="eta-div-badge eta-div-badge--warn">${escapeHtml(m)}</span>`).join("")}` + `${t.shenSha.slice(0, 2).map((s) => `<span class="eta-div-badge">${escapeHtml(s)}</span>`).join("")}` + `</span>` + `</div>`;
+  }).join("");
+  const firstChuan = jzm.transmissions[0];
+  const initDetail = "【初传·发端门】" + jzm.zongmen + "·" + jzm.subPattern + "：" + jzm.derivation + " | 初传" + (firstChuan.dunStem ?? "空") + firstChuan.branch + "乘" + firstChuan.general + "（" + GENERAL_CLASSICS[firstChuan.general].quote + "）";
+  const patternBadges = chart.patterns.map((p) => `<span class="eta-div-badge eta-div-badge--info" title="${escapeHtml(p.evidence)}">${escapeHtml(p.name)}</span>`).join("");
+  return `<div class="eta-div-root lr-card" id="${escapeHtml(rootId)}">` + `<style>${DALIUREN_CSS}</style>` + `<div class="lr-bar">` + `<div class="lr-title">大六壬式盘 · ${escapeHtml(jzm.zongmen)}（${escapeHtml(jzm.subPattern)}）</div>` + `<div style="display:flex;flex-wrap:wrap;gap:4px">${patternBadges}<span class="eta-div-badge">${escapeHtml(chart.yueJiang)}将(${escapeHtml(chart.yueJiangName)})加${escapeHtml(chart.zhanShi)}时</span><span class="eta-div-badge">${chart.isDayNoble ? "昼贵" : "夜贵"}:${escapeHtml(chart.nobleHeavenBranch)}·${escapeHtml(chart.nobleDirection)}</span></div>` + `</div>` + `<div class="lr-meta">` + `<span>占问：<b>${escapeHtml(chart.question)}</b></span>` + `<span class="eta-div-mono">四柱：<b>${escapeHtml(fp.year)} ${escapeHtml(fp.month)} ${escapeHtml(fp.day)} ${escapeHtml(fp.hour)}</b></span>` + `<span>旬空：<b>${escapeHtml(fp.xunKong.join(""))}</b>（${escapeHtml(chart.xunName)}）</span>` + (nm ? `<span>本命：<b>${escapeHtml(nm.benMingStemBranch)}</b>(上:${escapeHtml(nm.benMingTopBranch)}${escapeHtml(HEAVENLY_GENERAL_META[nm.benMingTopGeneral].short)}) · 行年：<b>${escapeHtml(nm.xingNianStemBranch)}</b>(上:${escapeHtml(nm.xingNianTopBranch)}${escapeHtml(HEAVENLY_GENERAL_META[nm.xingNianTopGeneral].short)})</span>` : "") + `</div>` + `<div class="lr-grid">` + chart.palaces.map(renderPalaceCell).join("") + `<div class="lr-center">` + `<div class="lr-chuan-list">${sanChuanHtml}</div>` + `<div class="lr-sike">${sikeHtml}</div>` + `</div>` + `</div>` + `<div class="lr-insp" data-role="lr-inspector">${escapeHtml(initDetail)}</div>` + `<div class="lr-classics" data-role="lr-classics">` + chart.classicalNotes.slice(0, 7).map((n) => `<div class="lr-citem"><span class="lr-csrc">${escapeHtml(n.source)}</span>【${escapeHtml(n.target)}】：「${escapeHtml(n.quote)}」</div>`).join("") + `</div>` + `<script>(function(){` + `var root=document.getElementById(${safeInlineJson(rootId)});` + `if(!root)return;` + `var items=root.querySelectorAll("[data-lr-item]");` + `var cells=root.querySelectorAll(".lr-cell");` + `var insp=root.querySelector('[data-role="lr-inspector"]');` + `function selectEl(el){` + `var hb=el.getAttribute("data-hb");` + `for(var i=0;i<items.length;i++){items[i].setAttribute("data-active",items[i]===el?"true":"false");}` + `for(var j=0;j<cells.length;j++){` + `if(cells[j]!==el&&cells[j].getAttribute("data-hb")===hb){cells[j].setAttribute("data-active","true");}` + `}` + `if(insp){insp.textContent=el.getAttribute("data-detail")||"";}` + `}` + `for(var k=0;k<items.length;k++){` + `(function(el){el.addEventListener("click",function(){selectEl(el);});})(items[k]);` + `}` + `})();</script>` + `</div>`;
+}
+function renderDaliurenArtifactHtml(chart) {
+  const title = "大六壬式盘 · " + chart.fourPillars.day + "日 " + chart.yueJiang + "将" + chart.zhanShi + "时（" + chart.jiuZongMen.zongmen + "·" + chart.jiuZongMen.subPattern + "）";
+  return wrapStandaloneArtifactHtml({
+    title,
+    fragmentHtml: renderDaliurenWidgetHtml(chart),
+    extraPayloadJson: safeInlineJson({
+      question: chart.question,
+      fourPillars: chart.fourPillars,
+      yueJiang: chart.yueJiang,
+      zhanShi: chart.zhanShi,
+      jiuZongMen: chart.jiuZongMen,
+      patterns: chart.patterns
+    })
+  });
+}
+
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/render/liuyao-html.ts
 var LIUYAO_CSS = `
 ${BASE_DIVINATION_CSS}
 .ly-card{border:1px solid var(--dv-border);background:var(--dv-bg)}
@@ -56895,7 +58862,7 @@ function hashCode(s) {
   return h;
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/render/text-summary.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/render/text-summary.ts
 function padRightDisplay(text, targetWidth) {
   let width = 0;
   for (const ch of text) {
@@ -57038,8 +59005,67 @@ function renderZiweiPlainText(chart) {
   return out.join(`
 `);
 }
+function renderDaliurenPlainText(chart) {
+  const fp = chart.fourPillars;
+  const jzm = chart.jiuZongMen;
+  const byEarth = new Map;
+  for (const p of chart.palaces)
+    byEarth.set(p.earthBranch, p);
+  const cellStr = (eb) => {
+    const p = byEarth.get(eb);
+    const stemTxt = p.dunStem ?? "空";
+    const kongMark = p.isHeavenXunKong ? "○" : " ";
+    return padRightDisplay(p.generalShort + " " + stemTxt + p.heavenBranch + "/" + eb + kongMark, 12);
+  };
+  const out = [];
+  out.push("【大六壬式盘】占事：" + chart.question);
+  out.push("时间：" + fp.solarDateText + (chart.solarTime?.useTrueSolarTime ? " (真太阳时 " + chart.solarTime.trueSolarTime + ")" : "") + " | 农历：" + fp.lunarDateText);
+  out.push("四柱：" + fp.year + "年  " + fp.month + "月  " + fp.day + "日(" + chart.xunName + "·空亡:" + fp.xunKong.join("") + "·寄" + chart.dayStemJiGong + ")  " + fp.hour + "时");
+  out.push("课式：" + chart.yueJiang + "将(" + chart.yueJiangName + ")加" + chart.zhanShi + "时 | " + (chart.isDayNoble ? "昼贵" : "夜贵") + ":" + chart.nobleHeavenBranch + "临" + chart.nobleEarthBranch + "(" + chart.nobleDirection + ") | " + "九宗门：" + jzm.zongmen + "·" + jzm.subPattern);
+  out.push("换将：" + chart.yueJiangDetail);
+  if (chart.nianMing) {
+    const nm = chart.nianMing;
+    out.push("年命：" + nm.genderLabel + " 虚岁" + nm.nominalAge + " | 本命:" + nm.benMingStemBranch + "(上神:" + nm.benMingTopBranch + "·" + nm.benMingTopGeneral + ")" + " | 行年:" + nm.xingNianStemBranch + "(上神:" + nm.xingNianTopBranch + "·" + nm.xingNianTopGeneral + ")");
+  }
+  out.push("--------------------------------------------------------------------------------");
+  out.push("【三传（发端 / 移易 / 归计）】" + jzm.derivation);
+  for (const t of jzm.transmissions) {
+    const shaTxt = t.shenSha.length > 0 ? " | 神煞:" + t.shenSha.join("、") : "";
+    out.push("  " + t.label + "(" + t.gateName + ")：" + t.relativeToDay + "  " + (t.dunStem ?? "空") + t.branch + "(" + t.monthGeneralName + "·临地盘" + t.earthBranch + ")  " + t.general + "  [" + t.kongState + "]" + shaTxt);
+  }
+  out.push("--------------------------------------------------------------------------------");
+  out.push("【四课（右起一至四课：四课支阴 | 三课支阳 | 二课干阴 | 一课干阳）】");
+  const [l1, l2, l3, l4] = chart.fourLessons;
+  const orderedRightToLeft = [l4, l3, l2, l1];
+  out.push("  天将：  " + orderedRightToLeft.map((l) => padRightDisplay(l.general, 14)).join(""));
+  out.push("  上神：  " + orderedRightToLeft.map((l) => padRightDisplay((l.dunStem ?? "空") + l.topBranch + "(" + l.relativeToDay + ")", 14)).join(""));
+  out.push("  下神：  " + orderedRightToLeft.map((l) => padRightDisplay(l.bottomLabel + "  [" + l.relation + "]", 14)).join(""));
+  out.push("--------------------------------------------------------------------------------");
+  out.push("【天地盘十二宫方盘（将 遁干天盘/地盘）】");
+  out.push("  " + cellStr("巳") + cellStr("午") + cellStr("未") + cellStr("申"));
+  out.push("  " + cellStr("辰") + padRightDisplay("", 24) + cellStr("酉"));
+  out.push("  " + cellStr("卯") + padRightDisplay("", 24) + cellStr("戌"));
+  out.push("  " + cellStr("寅") + cellStr("丑") + cellStr("子") + cellStr("亥"));
+  const activeShenSha = chart.shenSha.filter((s) => s.hitsInChart.length > 0);
+  if (activeShenSha.length > 0) {
+    out.push("--------------------------------------------------------------------------------");
+    out.push("【课传命中神煞】" + activeShenSha.map((s) => s.name + ":" + s.branch + "(" + s.hitsInChart.join("/") + ")").join("；"));
+  }
+  if (chart.patterns.length > 0) {
+    out.push("【课体与毕法格局】" + chart.patterns.map((p) => p.name + "（" + p.evidence + "）").join("；"));
+  }
+  if (chart.classicalNotes.length > 0) {
+    out.push("【古籍原典命中】");
+    for (const n of chart.classicalNotes) {
+      out.push("- " + n.source + "【" + n.target + "】：「" + n.quote + "」");
+    }
+  }
+  out.push("--------------------------------------------------------------------------------");
+  return out.join(`
+`);
+}
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/render/ziwei-html.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/render/ziwei-html.ts
 var PALACE_GRID_POS = [
   [4, 1, 100, 300],
   [3, 1, 100, 250],
@@ -57335,7 +59361,7 @@ function hashCode2(s) {
   return h;
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/store/atomic.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/store/atomic.ts
 import { randomBytes } from "node:crypto";
 import {
   closeSync,
@@ -57394,7 +59420,7 @@ function readTextFileIfExists(targetPath) {
   return readFileSync(targetPath, "utf8");
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/store/history.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/store/history.ts
 import { randomBytes as randomBytes2 } from "node:crypto";
 import { join as join3 } from "node:path";
 var HISTORY_FILENAME = "history.jsonl";
@@ -57405,7 +59431,7 @@ function resolveHistoryPath(options) {
 function generateHistoryRecordId(type, now = new Date) {
   const compactDate = now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
   const rand = randomBytes2(3).toString("hex");
-  const prefix = type === "liuyao" ? "ly" : "zw";
+  const prefix = type === "liuyao" ? "ly" : type === "ziwei" ? "zw" : "lr";
   return `${prefix}_${compactDate}_${rand}`;
 }
 function readAllHistoryRecords(filePath) {
@@ -57536,7 +59562,7 @@ function recordHistoryFeedback(params, options) {
   return updated;
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/store/profiles.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/store/profiles.ts
 import { join as join4 } from "node:path";
 var PROFILES_FILENAME = "profiles.json";
 var DATE_RE2 = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
@@ -57687,7 +59713,7 @@ function resolveProfileOrConfigFallback(profileId = "self", config = loadPluginC
   return;
 }
 
-// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-28/src/server.ts
+// ../../../../.eta-captain-dev/worktrees/8fee3725-ced8-462f-9711-af55f634668b/task-35/src/server.ts
 var LiuyaoCastArgsSchema = objectType({
   question: stringType().min(1, "question 不能为空"),
   method: enumType(["coin_random", "manual_lines", "numbers", "datetime"]).default("coin_random"),
@@ -57732,10 +59758,33 @@ var DivinationProfilesArgsSchema = objectType({
   city: stringType().optional(),
   notes: stringType().optional()
 });
+var BRANCH_ENUM = enumType(["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"]);
+var DaliurenCastArgsSchema = objectType({
+  question: stringType().min(1, "question 不能为空"),
+  method: enumType(["time", "number", "manual"]).default("time"),
+  castTime: stringType().optional(),
+  number: numberType().int().positive().optional(),
+  hourBranchOverride: BRANCH_ENUM.optional(),
+  yueJiangOverride: BRANCH_ENUM.optional(),
+  yueJiangMode: enumType(["zhongqi", "solar_longitude"]).optional(),
+  yearPillarOverride: stringType().optional(),
+  monthPillarOverride: stringType().optional(),
+  dayPillarOverride: stringType().optional(),
+  hourPillarOverride: stringType().optional(),
+  nobleRule: enumType(["jia_wu_geng", "jia_yang_wu_geng"]).optional(),
+  isDayNoble: booleanType().optional(),
+  sheHaiMode: enumType(["guijia", "mengzhongji"]).optional(),
+  profileId: stringType().optional(),
+  birthYear: numberType().int().min(1900).max(2100).optional(),
+  gender: enumType(["male", "female"]).optional(),
+  longitude: numberType().min(-180).max(180).optional(),
+  saveHistory: booleanType().default(true),
+  artifactHtmlPath: stringType().optional()
+});
 var DivinationHistoryArgsSchema = objectType({
   action: enumType(["list", "get", "record_feedback"]),
   recordId: stringType().optional(),
-  type: enumType(["liuyao", "ziwei"]).optional(),
+  type: enumType(["liuyao", "ziwei", "daliuren"]).optional(),
   profileId: stringType().optional(),
   query: stringType().optional(),
   startDate: stringType().optional(),
@@ -57872,15 +59921,105 @@ var DIVINATION_TOOLS = [
     }
   },
   {
+    name: "daliuren_cast",
+    title: "大六壬起课与九宗门式盘",
+    description: "100% 确定性大六壬排盘工具（支持正时 time、报数活时 number、指定干支/月将/占时 manual）。内置精确中气换月将、十干寄宫四课、九宗门发三传（含归家计克涉害/八专/伏吟/反吟）、十二天将双贵人口诀、25 项实战神煞、本命行年及《壬归》《大六壬指南》《毕法赋》精炼原典命中，输出 <30KB 传统十二宫交互方盘 HTML。",
+    inputSchema: {
+      type: "object",
+      properties: {
+        question: { type: "string", description: "所占事项（如：近期重点客户签约推进与阻碍点）" },
+        method: {
+          type: "string",
+          enum: ["time", "number", "manual"],
+          default: "time",
+          description: "起课方式：time(正时起课) | number(报数1..12活时起课) | manual(手动指定干支/月将/占时)"
+        },
+        castTime: {
+          type: "string",
+          description: "起课时间（ISO 8601 或 YYYY-MM-DD HH:MM[:SS]，默认当前系统时间）"
+        },
+        number: {
+          type: "integer",
+          minimum: 1,
+          description: "method='number' 时必填：报数正整数（1..12 对应子..亥活时，大于 12 自动取余）"
+        },
+        hourBranchOverride: {
+          type: "string",
+          enum: ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"],
+          description: "手动指定占时/活时地支（子..亥）"
+        },
+        yueJiangOverride: {
+          type: "string",
+          enum: ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"],
+          description: "手动覆写月将地支（如 '戌'=河魁，不传则按中气精确交节时刻自动定将）"
+        },
+        yueJiangMode: {
+          type: "string",
+          enum: ["zhongqi", "solar_longitude"],
+          description: "换月将规则覆写：zhongqi(中气交节，默认) | solar_longitude(太阳视黄经)"
+        },
+        yearPillarOverride: { type: "string", description: "可选手动指定年柱干支（如 '丙午'）" },
+        monthPillarOverride: { type: "string", description: "可选手动指定月柱干支（如 '辛卯'）" },
+        dayPillarOverride: { type: "string", description: "可选手动指定日柱干支（如 '甲午'）" },
+        hourPillarOverride: { type: "string", description: "可选手动指定时柱干支（如 '己巳'）" },
+        nobleRule: {
+          type: "string",
+          enum: ["jia_wu_geng", "jia_yang_wu_geng"],
+          description: "贵人口诀：jia_wu_geng(甲戊庚牛羊，默认) | jia_yang_wu_geng(《壬归》甲羊戊庚牛)"
+        },
+        isDayNoble: {
+          type: "boolean",
+          description: "手动指定昼贵(true)或夜贵(false)；不传则按占时卯~申昼贵、酉~寅夜贵"
+        },
+        sheHaiMode: {
+          type: "string",
+          enum: ["guijia", "mengzhongji"],
+          description: "涉害深浅法：guijia(归家计克法，默认) | mengzhongji(孟仲季直取法)"
+        },
+        profileId: {
+          type: "string",
+          description: "可选人物档案 ID（如 'self'）：自动提取出生年与性别计算真太岁本命与行年"
+        },
+        birthYear: {
+          type: "integer",
+          minimum: 1900,
+          maximum: 2100,
+          description: "可选直接传入占人出生公历年份（用于计算本命与行年）"
+        },
+        gender: {
+          type: "string",
+          enum: ["male", "female"],
+          description: "占人性别（男一岁起丙寅顺行、女一岁起壬申逆行计算行年）"
+        },
+        longitude: {
+          type: "number",
+          minimum: -180,
+          maximum: 180,
+          description: "可选起课地经度（东经为正，用于真太阳时校正）"
+        },
+        saveHistory: {
+          type: "boolean",
+          default: true,
+          description: "是否自动写入 PLUGIN_DATA/history.jsonl（默认 true，记录前缀 lr_）"
+        },
+        artifactHtmlPath: {
+          type: "string",
+          description: "可选路径（如 './chart-daliuren/index.html'）：直接写出独立交互式大六壬方盘 HTML"
+        }
+      },
+      required: ["question"]
+    }
+  },
+  {
     name: "divination_history",
     title: "历史卦例查询与应验反馈",
-    description: "查询 PLUGIN_DATA/history.jsonl 中的历史六爻卦例与紫微推运记录，或对指定 recordId 记录事后实际应验结果（record_feedback）。",
+    description: "查询 PLUGIN_DATA/history.jsonl 中的历史六爻卦例、紫微推运与大六壬课例记录，或对指定 recordId 记录事后实际应验结果（record_feedback）。",
     inputSchema: {
       type: "object",
       properties: {
         action: { type: "string", enum: ["list", "get", "record_feedback"], description: "操作类型" },
         recordId: { type: "string", description: "get 或 record_feedback 时的目标记录 ID" },
-        type: { type: "string", enum: ["liuyao", "ziwei"] },
+        type: { type: "string", enum: ["liuyao", "ziwei", "daliuren"] },
         profileId: { type: "string" },
         query: { type: "string", description: "关键词检索（匹配占问、卦名摘要或应验反馈）" },
         startDate: { type: "string", description: "起始日期 YYYY-MM-DD" },
@@ -58023,6 +60162,73 @@ async function dispatchDivinationToolCall(toolName, rawArgs, cfg) {
           type: "ziwei",
           ...usedProfileId ? { profileId: usedProfileId } : {},
           summary: `${chart.astrolabeMeta.name} · ${chart.transit.targetSolarDate} ${chart.focusSummary.surrounded.scopeLabel}`,
+          payload: chart
+        }, { dataDir: cfg.pluginDataDir });
+        recordId = rec.recordId;
+      }
+      const output = {
+        ...recordId ? { recordId } : {},
+        ...chart,
+        plainTextBoard,
+        widgetHtml,
+        ...artifactWrittenTo ? { artifactWrittenTo } : {}
+      };
+      return jsonResult(output);
+    }
+    case "daliuren_cast": {
+      const args = DaliurenCastArgsSchema.parse(rawArgs ?? {});
+      let birthYear = args.birthYear;
+      let birthSolarDate;
+      let gender = args.gender;
+      let usedProfileId;
+      if (birthYear === undefined && args.profileId?.trim()) {
+        const prof = resolveProfileOrConfigFallback(args.profileId.trim(), cfg);
+        if (prof) {
+          usedProfileId = prof.id;
+          gender = gender ?? prof.gender;
+          const dateSource = prof.solarDate ?? prof.lunarDate;
+          if (dateSource && /^\d{4}-/.test(dateSource)) {
+            birthYear = Number(dateSource.slice(0, 4));
+            if ((prof.calendarType ?? "solar") === "solar" && prof.solarDate) {
+              birthSolarDate = prof.solarDate;
+            }
+          }
+        }
+      }
+      const chart = castDaliurenChart({
+        question: args.question,
+        method: args.method,
+        castTime: args.castTime,
+        number: args.number,
+        hourBranchOverride: args.hourBranchOverride,
+        yueJiangOverride: args.yueJiangOverride,
+        yueJiangMode: args.yueJiangMode ?? cfg.daliurenYueJiangMode,
+        yearPillarOverride: args.yearPillarOverride,
+        monthPillarOverride: args.monthPillarOverride,
+        dayPillarOverride: args.dayPillarOverride,
+        hourPillarOverride: args.hourPillarOverride,
+        nobleRule: args.nobleRule ?? cfg.daliurenNobleRule,
+        isDayNoble: args.isDayNoble,
+        sheHaiMode: args.sheHaiMode,
+        birthYear,
+        birthSolarDate,
+        gender: gender ?? cfg.defaultGender,
+        longitude: args.longitude ?? cfg.defaultLongitude,
+        useTrueSolarTime: cfg.useTrueSolarTime,
+        ziHourMode: cfg.ziHourMode
+      });
+      const plainTextBoard = renderDaliurenPlainText(chart);
+      const widgetHtml = renderDaliurenWidgetHtml(chart);
+      const artifactWrittenTo = args.artifactHtmlPath ? writeArtifactHtmlIfRequested(args.artifactHtmlPath, renderDaliurenArtifactHtml(chart)) : undefined;
+      let recordId;
+      if (args.saveHistory !== false) {
+        const chuanStr = chart.jiuZongMen.transmissions.map((t) => t.branch).join("-");
+        const summary = `${chart.fourPillars.day}日 ${chart.yueJiang}将${chart.zhanShi}时 · ${chart.jiuZongMen.zongmen}(${chart.jiuZongMen.subPattern}) 三传:${chuanStr}`;
+        const rec = appendHistoryRecord({
+          type: "daliuren",
+          question: chart.question,
+          ...usedProfileId ? { profileId: usedProfileId } : {},
+          summary,
           payload: chart
         }, { dataDir: cfg.pluginDataDir });
         recordId = rec.recordId;

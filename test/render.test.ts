@@ -1,9 +1,15 @@
 import { describe, expect, test } from "bun:test";
 import vm from "node:vm";
+import { castDaliurenChart } from "../src/engines/daliuren";
 import { castLiuyaoChart } from "../src/engines/liuyao";
 import { buildZiweiChart } from "../src/engines/ziwei";
+import { renderDaliurenArtifactHtml, renderDaliurenWidgetHtml } from "../src/render/daliuren-html";
 import { renderLiuyaoArtifactHtml, renderLiuyaoWidgetHtml } from "../src/render/liuyao-html";
-import { renderLiuyaoPlainText, renderZiweiPlainText } from "../src/render/text-summary";
+import {
+  renderDaliurenPlainText,
+  renderLiuyaoPlainText,
+  renderZiweiPlainText,
+} from "../src/render/text-summary";
 import { renderZiweiArtifactHtml, renderZiweiWidgetHtml } from "../src/render/ziwei-html";
 
 interface MockNode {
@@ -311,5 +317,56 @@ describe("Interactive HTML & Plain-Text Board Renderers (Eta DESIGN.md & Sandbox
       expect(trACell.getAttribute("data-rel")).toBe("trine");
       expect(trBCell.getAttribute("data-rel")).toBe("trine");
     }
+  });
+
+  test("Da Liu Ren traditional 12-Palace square widgetHtml (< 30KB), plainTextBoard, and artifactHtml pass click inspector & sandbox checks", () => {
+    const chart = castDaliurenChart({
+      question: "核心合作签约推进与潜在风险评估",
+      castTime: "2026-03-21 10:30:00",
+      birthYear: 1995,
+      birthSolarDate: "1995-08-16",
+      gender: "male",
+    });
+
+    const plain = renderDaliurenPlainText(chart);
+    expect(plain).toContain("【大六壬式盘】占事：核心合作签约推进与潜在风险评估");
+    expect(plain).toContain("【三传（发端 / 移易 / 归计）】");
+    expect(plain).toContain("【四课（右起一至四课");
+    expect(plain).toContain("【天地盘十二宫方盘");
+
+    const widget = renderDaliurenWidgetHtml(chart);
+    const widgetBytes = Buffer.byteLength(widget, "utf8");
+    expect(widgetBytes).toBeLessThan(30 * 1024);
+    expect(widget).toContain("border-radius: 0px");
+    expect(widget).toContain("60ms linear");
+    expect(widget.toLowerCase()).not.toContain("<!doctype");
+
+    const artifact = renderDaliurenArtifactHtml(chart);
+    expect(artifact.toLowerCase()).toContain("<!doctype html>");
+    expect(artifact).not.toMatch(/localStorage|sessionStorage|indexedDB|document\.cookie|https?:\/\//i);
+
+    const dom = runInRestrictedSandbox(artifact);
+    const cells = dom.allNodes.filter((n) => n.classes.has("lr-cell"));
+    expect(cells.length).toBe(12);
+    const sikeCols = dom.allNodes.filter((n) => n.classes.has("lr-ke-col"));
+    expect(sikeCols.length).toBe(4);
+    const chuanRows = dom.allNodes.filter((n) => n.classes.has("lr-chuan-row"));
+    expect(chuanRows.length).toBe(3);
+
+    const inspector = dom.allNodes.find((n) => n.getAttribute("data-role") === "lr-inspector");
+    expect(inspector).toBeDefined();
+
+    // Click each palace, lesson, and transmission and verify active state & inspector update
+    cells[0]!.click();
+    expect(cells[0]!.getAttribute("data-active")).toBe("true");
+    expect(inspector?.textContent).toContain("宫】天盘");
+
+    sikeCols[3]!.click(); // 一课干阳 (rightmost column)
+    expect(sikeCols[3]!.getAttribute("data-active")).toBe("true");
+    expect(inspector?.textContent).toContain("【一课(干阳)】");
+
+    chuanRows[2]!.click(); // 末传
+    expect(chuanRows[2]!.getAttribute("data-active")).toBe("true");
+    expect(inspector?.textContent).toContain("【末传·归计门】");
   });
 });

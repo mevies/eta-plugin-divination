@@ -1,4 +1,4 @@
-# `eta-plugin-divination` —— 六爻京房纳甲与紫微斗数排盘插件
+# `eta-plugin-divination` —— 六爻京房纳甲、紫微斗数与大六壬排盘插件
 
 > **100% 确定性算法排盘 · 零心算干支幻觉 · 交互式盘面渲染 · Eta 每日运势自动化**
 
@@ -10,17 +10,19 @@
 
 ## 核心特性
 
-- **双引擎 100% 确定性计算**：
+- **三大术数引擎 100% 确定性计算**：
   - **六爻京房纳甲**：支持 Web Crypto 三枚铜钱加密随机仿真（严格 `1:3:3:1` 概率分布）、线下手摇输入（`6/7/8/9`）、报数起卦与传统时间起卦；完整对标《卜筮正宗》八宫世应、浑天甲子与伏神表，预计算全部生克神煞标签。
   - **紫微斗数（基于 `iztro` 增强）**：支持公历/农历与闰月三种分界策略，自动抽取目标运限「命迁财官三方四正」「四化叠宫引动链（含自化/飞冲/双禄/叠忌预警）」及经典格局命中检测。
+  - **专业大六壬（正统《指南》《毕法》《壬归》法度）**：严格按二十四节气之「中气」精确交节时刻换月将（支持太阳黄经与手动覆写）、十干寄宫排四课、九宗门（贼克/比用/涉害归家计克/遥克/昴星/别责/八专/伏吟/反吟）发三传、双贵人口诀顺逆布十二天将、25 项核心神煞与真太岁本命行年。
 - **单文件零依赖分发**：MCP Server 已预打包为标准 ESM 单文件 `dist/server.mjs`，无需在插件目录手动执行 `npm install`，只要机器装有 Node.js（>= 20）即可开箱即用。
 - **原生交互式盘面（对齐 Eta `DESIGN.md`）**：
-  - **对话内即席交互（`show_widget`）**：输出 `< 30KB` 直角网格、深浅色自适应交互盘面——紫微盘支持一键切换「本命 / 大限 / 流年 / 流日」叠宫并点击任意宫位高亮三方四正；六爻盘支持本变卦并列、伏神折叠与单爻生克速查。
+  - **对话内即席交互（`show_widget`）**：输出 `< 30KB` 直角网格、深浅色自适应交互盘面——紫微盘支持一键切换「本命 / 大限 / 流年 / 流日」叠宫并点击任意宫位高亮三方四正；六爻盘支持本变卦并列、伏神折叠与单爻生克速查；大六壬式盘还原传统外十二宫方盘（巳午未申南、寅丑子亥北）+ 中央四课三传点击联动天将神煞与原典速查。
   - **定时任务静态站点（`publish_artifact`）**：通过 `artifactHtmlPath` 一键写出无外链、禁 `localStorage` 沙盒兼容的独立 `index.html`。
 - **确定性古籍原典层与「引经据典 + 白话讲透」解盘规程**：
   - 内置权威校订《周易》64 卦《大象传》与 384+2 爻辞（含乾用九、坤用六）、《黄金策·总断千金赋》《卜筮正宗》《增删卜易》断诀，以及《紫微斗数全书》（《太微赋》《骨髓赋》《诸星问答论》）十四主星、十大格局与四化赋文，按盘面真实命中状态确定性返回，零伪古文幻觉；
   - `skills/liuyao-reading/`（含 `SKILL.md` 与 `references/classics.md`）：京房纳甲五步断法、原典歌诀与白话转译对照库；
   - `skills/ziwei-reading/`（含 `SKILL.md` 与 `references/classics.md`）：三合格局、四化叠宫与古赋白话转译对照库；
+  - `skills/daliuren-reading/`（含 `SKILL.md` 与 `references/classics.md`）：《壬归》八门提纲、类神取用与《毕法赋》《大六壬指南》原典白话转译库；
   - `agents/diviner.md`：**「玄枢 · 命理与卜筮顾问」** 角色模板（先引原典明法度、再译白话讲透彻、反迷信恐吓、给出具体可执行建议）。
 
 ---
@@ -63,9 +65,9 @@ ln -s /path/to/eta-plugin-divination ~/.eta/plugins/divination
 
 ---
 
-## 二、7 项可视化配置说明
+## 二、9 项可视化配置说明
 
-在 Eta **设置 -> 插件 -> divination** 页面自动渲染以下 7 个配置字段，并通过环境变量注入 MCP Server（未显式指定 `profileId` 档案时作为 `"self"` 的默认回退生辰）：
+在 Eta **设置 -> 插件 -> divination** 页面自动渲染以下 9 个配置字段，并通过环境变量注入 MCP Server（未显式指定 `profileId` 档案时作为 `"self"` 的默认回退生辰）：
 
 | 配置键（`plugin.json`） | 注入环境变量 | 类型 | 默认值 | 说明与填写示例 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -76,17 +78,20 @@ ln -s /path/to/eta-plugin-divination ~/.eta/plugins/divination
 | `use_true_solar_time` | `DIVINATION_USE_TRUE_SOLAR_TIME` | `boolean` | `true` | 是否启用真太阳时排盘。开启后同时叠加「经度地方平太阳时修正」与「Spencer/NOAA 天文均时差（Equation of Time）」校正出生时间。 |
 | `zi_hour_mode` | `DIVINATION_ZI_HOUR_MODE` | `select` | `"split"` | 早晚子时（`23:00–00:00`）切分规则：`split`（区分早晚子时，`23:00–23:59` 日柱归当日、时柱取晚子时，推荐）或 `next_day`（`23:00` 起统一归入次日早子时）。 |
 | `ziwei_algorithm` | `DIVINATION_ZIWEI_ALGORITHM` | `select` | `"default"` | 紫微斗数安星与四化流派：`default`（三合通用通行版）或 `zhongzhou`（中州派安星设定）。 |
+| `daliuren_noble_rule` | `DIVINATION_DALIUREN_NOBLE_RULE` | `select` | `"jia_wu_geng"` | 大六壬昼夜贵人口诀：`jia_wu_geng`（明清《大六壬指南》通行「甲戊庚牛羊，壬癸蛇兔藏」）或 `jia_yang_wu_geng`（宋传《壬归》古法「甲羊戊庚牛，壬兔癸蛇游」）。 |
+| `daliuren_yuejiang_mode` | `DIVINATION_DALIUREN_YUEJIANG_MODE` | `select` | `"zhongqi"` | 大六壬换月将规则：`zhongqi`（严格按二十四节气之「中气」精确交节时刻换将，默认）或 `solar_longitude`（按太阳视黄经 30° 过宫定将）。 |
 
 ---
 
 ## 三、MCP 工具一览与日常对话示例
 
-插件注册了 4 个确定性 MCP 工具（在 Eta 会话中前缀自动折叠为 `divination`）：
+插件注册了 5 个确定性 MCP 工具（在 Eta 会话中前缀自动折叠为 `divination`）：
 
 1. `liuyao_cast`：六爻起卦与京房纳甲排盘（支持 `coin_random` / `manual_lines` / `numbers` / `datetime` 4 种模式）。
 2. `ziwei_chart`：紫微斗数本命与大限/流年/流月/流日/流时排盘及三方四正、四化引动聚焦提取。
-3. `divination_profiles`：多人物生辰档案原子管理（`list` / `upsert` / `get` / `delete`，保存在 `${PLUGIN_DATA}/profiles.json`）。
-4. `divination_history`：历史起卦与推运记录检索及事后应验反馈回写（`list` / `get` / `record_feedback`，保存在 `${PLUGIN_DATA}/history.jsonl`）。
+3. `daliuren_cast`：大六壬正时/报数活时/指定干支起课与天地盘四课三传九宗门排盘（输出 `<30KB` 传统十二宫交互方盘 HTML 与《壬归》《指南》《毕法赋》命中原典）。
+4. `divination_profiles`：多人物生辰档案原子管理（`list` / `upsert` / `get` / `delete`，保存在 `${PLUGIN_DATA}/profiles.json`）。
+5. `divination_history`：历史起卦、推运与六壬课例记录检索及事后应验反馈回写（`list` / `get` / `record_feedback`，兼容 `liuyao` / `ziwei` / `daliuren`，保存在 `${PLUGIN_DATA}/history.jsonl`）。
 
 ### 日常对话提问示例
 
@@ -96,6 +101,8 @@ ln -s /path/to/eta-plugin-divination ~/.eta/plugins/divination
   > 「我刚用三枚铜钱手摇了六次，从初爻到上爻分别是 7、9、8、6、7、8，测近期跳槽去新团队的发展前景，请排盘详断。」
 - **紫微本命与流年/流日看盘**：
   > 「排一下我的紫微斗数命盘和今日流日运势，看看今天三方四正有哪些四化引动。」
+- **大六壬正时 / 报数活时占事**：
+  > 「起一课大六壬（报数 7），测下周与核心渠道商的年度框架谈判能否顺利敲定，有哪些潜在卡点？」
 - **多人物档案管理**：
   > 「帮我把伴侣的生辰存为档案 `partner`：公历 1996-11-03 09:20，女，出生地成都（东经 104.1），然后排一下她今年的流年事业运。」
 - **历史卦例复盘反馈**：

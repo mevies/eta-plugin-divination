@@ -2,6 +2,8 @@ import { mkdirSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import type {
+  DaliurenNobleRule,
+  DaliurenYueJiangMode,
   DivinationPluginConfig,
   Gender,
   ZiHourMode,
@@ -46,6 +48,22 @@ function parseZiweiAlgorithmEnv(
   return fallback;
 }
 
+function parseDaliurenNobleRuleEnv(
+  raw: string | undefined,
+  fallback: DaliurenNobleRule,
+): DaliurenNobleRule {
+  if (raw === "jia_wu_geng" || raw === "jia_yang_wu_geng") return raw;
+  return fallback;
+}
+
+function parseDaliurenYueJiangModeEnv(
+  raw: string | undefined,
+  fallback: DaliurenYueJiangMode,
+): DaliurenYueJiangMode {
+  if (raw === "zhongqi" || raw === "solar_longitude") return raw;
+  return fallback;
+}
+
 /**
  * Load runtime configuration from environment variables injected by Eta's plugin launcher
  * (or fallback defaults when running standalone / in tests).
@@ -81,6 +99,14 @@ export function loadPluginConfig(
     ziweiAlgorithm: parseZiweiAlgorithmEnv(
       env.DIVINATION_ZIWEI_ALGORITHM?.trim(),
       "default",
+    ),
+    daliurenNobleRule: parseDaliurenNobleRuleEnv(
+      env.DIVINATION_DALIUREN_NOBLE_RULE?.trim(),
+      "jia_wu_geng",
+    ),
+    daliurenYueJiangMode: parseDaliurenYueJiangModeEnv(
+      env.DIVINATION_DALIUREN_YUEJIANG_MODE?.trim(),
+      "zhongqi",
     ),
   };
 }

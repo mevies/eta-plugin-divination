@@ -1,7 +1,7 @@
 {
   "name": "eta-plugin-divination",
   "version": "0.1.0",
-  "description": "Deterministic LiuYao (Jingfang Najia) & ZiWei DouShu MCP plugin for Eta",
+  "description": "Deterministic LiuYao (Jingfang Najia), ZiWei DouShu & Da Liu Ren MCP plugin for Eta",
   "type": "module",
   "private": true,
   "scripts": {

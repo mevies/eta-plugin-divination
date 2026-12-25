@@ -181,6 +181,7 @@ describe("Standalone single-file dist/server.mjs MCP stdio JSON-RPC smoke test (
         "liuyao_cast",
         "ziwei_chart",
         "divination_profiles",
+        "daliuren_cast",
         "divination_history",
       ]);
 
@@ -288,6 +289,44 @@ describe("Standalone single-file dist/server.mjs MCP stdio JSON-RPC smoke test (
       const lyArtifactHtml = readFileSync(lyArtifactPath, "utf8");
       expect(lyArtifactHtml).toContain("<!doctype html>");
       expect(lyArtifactHtml).not.toMatch(/localStorage|indexedDB|https?:\/\//i);
+
+      // 4b. Tool 5: daliuren_cast (reads saved "self" profile + writes standalone artifactHtmlPath + saves lr_ history)
+      const lrRes = await client.request("tools/call", {
+        name: "daliuren_cast",
+        arguments: {
+          question: "季度渠道商年度框架签约评估",
+          method: "number",
+          number: 6,
+          castTime: "2026-03-21 10:30:00",
+          profileId: "self",
+          saveHistory: true,
+          artifactHtmlPath: "./chart-daliuren/index.html",
+        },
+      });
+      expect(lrRes.result?.isError).toBeUndefined();
+      const lrJson = JSON.parse(lrRes.result.content[0].text);
+      expect(lrJson.recordId).toMatch(/^lr_/);
+      expect(lrJson.palaces.length).toBe(12);
+      expect(lrJson.fourLessons.length).toBe(4);
+      expect(lrJson.jiuZongMen.transmissions.length).toBe(3);
+      expect(lrJson.nianMing?.benMingStemBranch).toBe("乙亥");
+      expect(lrJson.classicalNotes.length).toBeGreaterThanOrEqual(4);
+      expect(Buffer.byteLength(lrJson.widgetHtml, "utf8")).toBeLessThan(30 * 1024);
+
+      const lrArtifactPath = join(workCwd, "chart-daliuren", "index.html");
+      expect(existsSync(lrArtifactPath)).toBe(true);
+      const lrArtifactHtml = readFileSync(lrArtifactPath, "utf8");
+      expect(lrArtifactHtml).toContain("<!doctype html>");
+      expect(lrArtifactHtml).not.toMatch(/localStorage|indexedDB|https?:\/\//i);
+
+      // Verify divination_history type="daliuren" filter works seamlessly alongside liuyao records
+      const lrHistRes = await client.request("tools/call", {
+        name: "divination_history",
+        arguments: { action: "list", type: "daliuren" },
+      });
+      const lrHistJson = JSON.parse(lrHistRes.result.content[0].text);
+      expect(lrHistJson.count).toBe(1);
+      expect(lrHistJson.records[0].recordId).toBe(lrJson.recordId);
 
       // 5. Tool 4: divination_history (list, record_feedback, get)
       const histListRes = await client.request("tools/call", {

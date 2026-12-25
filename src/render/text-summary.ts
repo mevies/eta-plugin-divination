@@ -1,4 +1,7 @@
 import type {
+  DaliurenChartResult,
+  DaliurenPalaceCell,
+  EarthlyBranch,
   LiuyaoChartResult,
   LiuyaoLineDetail,
   ZiweiChartResult,
@@ -211,6 +214,119 @@ export function renderZiweiPlainText(chart: ZiweiChartResult): string {
   out.push("【本命十二宫全览】");
   for (const p of chart.palaces) {
     out.push(formatPalaceLine(p));
+  }
+  out.push("--------------------------------------------------------------------------------");
+  return out.join("\n");
+}
+
+/**
+ * Render a compact, traditional plain-text Da Liu Ren square board (天地盘、四课、三传、神煞、原典)
+ * for LLM consumption and external IM channels.
+ */
+export function renderDaliurenPlainText(chart: DaliurenChartResult): string {
+  const fp = chart.fourPillars;
+  const jzm = chart.jiuZongMen;
+  const byEarth = new Map<EarthlyBranch, DaliurenPalaceCell>();
+  for (const p of chart.palaces) byEarth.set(p.earthBranch, p);
+
+  const cellStr = (eb: EarthlyBranch): string => {
+    const p = byEarth.get(eb)!;
+    const stemTxt = p.dunStem ?? "空";
+    const kongMark = p.isHeavenXunKong ? "○" : " ";
+    return padRightDisplay(p.generalShort + " " + stemTxt + p.heavenBranch + "/" + eb + kongMark, 12);
+  };
+
+  const out: string[] = [];
+  out.push("【大六壬式盘】占事：" + chart.question);
+  out.push(
+    "时间：" +
+      fp.solarDateText +
+      (chart.solarTime?.useTrueSolarTime ? " (真太阳时 " + chart.solarTime.trueSolarTime + ")" : "") +
+      " | 农历：" +
+      fp.lunarDateText,
+  );
+  out.push(
+    "四柱：" +
+      fp.year + "年  " +
+      fp.month + "月  " +
+      fp.day + "日(" + chart.xunName + "·空亡:" + fp.xunKong.join("") + "·寄" + chart.dayStemJiGong + ")  " +
+      fp.hour + "时",
+  );
+  out.push(
+    "课式：" +
+      chart.yueJiang + "将(" + chart.yueJiangName + ")加" + chart.zhanShi + "时 | " +
+      (chart.isDayNoble ? "昼贵" : "夜贵") + ":" + chart.nobleHeavenBranch + "临" + chart.nobleEarthBranch + "(" + chart.nobleDirection + ") | " +
+      "九宗门：" + jzm.zongmen + "·" + jzm.subPattern,
+  );
+  out.push("换将：" + chart.yueJiangDetail);
+  if (chart.nianMing) {
+    const nm = chart.nianMing;
+    out.push(
+      "年命：" +
+        nm.genderLabel + " 虚岁" + nm.nominalAge +
+        " | 本命:" + nm.benMingStemBranch + "(上神:" + nm.benMingTopBranch + "·" + nm.benMingTopGeneral + ")" +
+        " | 行年:" + nm.xingNianStemBranch + "(上神:" + nm.xingNianTopBranch + "·" + nm.xingNianTopGeneral + ")",
+    );
+  }
+
+  out.push("--------------------------------------------------------------------------------");
+  out.push("【三传（发端 / 移易 / 归计）】" + jzm.derivation);
+  for (const t of jzm.transmissions) {
+    const shaTxt = t.shenSha.length > 0 ? " | 神煞:" + t.shenSha.join("、") : "";
+    out.push(
+      "  " + t.label + "(" + t.gateName + ")：" +
+        t.relativeToDay + "  " +
+        (t.dunStem ?? "空") + t.branch + "(" + t.monthGeneralName + "·临地盘" + t.earthBranch + ")  " +
+        t.general + "  [" + t.kongState + "]" + shaTxt,
+    );
+  }
+
+  out.push("--------------------------------------------------------------------------------");
+  out.push("【四课（右起一至四课：四课支阴 | 三课支阳 | 二课干阴 | 一课干阳）】");
+  const [l1, l2, l3, l4] = chart.fourLessons;
+  const orderedRightToLeft = [l4, l3, l2, l1];
+  out.push("  天将：  " + orderedRightToLeft.map((l) => padRightDisplay(l.general, 14)).join(""));
+  out.push(
+    "  上神：  " +
+      orderedRightToLeft
+        .map((l) => padRightDisplay((l.dunStem ?? "空") + l.topBranch + "(" + l.relativeToDay + ")", 14))
+        .join(""),
+  );
+  out.push(
+    "  下神：  " +
+      orderedRightToLeft
+        .map((l) => padRightDisplay(l.bottomLabel + "  [" + l.relation + "]", 14))
+        .join(""),
+  );
+
+  out.push("--------------------------------------------------------------------------------");
+  out.push("【天地盘十二宫方盘（将 遁干天盘/地盘）】");
+  out.push("  " + cellStr("巳") + cellStr("午") + cellStr("未") + cellStr("申"));
+  out.push("  " + cellStr("辰") + padRightDisplay("", 24) + cellStr("酉"));
+  out.push("  " + cellStr("卯") + padRightDisplay("", 24) + cellStr("戌"));
+  out.push("  " + cellStr("寅") + cellStr("丑") + cellStr("子") + cellStr("亥"));
+
+  const activeShenSha = chart.shenSha.filter((s) => s.hitsInChart.length > 0);
+  if (activeShenSha.length > 0) {
+    out.push("--------------------------------------------------------------------------------");
+    out.push(
+      "【课传命中神煞】" +
+        activeShenSha.map((s) => s.name + ":" + s.branch + "(" + s.hitsInChart.join("/") + ")").join("；"),
+    );
+  }
+
+  if (chart.patterns.length > 0) {
+    out.push(
+      "【课体与毕法格局】" +
+        chart.patterns.map((p) => p.name + "（" + p.evidence + "）").join("；"),
+    );
+  }
+
+  if (chart.classicalNotes.length > 0) {
+    out.push("【古籍原典命中】");
+    for (const n of chart.classicalNotes) {
+      out.push("- " + n.source + "【" + n.target + "】：「" + n.quote + "」");
+    }
   }
   out.push("--------------------------------------------------------------------------------");
   return out.join("\n");

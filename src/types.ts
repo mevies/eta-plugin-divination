@@ -11,6 +11,9 @@ export type YinYang = "阳" | "阴";
 export type Gender = "male" | "female";
 export type ZiHourMode = "split" | "next_day";
 export type ZiweiAlgorithm = "default" | "zhongzhou";
+export type DaliurenNobleRule = "jia_wu_geng" | "jia_yang_wu_geng";
+export type DaliurenYueJiangMode = "zhongqi" | "solar_longitude";
+export type DaliurenSheHaiMode = "guijia" | "mengzhongji";
 
 /**
  * Leap month handling mode for ZiWei DouShu:
@@ -30,6 +33,8 @@ export interface DivinationPluginConfig {
   useTrueSolarTime: boolean;
   ziHourMode: ZiHourMode;
   ziweiAlgorithm: ZiweiAlgorithm;
+  daliurenNobleRule: DaliurenNobleRule;
+  daliurenYueJiangMode: DaliurenYueJiangMode;
 }
 
 // ============================================================================
@@ -553,8 +558,306 @@ export interface ZiweiChartResult {
 }
 
 // ============================================================================
-// 4. Persistence & MCP Tool Output Contracts (Frozen for M2)
+// 4. Da Liu Ren (大六壬) Contracts (src/engines/daliuren/*)
 // ============================================================================
+
+export type DaliurenCastMethod = "time" | "number" | "manual";
+
+export type MonthGeneralName =
+  | "登明"
+  | "河魁"
+  | "从魁"
+  | "传送"
+  | "小吉"
+  | "胜光"
+  | "太乙"
+  | "天罡"
+  | "太冲"
+  | "功曹"
+  | "大吉"
+  | "神后";
+
+export type HeavenlyGeneralName =
+  | "贵人"
+  | "螣蛇"
+  | "朱雀"
+  | "六合"
+  | "勾陈"
+  | "青龙"
+  | "天空"
+  | "白虎"
+  | "太常"
+  | "玄武"
+  | "太阴"
+  | "天后";
+
+export type HeavenlyGeneralShort =
+  | "贵"
+  | "蛇"
+  | "雀"
+  | "合"
+  | "勾"
+  | "龙"
+  | "空"
+  | "虎"
+  | "常"
+  | "玄"
+  | "阴"
+  | "后";
+
+export type JiuZongMenType =
+  | "贼克"
+  | "比用"
+  | "涉害"
+  | "遥克"
+  | "昴星"
+  | "别责"
+  | "八专"
+  | "伏吟"
+  | "反吟";
+
+export interface DaliurenPalaceCell {
+  /** Fixed earthly plate branch (地盘宫位: 子..亥, index 0..11) */
+  earthBranch: EarthlyBranch;
+  earthElement: FiveElement;
+  /** Heaven plate branch sitting on this earthly palace (天盘月将地支) */
+  heavenBranch: EarthlyBranch;
+  heavenElement: FiveElement;
+  /** Month-general name of the heaven branch (登明..神后) */
+  monthGeneralName: MonthGeneralName;
+  /** 12 Heavenly General riding on the heaven branch */
+  general: HeavenlyGeneralName;
+  generalShort: HeavenlyGeneralShort;
+  generalElement: FiveElement;
+  generalAuspice: "吉" | "凶" | "中";
+  /** Dun stem attached to the heaven branch (遁干, null if heavenBranch is in XunKong) */
+  dunStem: HeavenlyStem | null;
+  /** Whether the heaven branch falls in Day Pillar XunKong (天盘空亡) */
+  isHeavenXunKong: boolean;
+  /** Whether the earthly palace itself is in Day Pillar XunKong (地盘坐空) */
+  isEarthXunKong: boolean;
+  /** Five-phase seasonal strength of heavenBranch under current month branch (旺相休囚死) */
+  monthStrength: MonthStrength;
+  /** Six relative of heavenBranch evaluated against Day Stem element */
+  relativeToDay: SixRelative;
+  /** Ten-stem hosting palace markers on this earthly branch (地盘寄干, e.g. ["丙", "戊"] on 巳) */
+  hostedDayStems: HeavenlyStem[];
+  /** Key ShenSha names landing on this heavenBranch */
+  shenSha: string[];
+}
+
+export interface DaliurenLessonItem {
+  /** 1=第一课(干阳), 2=第二课(干阴), 3=第三课(支阳), 4=第四课(支阴) */
+  index: 1 | 2 | 3 | 4;
+  label: "一课(干阳)" | "二课(干阴)" | "三课(支阳)" | "四课(支阴)";
+  /** Upper god branch (上神) */
+  topBranch: EarthlyBranch;
+  topElement: FiveElement;
+  /** Lower god (下神: Day Stem for lesson 1, Earthly Branch for lessons 2..4) */
+  bottomLabel: HeavenlyStem | EarthlyBranch;
+  bottomElement: FiveElement;
+  /** Earthly palace where topBranch sits (第一课为日干寄宫，二三四课即下神地支) */
+  earthPalace: EarthlyBranch;
+  general: HeavenlyGeneralName;
+  generalShort: HeavenlyGeneralShort;
+  dunStem: HeavenlyStem | null;
+  isXunKong: boolean;
+  relativeToDay: SixRelative;
+  /** Vertical relation within this lesson */
+  relation: "下贼上" | "上克下" | "下生上" | "上生下" | "比和";
+}
+
+export interface DaliurenTransmissionItem {
+  /** 1=初传(发端门), 2=中传(移易门), 3=末传(归计门) */
+  step: 1 | 2 | 3;
+  label: "初传" | "中传" | "末传";
+  gateName: "发端门" | "移易门" | "归计门";
+  branch: EarthlyBranch;
+  element: FiveElement;
+  monthGeneralName: MonthGeneralName;
+  general: HeavenlyGeneralName;
+  generalShort: HeavenlyGeneralShort;
+  dunStem: HeavenlyStem | null;
+  isXunKong: boolean;
+  /** 空亡细分: "不空" | "旬空" | "陷空" (天盘不空而所临地盘空亡) */
+  kongState: "不空" | "旬空" | "陷空";
+  /** Earthly palace beneath this transmission's heaven branch */
+  earthBranch: EarthlyBranch;
+  relativeToDay: SixRelative;
+  shenSha: string[];
+}
+
+export interface DaliurenJiuZongMenResult {
+  /** Primary method among the Nine Sectarian Gates (九宗门) */
+  zongmen: JiuZongMenType;
+  /** Classical sub-pattern name (元首/重审/知一/涉害/见机/察微/复等/缀瑕/蒿矢/弹射/虎视/冬蛇掩目/别责/八专/独足/自任/自信/杜传/不虞/无依/井栏射) */
+  subPattern: string;
+  /** Number of distinct lessons among the 4 lessons (备课数: 1..4) */
+  distinctLessonCount: number;
+  isFuYin: boolean;
+  isFanYin: boolean;
+  sheHaiMode: DaliurenSheHaiMode;
+  /** Concise deterministic derivation audit trail explaining why Chu/Zhong/Mo were chosen */
+  derivation: string;
+  /** SheHai depth inspection details when SheHai was evaluated */
+  sheHaiDetails?: Array<{
+    lessonIndex: 1 | 2 | 3 | 4;
+    topBranch: EarthlyBranch;
+    earthPalace: EarthlyBranch;
+    depth: number;
+    palaceRank: "孟" | "仲" | "季";
+    trace: string;
+  }>;
+  transmissions: [
+    DaliurenTransmissionItem,
+    DaliurenTransmissionItem,
+    DaliurenTransmissionItem,
+  ];
+}
+
+export interface DaliurenShenShaItem {
+  name: string;
+  branch: EarthlyBranch;
+  category: "吉神" | "凶煞" | "枢机";
+  description: string;
+  /** Where this ShenSha appears in Four Lessons / Three Transmissions, if any */
+  hitsInChart: string[];
+}
+
+export interface DaliurenPatternHit {
+  code: string;
+  name: string;
+  category: "九宗门" | "毕法赋" | "指南课体";
+  evidence: string;
+  classicalSource: string;
+  classicalQuote: string;
+}
+
+export interface DaliurenClassicalNote {
+  source: string;
+  target: string;
+  quote: string;
+  trigger: string;
+}
+
+export interface DaliurenNianMingInfo {
+  /** Birth solar/lunar True TaiSui year (立春换太岁后的干支年) */
+  birthYear: number;
+  gender: Gender;
+  genderLabel: "男（乾造）" | "女（坤造）";
+  nominalAge: number;
+  /** 本命干支 (例如 "乙亥") */
+  benMingStemBranch: string;
+  benMingBranch: EarthlyBranch;
+  /** 本命上神（天盘临地盘本命支之将） */
+  benMingTopBranch: EarthlyBranch;
+  benMingTopGeneral: HeavenlyGeneralName;
+  /** 行年干支（男起丙寅顺行、女起壬申逆行） */
+  xingNianStemBranch: string;
+  xingNianBranch: EarthlyBranch;
+  /** 行年上神（天盘临地盘行年支之将） */
+  xingNianTopBranch: EarthlyBranch;
+  xingNianTopGeneral: HeavenlyGeneralName;
+}
+
+export interface DaliurenCastInput {
+  question: string;
+  /**
+   * Cast method:
+   * - "time": 正时起课 (castTime -> True Solar Time -> Four Pillars + ZhongQi YueJiang + HourBranch)
+   * - "number": 报数活时起课 (number 1..12 or positive integer mod 12 -> 1=子..12=亥 as active ZhanShi)
+   * - "manual": 手动指定四柱/日干支 + 月将 + 占时 (or override on top of castTime)
+   */
+  method?: DaliurenCastMethod;
+  /** Cast datetime (ISO 8601 or "YYYY-MM-DD HH:MM[:SS]"), defaults to now */
+  castTime?: string;
+  /** Positive integer for method="number" (1=子, 2=丑, ..., 12=亥; >12 uses ((n-1)%12)+1) */
+  number?: number;
+  /** Explicit ZhanShi (占时/活时地支) override */
+  hourBranchOverride?: EarthlyBranch;
+  /** Explicit YueJiang (月将地支) override */
+  yueJiangOverride?: EarthlyBranch;
+  /** Manual pillar overrides for method="manual" */
+  yearPillarOverride?: string;
+  monthPillarOverride?: string;
+  dayPillarOverride?: string;
+  hourPillarOverride?: string;
+  /** YueJiang switching mode: "zhongqi" (exact ZhongQi solar term, default) or "solar_longitude" */
+  yueJiangMode?: DaliurenYueJiangMode;
+  /** Day/Night Nobleman formula: "jia_wu_geng" (default) or "jia_yang_wu_geng" (《壬归》宋传古法) */
+  nobleRule?: DaliurenNobleRule;
+  /** Explicit Day/Night Nobleman override (default: 卯..申 = true/昼贵, 酉..寅 = false/夜贵) */
+  isDayNoble?: boolean;
+  /** SheHai depth counting rule: "guijia" (归家计克法, default) or "mengzhongji" (孟仲季直取法) */
+  sheHaiMode?: DaliurenSheHaiMode;
+  /** Optional birth year (e.g. 1995) for BenMing (本命) & XingNian (行年) calculation */
+  birthYear?: number;
+  /** Optional exact birth solar date YYYY-MM-DD (used to check LiChun boundary for true TaiSui BenMing) */
+  birthSolarDate?: string;
+  gender?: Gender;
+  longitude?: number;
+  useTrueSolarTime?: boolean;
+  ziHourMode?: ZiHourMode;
+}
+
+export interface DaliurenChartResult {
+  question: string;
+  castTimeIso: string;
+  solarTime?: TrueSolarTimeResult;
+  method: DaliurenCastMethod;
+  castDetail: string;
+  fourPillars: FourPillarsInfo;
+  /** Effective ZhanShi (正时或活时占时地支) */
+  zhanShi: EarthlyBranch;
+  /** Effective YueJiang (月将地支与将名) */
+  yueJiang: EarthlyBranch;
+  yueJiangName: MonthGeneralName;
+  yueJiangMode: DaliurenYueJiangMode;
+  /** ZhongQi / solar longitude audit description */
+  yueJiangDetail: string;
+  /** Day Stem's hosting earthly palace (日干寄宫) */
+  dayStemJiGong: EarthlyBranch;
+  /** Xun name of the Day Pillar (例如 "甲子旬") */
+  xunName: string;
+  xunShou: HeavenlyStem;
+  nobleRule: DaliurenNobleRule;
+  isDayNoble: boolean;
+  /** Earthly branch of the Nobleman (贵人所乘天盘支) */
+  nobleHeavenBranch: EarthlyBranch;
+  /** Earthly palace where Nobleman lands (贵人所临地盘支) */
+  nobleEarthBranch: EarthlyBranch;
+  /** Direction of the 12 Heavenly Generals: "顺行" (贵人落地盘亥..辰) | "逆行" (贵人落地盘巳..戌) */
+  nobleDirection: "顺行" | "逆行";
+  /** 12 Palaces indexed 0..11 by earthly branch (0=子 .. 11=亥) */
+  palaces: DaliurenPalaceCell[];
+  /** Four Lessons ordered 1..4 (一课干阳、二课干阴、三课支阳、四课支阴) */
+  fourLessons: [
+    DaliurenLessonItem,
+    DaliurenLessonItem,
+    DaliurenLessonItem,
+    DaliurenLessonItem,
+  ];
+  /** JiuZongMen derivation & Three Transmissions */
+  jiuZongMen: DaliurenJiuZongMenResult;
+  /** Optional BenMing & XingNian when birthYear / profile is provided */
+  nianMing?: DaliurenNianMingInfo;
+  /** Key ShenSha dictionary & chart hits (20+ core ShenSha) */
+  shenSha: DaliurenShenShaItem[];
+  /** Detected classical patterns (课体与毕法赋格局) */
+  patterns: DaliurenPatternHit[];
+  /** Deterministically matched 4..10 classical quotes from 《毕法赋》《大六壬指南》《壬归》 */
+  classicalNotes: DaliurenClassicalNote[];
+}
+
+// ============================================================================
+// 5. Persistence & MCP Tool Output Contracts
+// ============================================================================
+
+export type DivinationRecordType = "liuyao" | "ziwei" | "daliuren";
+export type DivinationRecordPayload =
+  | LiuyaoChartResult
+  | ZiweiChartResult
+  | DaliurenChartResult;
 
 export interface DivinationProfile {
   id: string;
@@ -574,12 +877,12 @@ export interface DivinationProfile {
 
 export interface DivinationHistoryRecord {
   recordId: string;
-  type: "liuyao" | "ziwei";
+  type: DivinationRecordType;
   createdAt: string;
   question?: string;
   profileId?: string;
   summary: string;
-  payload: LiuyaoChartResult | ZiweiChartResult;
+  payload: DivinationRecordPayload;
   feedback?: {
     recordedAt: string;
     content: string;
@@ -595,6 +898,13 @@ export interface LiuyaoToolOutput extends LiuyaoChartResult {
 }
 
 export interface ZiweiToolOutput extends ZiweiChartResult {
+  recordId?: string;
+  plainTextBoard: string;
+  widgetHtml: string;
+  artifactWrittenTo?: string;
+}
+
+export interface DaliurenToolOutput extends DaliurenChartResult {
   recordId?: string;
   plainTextBoard: string;
   widgetHtml: string;

@@ -3,8 +3,8 @@ import { join } from "node:path";
 import { ensurePluginDataDir } from "../config";
 import type {
   DivinationHistoryRecord,
-  LiuyaoChartResult,
-  ZiweiChartResult,
+  DivinationRecordPayload,
+  DivinationRecordType,
 } from "../types";
 import { readTextFileIfExists, writeTextFileAtomic } from "./atomic";
 
@@ -19,15 +19,15 @@ export interface HistoryStoreOptions {
 
 export interface AppendHistoryInput {
   recordId?: string;
-  type: "liuyao" | "ziwei";
+  type: DivinationRecordType;
   question?: string;
   profileId?: string;
   summary: string;
-  payload: LiuyaoChartResult | ZiweiChartResult;
+  payload: DivinationRecordPayload;
 }
 
 export interface ListHistoryQuery {
-  type?: "liuyao" | "ziwei";
+  type?: DivinationRecordType;
   profileId?: string;
   /** Keyword filter (case-insensitive) matching question, summary, recordId, feedback content, or hexagram names */
   query?: string;
@@ -42,7 +42,7 @@ export interface ListHistoryQuery {
 }
 
 export type HistoryListItem = Omit<DivinationHistoryRecord, "payload"> & {
-  payload?: LiuyaoChartResult | ZiweiChartResult;
+  payload?: DivinationRecordPayload;
 };
 
 function resolveHistoryPath(options?: HistoryStoreOptions): string {
@@ -52,13 +52,13 @@ function resolveHistoryPath(options?: HistoryStoreOptions): string {
   return join(dataDir, HISTORY_FILENAME);
 }
 
-export function generateHistoryRecordId(type: "liuyao" | "ziwei", now = new Date()): string {
+export function generateHistoryRecordId(type: DivinationRecordType, now = new Date()): string {
   const compactDate = now
     .toISOString()
     .replace(/[-:]/g, "")
     .replace(/\.\d{3}Z$/, "Z");
   const rand = randomBytes(3).toString("hex");
-  const prefix = type === "liuyao" ? "ly" : "zw";
+  const prefix = type === "liuyao" ? "ly" : type === "ziwei" ? "zw" : "lr";
   return `${prefix}_${compactDate}_${rand}`;
 }
 

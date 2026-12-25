@@ -62,7 +62,7 @@ describe("M3 deliverables: plugin manifest, skills, agent template, and README",
     expect(etaExt).toBeDefined();
     expect(etaExt.requires).toEqual(["node"]);
 
-    // Verify all 7 config fields and RE2-safe patterns (no lookaround or backreference)
+    // Verify all 9 config fields and RE2-safe patterns (no lookaround or backreference)
     const config = etaExt.config;
     const expectedFields = [
       "default_birth_date",
@@ -72,6 +72,8 @@ describe("M3 deliverables: plugin manifest, skills, agent template, and README",
       "use_true_solar_time",
       "zi_hour_mode",
       "ziwei_algorithm",
+      "daliuren_noble_rule",
+      "daliuren_yuejiang_mode",
     ];
     expect(Object.keys(config)).toEqual(expectedFields);
 
@@ -102,7 +104,7 @@ describe("M3 deliverables: plugin manifest, skills, agent template, and README",
     expect(existsSync(join(ROOT, "dist", "server.mjs"))).toBe(true);
 
     const envBindings = etaExt.mcp?.divination?.env ?? {};
-    expect(Object.keys(envBindings).length).toBe(7);
+    expect(Object.keys(envBindings).length).toBe(9);
     expect("PLUGIN_ROOT" in envBindings).toBe(false);
     expect("PLUGIN_DATA" in envBindings).toBe(false);
     for (const mappedField of Object.values(envBindings)) {
@@ -241,8 +243,51 @@ describe("M3 deliverables: plugin manifest, skills, agent template, and README",
       "publish_artifact",
       "report",
       "handoff",
+      "daliuren_cast",
+      "daliuren_noble_rule",
+      "daliuren_yuejiang_mode",
     ]) {
       expect(text).toContain(item);
     }
+  });
+
+  test("skills/daliuren-reading/SKILL.md and references/classics.md satisfy skill spec and cover RenGui 8-Gates, JiuZongMen & BiFaFu", () => {
+    const skillPath = join(ROOT, "skills", "daliuren-reading", "SKILL.md");
+    const refPath = join(ROOT, "skills", "daliuren-reading", "references", "classics.md");
+    expect(existsSync(skillPath)).toBe(true);
+    expect(existsSync(refPath)).toBe(true);
+
+    const { meta, body } = parseFrontmatter(readFileSync(skillPath, "utf8"));
+    expect(meta.name).toBe("daliuren-reading");
+    const desc = meta.description ?? "";
+    expect(desc.length).toBeGreaterThan(20);
+    expect(desc.length).toBeLessThanOrEqual(1024);
+
+    for (const kw of [
+      "daliuren_cast",
+      "show_widget",
+      "artifactHtmlPath",
+      "publish_artifact",
+      "先锋门",
+      "值事门",
+      "外事门",
+      "内事门",
+      "发端门",
+      "移易门",
+      "归计门",
+      "变体门",
+      "类神",
+      "毕法赋",
+      "大六壬指南",
+      "壬归",
+      "严禁",
+    ]) {
+      expect(body).toContain(kw);
+    }
+
+    const refText = readFileSync(refPath, "utf8");
+    expect(refText).toContain("《壬归》");
+    expect(refText).toContain("《毕法赋》");
+    expect(refText).toContain("白话转译");
   });
 });
