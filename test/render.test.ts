@@ -241,6 +241,8 @@ describe("Interactive HTML & Plain-Text Board Renderers (Eta DESIGN.md & Sandbox
     expect(rows[0]!.classList.contains("is-selected")).toBe(true);
     const inspector = dom.allNodes.find((n) => n.getAttribute("data-role") === "ly-inspector");
     expect(inspector?.textContent).toContain("上爻");
+    expect(inspector?.textContent).toContain("爻辞:");
+    expect(inspector?.textContent).toContain(chart.lines[5]!.yaoCi);
   });
 
   test("ZiWei 4x4 12-Palace widgetHtml (< 30KB), plainTextBoard, and artifactHtml support layer switching & SanFang-SiZheng click highlighting in sandbox", () => {

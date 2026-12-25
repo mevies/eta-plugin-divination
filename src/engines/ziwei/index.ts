@@ -26,6 +26,7 @@ import {
 } from "../solar-time";
 import { buildMutagenHits, buildZiweiFocusSummary } from "./transit";
 
+export * from "./classics";
 export * from "./transit";
 
 function parseLunarDateString(lunarStr: string): {

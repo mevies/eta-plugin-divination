@@ -12,6 +12,7 @@ import type {
   ZiweiTransitLayer,
   ZiweiTransitScope,
 } from "../../types";
+import { buildZiweiClassicalNotes, getZiweiPatternClassics } from "./classics";
 
 export const MUTAGEN_ORDER: readonly [MutagenType, MutagenType, MutagenType, MutagenType] = [
   "禄",
@@ -608,6 +609,62 @@ export function detectClassicalPatterns(params: {
     }
   }
 
+  // 1b. 紫府朝垣格 & 府相朝垣格 (紫微/天府 或 天府/天相 在三方四正朝拱命宫)
+  for (const anchorIdx of checkIndicesForPatterns) {
+    const anchorPalace = palaces[anchorIdx]!;
+    const labelPrefix = anchorIdx === natalSoulIdx ? "本命命宫" : `${surrounded.scopeLabel}命宫`;
+    const { opposite, trineA, trineB } = trinePalaceIndices(anchorIdx);
+    const archIndices = [opposite, trineA, trineB];
+    const ziPalace = palaces.find((p) => p.majorStars.some((s) => s.name === "紫微"));
+    const fuPalace = palaces.find((p) => p.majorStars.some((s) => s.name === "天府"));
+    const xiangPalace = palaces.find((p) => p.majorStars.some((s) => s.name === "天相"));
+
+    // 紫府朝垣格：紫微与天府分居三方（财帛/官禄/迁移）朝拱命宫（非同坐命宫）
+    if (
+      ziPalace &&
+      fuPalace &&
+      ziPalace.index !== fuPalace.index &&
+      archIndices.includes(ziPalace.index) &&
+      archIndices.includes(fuPalace.index) &&
+      !patterns.some((x) => x.code === "zi_fu_chao_yuan")
+    ) {
+      patterns.push({
+        code: "zi_fu_chao_yuan",
+        name: "紫府朝垣格",
+        category: "auspicious",
+        palacesInvolved: [
+          `${anchorPalace.earthlyBranch}宫(${labelPrefix})`,
+          `${ziPalace.earthlyBranch}宫(紫微)`,
+          `${fuPalace.earthlyBranch}宫(天府)`,
+        ],
+        evidence: `紫微在${ziPalace.earthlyBranch}宫、天府在${fuPalace.earthlyBranch}宫于三方四正朝拱${labelPrefix}（${anchorPalace.earthlyBranch}宫），主平台稳固、爵禄丰厚。`,
+      });
+    }
+
+    // 府相朝垣格：天府与天相分居三方（财帛/官禄/迁移）拱照命宫
+    if (
+      fuPalace &&
+      xiangPalace &&
+      fuPalace.index !== anchorIdx &&
+      xiangPalace.index !== anchorIdx &&
+      archIndices.includes(fuPalace.index) &&
+      archIndices.includes(xiangPalace.index) &&
+      !patterns.some((x) => x.code === "fu_xiang_chao_yuan")
+    ) {
+      patterns.push({
+        code: "fu_xiang_chao_yuan",
+        name: "府相朝垣格",
+        category: "auspicious",
+        palacesInvolved: [
+          `${anchorPalace.earthlyBranch}宫(${labelPrefix})`,
+          `${fuPalace.earthlyBranch}宫(天府)`,
+          `${xiangPalace.earthlyBranch}宫(天相)`,
+        ],
+        evidence: `天府在${fuPalace.earthlyBranch}宫、天相在${xiangPalace.earthlyBranch}宫于三方拱照${labelPrefix}（${anchorPalace.earthlyBranch}宫），主衣禄宽裕、重信守诺、人脉得力。`,
+      });
+    }
+  }
+
   // 2. 机月同梁格 & 杀破狼格 on Natal Soul and Focused Scope Soul
   for (const anchorIdx of checkIndicesForPatterns) {
     const anchorPalace = palaces[anchorIdx]!;
@@ -763,11 +820,20 @@ export function detectClassicalPatterns(params: {
     }
   }
 
-  return patterns;
+  return patterns.map((pt) => {
+    const cls = getZiweiPatternClassics(pt.code);
+    return cls
+      ? {
+          ...pt,
+          classicalSource: cls.source,
+          classicalQuote: cls.quote,
+        }
+      : pt;
+  });
 }
 
 /**
- * Build complete focused transit summary (三方四正 + 四化叠宫引动链 + 关键告警 + 常见格局).
+ * Build complete focused transit summary (三方四正 + 四化叠宫引动链 + 关键告警 + 常见格局 + 古籍原典赋文).
  */
 export function buildZiweiFocusSummary(params: {
   scope: ZiweiTransitScope;
@@ -802,6 +868,13 @@ export function buildZiweiFocusSummary(params: {
     chains,
   });
 
+  const classicalNotes = buildZiweiClassicalNotes({
+    palaces: params.palaces,
+    surrounded,
+    patterns,
+    keyAlerts,
+  });
+
   return {
     scope: params.scope,
     targetDate: params.targetDate,
@@ -810,6 +883,7 @@ export function buildZiweiFocusSummary(params: {
     mutagenChains: chains,
     keyAlerts,
     patterns,
+    classicalNotes,
   };
 }
 

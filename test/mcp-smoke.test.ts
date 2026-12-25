@@ -246,6 +246,8 @@ describe("Standalone single-file dist/server.mjs MCP stdio JSON-RPC smoke test (
       const zwJson = JSON.parse(zwRes.result.content[0].text);
       expect(zwJson.astrolabeMeta.name).toBe("测试命主");
       expect(zwJson.palaces.length).toBe(12);
+      expect(Array.isArray(zwJson.focusSummary.classicalNotes)).toBe(true);
+      expect(zwJson.focusSummary.classicalNotes.length).toBeGreaterThan(0);
       expect(Buffer.byteLength(zwJson.widgetHtml, "utf8")).toBeLessThan(30 * 1024);
 
       const zwArtifactPath = join(workCwd, "chart-ziwei", "index.html");
@@ -269,6 +271,11 @@ describe("Standalone single-file dist/server.mjs MCP stdio JSON-RPC smoke test (
       const lyJson = JSON.parse(lyRes.result.content[0].text);
       expect(lyJson.recordId).toMatch(/^ly_/);
       expect(lyJson.lines.length).toBe(6);
+      expect(typeof lyJson.primaryHexagram.greatImage).toBe("string");
+      expect(lyJson.primaryHexagram.greatImage.length).toBeGreaterThan(5);
+      expect(typeof lyJson.lines[0].yaoCi).toBe("string");
+      expect(Array.isArray(lyJson.classicalNotes)).toBe(true);
+      expect(lyJson.classicalNotes.length).toBeGreaterThan(0);
       expect(Buffer.byteLength(lyJson.widgetHtml, "utf8")).toBeLessThan(30 * 1024);
 
       const lyArtifactPath = join(workCwd, "chart-liuyao", "index.html");

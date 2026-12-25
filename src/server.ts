@@ -104,7 +104,7 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
     name: "liuyao_cast",
     title: "六爻起卦与京房纳甲排盘",
     description:
-      "100% 确定性六爻京房纳甲排盘工具（支持三枚铜钱加密随机 coin_random、指定六爻 manual_lines、报数 numbers、时间起卦 datetime）。返回四柱节气旬空、本变卦八宫世应、浑天甲子六亲六神伏神、月破暗动回头生克标签、纯文本盘面与 <30KB show_widget HTML 片段，并可直写独立 Artifact HTML。",
+      "100% 确定性六爻京房纳甲排盘工具（支持三枚铜钱加密随机 coin_random、指定六爻 manual_lines、报数 numbers、时间起卦 datetime）。返回四柱节气旬空、本变卦八宫世应与《周易》卦辞/大象传/384爻辞、浑天甲子六亲六神伏神、月破暗动回头生克标签、真实命中的《黄金策》《增删卜易》原典断诀（classicalNotes）、纯文本盘面与 <30KB show_widget HTML 片段，并可直写独立 Artifact HTML。",
     inputSchema: {
       type: "object",
       properties: {
@@ -156,7 +156,7 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
     name: "ziwei_chart",
     title: "紫微斗数本命与运限排盘",
     description:
-      "100% 确定性紫微斗数排盘与运限聚焦工具（支持真太阳时校正、早晚子时切分、闰月容错、本命/大限/流年/流月/流日/流时四化叠宫与三方四正提取）。优先使用临时 birth 参数，否则读取 profileId 档案或插件默认生辰配置。",
+      "100% 确定性紫微斗数排盘与运限聚焦工具（支持真太阳时校正、早晚子时切分、闰月容错、本命/大限/流年/流月/流日/流时四化叠宫、三方四正提取及《紫微斗数全书·太微赋/骨髓赋/诸星问答论》主星与格局原典赋文映射）。优先使用临时 birth 参数，否则读取 profileId 档案或插件默认生辰配置。",
     inputSchema: {
       type: "object",
       properties: {

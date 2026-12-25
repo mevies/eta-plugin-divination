@@ -14,6 +14,7 @@ import type {
 } from "../../types";
 import { parseFlexibleDateTime, resolveTrueSolarTime } from "../solar-time";
 import { executeCast } from "./cast";
+import { buildLiuyaoClassicalNotes, getZhouyiYaoCi } from "./classics";
 import {
   assignHexagramNajia,
   bitsToBinaryString,
@@ -29,6 +30,7 @@ import {
 } from "./relations";
 
 export * from "./cast";
+export * from "./classics";
 export * from "./najia";
 export * from "./relations";
 
@@ -344,6 +346,7 @@ export function castLiuyaoChart(input: LiuyaoCastInput): LiuyaoChartResult {
       fuShen,
       changed: changedInfo,
       relations,
+      yaoCi: getZhouyiYaoCi(primaryHexagram.kingWenNumber, position),
       tags,
     });
   }
@@ -354,6 +357,14 @@ export function castLiuyaoChart(input: LiuyaoCastInput): LiuyaoChartResult {
     primaryNajia.map((x) => x.branch),
     changedNajia?.map((x) => x.branch),
   );
+
+  const classicalNotes = buildLiuyaoClassicalNotes({
+    primaryHexagram,
+    changedHexagram,
+    movingPositions: castRaw.movingPositions,
+    hexagramTags,
+    lines: lineDetails,
+  });
 
   // Unused import guard for TRIGRAM_BITS_TO_NAME re-exported via najia
   void TRIGRAM_BITS_TO_NAME;
@@ -370,6 +381,7 @@ export function castLiuyaoChart(input: LiuyaoCastInput): LiuyaoChartResult {
     movingPositions: castRaw.movingPositions,
     hexagramTags,
     missingRelatives,
+    classicalNotes,
     lines: lineDetails as LiuyaoChartResult["lines"],
   };
 }

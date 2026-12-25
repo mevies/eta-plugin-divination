@@ -9,6 +9,7 @@ import type {
   SixRelative,
   TrigramName,
 } from "../../types";
+import { getZhouyiGreatImage } from "./classics";
 
 export const TRIGRAM_BITS_TO_NAME: Record<string, TrigramName> = {
   "111": "乾",
@@ -379,6 +380,7 @@ const HEXAGRAM_TABLE: Map<string, HexagramMeta> = (() => {
         name: dictEntry.name,
         fullName: dictEntry.fullName,
         judgment: dictEntry.judgment,
+        greatImage: getZhouyiGreatImage(dictEntry.kingWenNumber),
         binary: currentBinary,
         lowerTrigram,
         upperTrigram,

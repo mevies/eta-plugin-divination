@@ -75,6 +75,9 @@ ${BASE_DIVINATION_CSS}
 .zw-meta-row strong{color:var(--dv-fg);font-weight:600}
 .zw-focus{padding:8px 10px;font-size:11px;display:grid;gap:4px;background:var(--dv-bg)}
 .zw-focus-line{font-family:var(--dv-mono);color:var(--dv-fg)}
+.zw-classics{padding:8px 10px;border-top:1px solid var(--dv-border);font-size:11px;display:grid;gap:4px;background:var(--dv-surface)}
+.zw-classic-item{line-height:16px;color:var(--dv-fg)}
+.zw-classic-src{font-family:var(--dv-mono);color:var(--dv-info-fg);font-weight:600}
 @media (max-width:540px){
   .zw-grid{grid-template-rows:repeat(4,minmax(94px,auto))}
   .zw-cell{padding:4px}
@@ -226,7 +229,10 @@ export function renderZiweiWidgetHtml(chart: ZiweiChartResult): string {
     focus.patterns.length > 0
       ? `<div style="display:flex;flex-wrap:wrap;gap:4px">${focus.patterns
           .slice(0, 5)
-          .map((pt) => `<span class="eta-div-badge eta-div-badge--info">${escapeHtml(pt.name)}</span>`)
+          .map(
+            (pt) =>
+              `<span class="eta-div-badge eta-div-badge--info" title="${escapeHtml(pt.classicalQuote ? `${pt.classicalSource ?? ""}：${pt.classicalQuote}` : pt.evidence)}">${escapeHtml(pt.name)}</span>`,
+          )
           .join("")}</div>`
       : "";
 
@@ -267,6 +273,17 @@ export function renderZiweiWidgetHtml(chart: ZiweiChartResult): string {
       .map((c) => `<div class="zw-focus-line">· ${escapeHtml(c.narrative)}</div>`)
       .join("")}
   </div>
+  ${
+    focus.classicalNotes.length > 0
+      ? `<div class="zw-classics" data-role="zw-classics">${focus.classicalNotes
+          .slice(0, 6)
+          .map(
+            (n) =>
+              `<div class="zw-classic-item"><span class="zw-classic-src">${escapeHtml(n.source)}</span>【${escapeHtml(n.target)}】：「${escapeHtml(n.quote)}」</div>`,
+          )
+          .join("")}</div>`
+      : ""
+  }
 </div>
 <script>
 (function(){

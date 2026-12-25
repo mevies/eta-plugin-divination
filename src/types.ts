@@ -178,6 +178,8 @@ export interface HexagramMeta {
   fullName: string;
   /** Concise classical judgment text (卦辞摘要) */
   judgment: string;
+  /** Canonical 《周易·大象传》 text for this hexagram */
+  greatImage: string;
   /** Bottom-to-top binary string, e.g. "111111" for 乾, "100000" for 复 */
   binary: string;
   lowerTrigram: TrigramName;
@@ -270,8 +272,19 @@ export interface LiuyaoLineDetail {
   fuShen?: FuShenInfo;
   changed?: ChangedYaoInfo;
   relations: LineRelations;
+  /** Canonical 《周易》 line text (爻辞, e.g. "初九：潜龙勿用。") */
+  yaoCi: string;
   /** Concise human/LLM-readable summary tags for this line (e.g. ["世", "暗动", "旬空(假空)", "化回头生"]) */
   tags: string[];
+}
+
+export interface LiuyaoClassicalNote {
+  /** Authoritative classical book & chapter attribution */
+  source: string;
+  /** Exact classical quote */
+  quote: string;
+  /** Deterministic board condition that triggered this note */
+  trigger: string;
 }
 
 export interface LiuyaoCastInput {
@@ -303,6 +316,8 @@ export interface LiuyaoChartResult {
   hexagramTags: string[];
   /** Missing six relatives in the primary hexagram */
   missingRelatives: SixRelative[];
+  /** Deterministically triggered classical scriptures & piths (《周易》/《黄金策》/《卜筮正宗》/《增删卜易》) */
+  classicalNotes: LiuyaoClassicalNote[];
   /** Length 6, index 0 is 初爻 (position 1), index 5 is 上爻 (position 6) */
   lines: [
     LiuyaoLineDetail,
@@ -464,6 +479,19 @@ export interface ZiweiPatternHit {
   category: "auspicious" | "cautionary" | "structural";
   palacesInvolved: string[];
   evidence: string;
+  /** Classical 《紫微斗数全书》 chapter attribution */
+  classicalSource?: string;
+  /** Classical 《紫微斗数全书》 verse quote */
+  classicalQuote?: string;
+}
+
+export interface ZiweiClassicalNote {
+  /** Authoritative 《紫微斗数全书》 chapter attribution */
+  source: string;
+  /** Target star, pattern, or resonance hit */
+  target: string;
+  /** Exact classical verse quote */
+  quote: string;
 }
 
 export interface ZiweiFocusSummary {
@@ -477,6 +505,8 @@ export interface ZiweiFocusSummary {
   keyAlerts: string[];
   /** Detected classical patterns */
   patterns: ZiweiPatternHit[];
+  /** Deterministically extracted classical notes for focused soul stars, hit patterns, and mutagen resonances */
+  classicalNotes: ZiweiClassicalNote[];
 }
 
 export interface ZiweiAstrolabeMeta {

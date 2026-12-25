@@ -42,6 +42,10 @@ ${BASE_DIVINATION_CSS}
 .ly-fushen{display:none;padding:5px 12px 6px 84px;border-top:1px dashed var(--dv-border);background:var(--dv-surface);font-family:var(--dv-mono);font-size:11px;color:var(--dv-info-fg)}
 .eta-div-root[data-show-fushen="1"] .ly-fushen.has-fu{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ly-row[data-fu-open="1"] .ly-fushen.has-fu{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ly-classics{padding:8px 12px;border-top:1px solid var(--dv-border);display:grid;gap:4px;font-size:11px;background:var(--dv-bg)}
+.ly-classic-item{line-height:16px;color:var(--dv-fg)}
+.ly-classic-src{font-family:var(--dv-mono);color:var(--dv-info-fg);font-weight:600}
+.ly-classic-trig{color:var(--dv-muted)}
 .ly-detail{padding:8px 12px;border-top:1px solid var(--dv-border);background:var(--dv-surface);font-size:11px;color:var(--dv-fg);font-family:var(--dv-mono)}
 @media (max-width:520px){
   .ly-row-main{grid-template-columns:34px 32px 1fr 22px 1fr;padding:6px 8px;gap:4px}
@@ -118,6 +122,7 @@ function renderLineRow(line: LiuyaoLineDetail, hasChangedHexagram: boolean): str
 
   const detailSummary = [
     `${line.positionLabel}(${line.spirit})`,
+    `爻辞:${line.yaoCi}`,
     `本爻:${line.relative}${line.stemBranch}${line.element}`,
     line.isShi ? "持世" : line.isYing ? "临应" : "",
     line.changed ? `动变:${line.changed.relative}${line.changed.stemBranch}${line.changed.element}` : "静爻",
@@ -216,6 +221,7 @@ export function renderLiuyaoWidgetHtml(chart: LiuyaoChartResult): string {
         <span class="eta-div-badge">${escapeHtml(p.palace)}宫${escapeHtml(p.palaceElement)}·${escapeHtml(p.generation)}</span>
       </div>
       <div class="ly-hex-sub">卦辞：${escapeHtml(p.judgment)}</div>
+      <div class="ly-hex-sub">大象传：${escapeHtml(p.greatImage)}</div>
     </div>
     <div class="ly-hex-col">
       ${
@@ -224,16 +230,27 @@ export function renderLiuyaoWidgetHtml(chart: LiuyaoChartResult): string {
               <span>之卦：${escapeHtml(c.fullName)}</span>
               <span class="eta-div-badge">${escapeHtml(c.palace)}宫${escapeHtml(c.palaceElement)}·${escapeHtml(c.generation)}</span>
             </div>
-            <div class="ly-hex-sub">卦辞：${escapeHtml(c.judgment)}</div>`
+            <div class="ly-hex-sub">卦辞：${escapeHtml(c.judgment)}</div>
+            <div class="ly-hex-sub">大象传：${escapeHtml(c.greatImage)}</div>`
           : `<div class="ly-hex-name"><span style="color:var(--dv-muted)">之卦：六爻安静（无变卦）</span></div>
-            <div class="ly-hex-sub">以本卦卦辞及世应用神旺衰断之</div>`
+            <div class="ly-hex-sub">以本卦卦辞、世爻爻辞及用神旺衰参断</div>`
       }
     </div>
   </div>
   <div class="ly-rows">
     ${rowsHtml.join("\n")}
   </div>
-  <div class="ly-detail" data-role="ly-inspector">点击任意一爻可查看该爻完整生克与飞伏摘要。</div>
+  ${
+    chart.classicalNotes.length > 0
+      ? `<div class="ly-classics" data-role="ly-classics">${chart.classicalNotes
+          .map(
+            (n) =>
+              `<div class="ly-classic-item"><span class="ly-classic-src">${escapeHtml(n.source)}</span>：${escapeHtml(n.quote)} <span class="ly-classic-trig">[${escapeHtml(n.trigger)}]</span></div>`,
+          )
+          .join("")}</div>`
+      : ""
+  }
+  <div class="ly-detail" data-role="ly-inspector">点击任意一爻可查看该爻完整《周易》爻辞、纳甲生克与飞伏摘要。</div>
 </div>
 <script>
 (function(){

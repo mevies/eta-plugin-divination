@@ -50,6 +50,10 @@ export function renderLiuyaoPlainText(chart: LiuyaoChartResult): string {
     ? `本卦：${p.fullName}（${p.palace}宫${p.palaceElement}·${p.generation}）  之  变卦：${c.fullName}（${c.palace}宫${c.palaceElement}·${c.generation}）`
     : `本卦：${p.fullName}（${p.palace}宫${p.palaceElement}·${p.generation}·六静卦）`;
   linesOut.push(hexTitle);
+  linesOut.push(`本卦象传：卦辞「${p.judgment}」 | 《大象传》「${p.greatImage}」`);
+  if (c) {
+    linesOut.push(`之卦象传：卦辞「${c.judgment}」 | 《大象传》「${c.greatImage}」`);
+  }
 
   if (chart.hexagramTags.length > 0 || chart.missingRelatives.length > 0) {
     const parts: string[] = [];
@@ -104,6 +108,13 @@ export function renderLiuyaoPlainText(chart: LiuyaoChartResult): string {
   }
 
   linesOut.push("--------------------------------------------------------------------------------");
+  if (chart.classicalNotes.length > 0) {
+    linesOut.push("【原典经传与断诀命中】");
+    for (const note of chart.classicalNotes) {
+      linesOut.push(`- ${note.source}：「${note.quote}」（触发：${note.trigger}）`);
+    }
+    linesOut.push("--------------------------------------------------------------------------------");
+  }
   return linesOut.join("\n");
 }
 
@@ -179,8 +190,21 @@ export function renderZiweiPlainText(chart: ZiweiChartResult): string {
 
   if (focus.patterns.length > 0) {
     out.push(
-      `【命中格局】${focus.patterns.map((p) => `${p.name}(${p.evidence})`).join("；")}`,
+      `【命中格局】${focus.patterns
+        .map((p) =>
+          p.classicalQuote
+            ? `${p.name}（${p.evidence} | ${p.classicalSource}：「${p.classicalQuote}」）`
+            : `${p.name}(${p.evidence})`,
+        )
+        .join("；")}`,
     );
+  }
+
+  if (focus.classicalNotes.length > 0) {
+    out.push("【古籍赋文命中】");
+    for (const n of focus.classicalNotes) {
+      out.push(`- ${n.source}【${n.target}】：「${n.quote}」`);
+    }
   }
 
   out.push("--------------------------------------------------------------------------------");
