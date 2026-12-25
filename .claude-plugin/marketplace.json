@@ -1,0 +1,23 @@
+{
+  "name": "mevies Eta Plugins",
+  "owner": {
+    "name": "mevies",
+    "email": "2802178365@qq.com"
+  },
+  "plugins": [
+    {
+      "name": "divination",
+      "description": "确定性京房纳甲六爻、紫微斗数与大六壬排盘插件，支持真太阳时、中气换将、古籍原典与交互方盘。",
+      "version": "0.1.0",
+      "author": {
+        "name": "mevies",
+        "email": "2802178365@qq.com"
+      },
+      "homepage": "https://github.com/mevies/eta-plugin-divination",
+      "source": {
+        "source": "github",
+        "repo": "mevies/eta-plugin-divination"
+      }
+    }
+  ]
+}

@@ -27,7 +27,17 @@
 
 ---
 
-## 一、安装与本机挂载启用
+## 一、安装与启用
+
+### 方式 A：在 Eta 界面从 Git 一键安装（推荐，零依赖）
+
+本仓库已内置单文件打包产物 `dist/server.mjs`，目标机器只需装有 Node.js（>= 20），**无需克隆代码、无需执行 `npm install` 或安装 Bun**：
+
+1. 打开 Eta **设置 -> 插件（Settings -> Plugins）**，点击 **「从 git 添加（Add from git）」**。
+2. 输入 `mevies/eta-plugin-divination`（或 `https://github.com/mevies/eta-plugin-divination`），点击预览并确认添加。
+3. （可选，作为插件市场源订阅）在插件市场来源中添加 `https://raw.githubusercontent.com/mevies/eta-plugin-divination/main/.claude-plugin/marketplace.json`，即可在市场列表中直接浏览与一键安装。
+
+### 方式 B：本机开发目录热挂载
 
 Eta 会每 2 秒自动扫描 `<etaDataDir>/plugins/` 目录下的插件（默认用户目录为 `~/.eta/plugins/`）。将本仓库软链接（或目录联接 / 复制）到 `~/.eta/plugins/divination` 即可热加载生效：
 

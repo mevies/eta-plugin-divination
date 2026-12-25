@@ -3,6 +3,14 @@
   "name": "divination",
   "version": "0.1.0",
   "description": "确定性京房纳甲六爻、紫微斗数与大六壬排盘插件，支持真太阳时、中气换将、多人物档案、交互式方盘与每日运势自动化。",
+  "author": {
+    "name": "mevies",
+    "email": "2802178365@qq.com",
+    "url": "https://github.com/mevies"
+  },
+  "homepage": "https://github.com/mevies/eta-plugin-divination",
+  "repository": "https://github.com/mevies/eta-plugin-divination.git",
+  "license": "MIT",
   "keywords": [
     "liuyao",
     "ziwei",
