@@ -323,7 +323,7 @@ export function renderDaliurenPlainText(chart: DaliurenChartResult): string {
   }
 
   if (chart.classicalNotes.length > 0) {
-    out.push("【古籍原典命中】");
+    out.push("【古籍原典与通行整理命中】");
     for (const n of chart.classicalNotes) {
       out.push("- " + n.source + "【" + n.target + "】：「" + n.quote + "」");
     }

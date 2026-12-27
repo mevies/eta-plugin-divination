@@ -120,7 +120,7 @@ class RawStdioJsonRpcClient {
 }
 
 describe("Standalone single-file dist/server.mjs MCP stdio JSON-RPC smoke test (zero node_modules)", () => {
-  test("node dist/server.mjs runs from isolated temp dir without node_modules and passes MCP handshake + all 4 tools + artifactHtmlPath writes", async () => {
+  test("node dist/server.mjs runs from isolated temp dir without node_modules and passes MCP handshake + all 6 tools + artifactHtmlPath writes", async () => {
     const repoRoot = resolve(import.meta.dir, "..");
     const bundleSrc = join(repoRoot, "dist", "server.mjs");
     expect(existsSync(bundleSrc)).toBe(true);
@@ -182,6 +182,7 @@ describe("Standalone single-file dist/server.mjs MCP stdio JSON-RPC smoke test (
         "ziwei_chart",
         "divination_profiles",
         "daliuren_cast",
+        "bazi_chart",
         "divination_history",
       ]);
 
@@ -327,6 +328,35 @@ describe("Standalone single-file dist/server.mjs MCP stdio JSON-RPC smoke test (
       const lrHistJson = JSON.parse(lrHistRes.result.content[0].text);
       expect(lrHistJson.count).toBe(1);
       expect(lrHistJson.records[0].recordId).toBe(lrJson.recordId);
+
+      // 4c. Tool 6: bazi_chart (reads saved "self" profile, returns deterministic pillars + corrected classics + saves bz_ history)
+      const bzRes = await client.request("tools/call", {
+        name: "bazi_chart",
+        arguments: { profileId: "self", targetYear: 2026, saveHistory: true },
+      });
+      expect(bzRes.result?.isError).toBeUndefined();
+      const bzJson = JSON.parse(bzRes.result.content[0].text);
+      expect(bzJson.recordId).toMatch(/^bz_/);
+      expect(bzJson.solarTime.trueSolarTime).toBe("13:26:45");
+      expect(bzJson.fourPillars.year.ganZhi).toBe("乙亥");
+      expect(bzJson.fourPillars.month.ganZhi).toBe("甲申");
+      expect(bzJson.fourPillars.day.ganZhi).toBe("己卯");
+      expect(bzJson.fourPillars.hour.ganZhi).toBe("辛未");
+      expect(bzJson.luck.targetLiuNian?.ganZhi).toBe("丙午");
+      expect(
+        bzJson.classicalNotes.some(
+          (n: { source: string; quote: string }) =>
+            n.source === "《滴天髓·寒暖燥湿》" && n.quote.includes("发育万物，人道行之"),
+        ),
+      ).toBe(true);
+
+      const bzHistRes = await client.request("tools/call", {
+        name: "divination_history",
+        arguments: { action: "list", type: "bazi" },
+      });
+      const bzHistJson = JSON.parse(bzHistRes.result.content[0].text);
+      expect(bzHistJson.count).toBe(1);
+      expect(bzHistJson.records[0].recordId).toBe(bzJson.recordId);
 
       // 5. Tool 4: divination_history (list, record_feedback, get)
       const histListRes = await client.request("tools/call", {

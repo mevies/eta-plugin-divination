@@ -1,8 +1,10 @@
-# `eta-plugin-divination` —— 六爻京房纳甲、紫微斗数与大六壬排盘插件
+# `eta-plugin-divination`（八字 / 六爻 / 紫微 / 大六壬）
 
 > **100% 确定性算法排盘 · 零心算干支幻觉 · 交互式盘面渲染 · Eta 每日运势自动化**
 
 `eta-plugin-divination`（插件标识：`divination`）是专为 **Eta**（兼容 Agent Plugin Spec `1.0.0`、Claude Code / Cursor 插件规范）构建的独立排盘与命理自动化插件。
+
+> **DSH 分支说明（2026-12-25）**：在原有六爻、紫微、大六壬之上新增 `bazi_chart` 八字工具、`bazi` 历史类型与 `bazi-reading` 技能；兼容 Eta 与 DeepSeek Harness（DSH）。DSH 的安装、默认参数、验收与回滚见工作区根目录的部署说明（不随本仓库分发）；本文件其余部分保留上游 Eta 文档。
 
 本插件将传统历法与术数中最易产生大模型心算幻觉的环节——**真太阳时校正（均时差 Equation of Time + 地理经度时差 + 早晚子时切分）、精确节气四柱、京房纳甲六十四卦装卦（世应/六亲/六神/伏神/旬空/月破/暗动/进退神/回头生克）以及紫微斗数十二宫安星与本命/大限/流年/流月/流日/流时四化叠宫**——全部交由纯本地确定性引擎计算，离线可运行，所有生辰与历史卦例仅保存在本机 `${PLUGIN_DATA}`。
 
@@ -10,7 +12,8 @@
 
 ## 核心特性
 
-- **三大术数引擎 100% 确定性计算**：
+- **四大术数引擎 100% 确定性计算（扩增八字）**：
+  - **四柱八字（新增）**：真太阳时、节气月令、四柱、藏干十神、纳音、十二长生、旬空、胎元/命宫/身宫、五行参考、大运/起运/交运/流年流月、调候速查与《滴天髓》十干体象；格局/用神由 `bazi-reading` 综合判断。
   - **六爻京房纳甲**：支持 Web Crypto 三枚铜钱加密随机仿真（严格 `1:3:3:1` 概率分布）、线下手摇输入（`6/7/8/9`）、报数起卦与传统时间起卦；完整对标《卜筮正宗》八宫世应、浑天甲子与伏神表，预计算全部生克神煞标签。
   - **紫微斗数（基于 `iztro` 增强）**：支持公历/农历与闰月三种分界策略，自动抽取目标运限「命迁财官三方四正」「四化叠宫引动链（含自化/飞冲/双禄/叠忌预警）」及经典格局命中检测。
   - **专业大六壬（正统《指南》《毕法》《壬归》法度）**：严格按二十四节气之「中气」精确交节时刻换月将（支持太阳黄经与手动覆写）、十干寄宫排四课、九宗门（贼克/比用/涉害归家计克/遥克/昴星/别责/八专/伏吟/反吟）发三传、双贵人口诀顺逆布十二天将、25 项核心神煞与真太岁本命行年。
@@ -95,13 +98,14 @@ ln -s /path/to/eta-plugin-divination ~/.eta/plugins/divination
 
 ## 三、MCP 工具一览与日常对话示例
 
-插件注册了 5 个确定性 MCP 工具（在 Eta 会话中前缀自动折叠为 `divination`）：
+插件注册了 6 个确定性 MCP 工具（在 DSH 会话中为 `mcp__divination__*`；在 Eta 会话中前缀自动折叠为 `divination`）：
 
 1. `liuyao_cast`：六爻起卦与京房纳甲排盘（支持 `coin_random` / `manual_lines` / `numbers` / `datetime` 4 种模式）。
 2. `ziwei_chart`：紫微斗数本命与大限/流年/流月/流日/流时排盘及三方四正、四化引动聚焦提取。
 3. `daliuren_cast`：大六壬正时/报数活时/指定干支起课与天地盘四课三传九宗门排盘（输出 `<30KB` 传统十二宫交互方盘 HTML 与《壬归》《指南》《毕法赋》命中原典）。
-4. `divination_profiles`：多人物生辰档案原子管理（`list` / `upsert` / `get` / `delete`，保存在 `${PLUGIN_DATA}/profiles.json`）。
-5. `divination_history`：历史起卦、推运与六壬课例记录检索及事后应验反馈回写（`list` / `get` / `record_feedback`，兼容 `liuyao` / `ziwei` / `daliuren`，保存在 `${PLUGIN_DATA}/history.jsonl`）。
+4. `bazi_chart`（新增）：四柱八字、藏干十神、五行/旺衰参考、调候速查、大运/起运/交运/流年流月、胎元命宫身宫与《滴天髓》原典命中（`plainTextBoard` + JSON）。
+5. `divination_profiles`：多人物生辰档案原子管理（`list` / `upsert` / `get` / `delete`，保存在 `${PLUGIN_DATA}/profiles.json`）。
+6. `divination_history`：历史起卦、推运、六壬课例与八字命盘记录检索及事后应验反馈回写（`list` / `get` / `record_feedback`，兼容 `liuyao` / `ziwei` / `daliuren` / `bazi`，保存在 `${PLUGIN_DATA}/history.jsonl`）。
 
 ### 日常对话提问示例
 
@@ -178,9 +182,15 @@ bun run typecheck
 # 运行全量单元测试与无 node_modules 隔离目录 MCP stdio 烟雾测试
 bun test
 
-# 重新构建单文件 ESM MCP Server
+# 重新构建单文件 ESM MCP Server（esbuild）
 bun run build
 ```
+
+> 项目已改用 `esbuild` 打包（`src/server.ts` → `dist/server.mjs`，Node 20 目标）；如本机有 Bun，也可继续用 `bun test` 跑单元测试。
+
+### 扩展知识库（可选，不随仓库分发）
+
+本地若存在工作区根目录 `knowledge/`（自备扫描书 OCR、全文与校读笔记），各技能会优先引用其中的校勘成果；该目录体积大且涉及原书版权，**不随本仓库推送**。没有该目录时，工具输出与各技能 `references/classics.md` 仍可独立使用；校勘红线与检索方式见各技能 `references/library.md`。
 
 ### 数据持久化目录说明
 

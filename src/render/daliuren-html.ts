@@ -1,6 +1,7 @@
 import {
   GENERAL_CLASSICS,
   HEAVENLY_GENERAL_META,
+  sourceForDisplay,
 } from "../engines/daliuren";
 import type {
   DaliurenChartResult,
@@ -98,7 +99,7 @@ export function renderDaliurenWidgetHtml(chart: DaliurenChartResult): string {
       (p.dunStem ?? "空") + p.heavenBranch + "(" + p.monthGeneralName + "·" + p.heavenElement + "·月" + p.monthStrength + "·" + p.relativeToDay + ")" +
       (p.isHeavenXunKong ? " [旬空]" : p.isEarthXunKong ? " [坐空]" : "") +
       " | 乘将：" + p.general + "(" + genMeta.meaning + ") | " +
-      genClassic.source + "：「" + genClassic.quote + "」" +
+      sourceForDisplay(genClassic.source) + "：「" + genClassic.quote + "」" +
       (p.shenSha.length > 0 ? " | 神煞：" + p.shenSha.join("、") : "");
 
     return `<div class="lr-cell" style="grid-row:${row};grid-column:${col}" tabindex="0" role="button" data-lr-item="palace-${escapeHtml(p.earthBranch)}" data-hb="${escapeHtml(p.heavenBranch)}" data-eb="${escapeHtml(p.earthBranch)}" data-detail="${escapeHtml(detail)}">` +
@@ -126,7 +127,7 @@ export function renderDaliurenWidgetHtml(chart: DaliurenChartResult): string {
       const detail =
         "【" + l.label + "】上神" + (l.dunStem ?? "空") + l.topBranch +
         "(" + l.general + "·" + l.relativeToDay + (l.isXunKong ? "·旬空" : "") + ") 临下神" +
-        l.bottomLabel + " -> " + l.relation + " | " + genClassic.source + "：「" + genClassic.quote + "」";
+        l.bottomLabel + " -> " + l.relation + " | " + sourceForDisplay(genClassic.source) + "：「" + genClassic.quote + "」";
       const shortTitle = l.index === 1 ? "一课干" : l.index === 2 ? "二课阴" : l.index === 3 ? "三课支" : "四课阴";
       const relTone = l.relation === "下贼上" ? "eta-div-badge--err" : l.relation === "上克下" ? "eta-div-badge--warn" : "";
       return `<div class="lr-ke-col" tabindex="0" role="button" data-lr-item="ke-${l.index}" data-hb="${escapeHtml(l.topBranch)}" data-detail="${escapeHtml(detail)}">` +
@@ -149,7 +150,7 @@ export function renderDaliurenWidgetHtml(chart: DaliurenChartResult): string {
         "【" + t.label + "·" + t.gateName + "】" + t.relativeToDay + " " +
         (t.dunStem ?? "空") + t.branch + "(" + t.monthGeneralName + "·临地盘" + t.earthBranch + "·" + t.kongState + ") 乘" +
         t.general + (t.shenSha.length > 0 ? " | 神煞：" + t.shenSha.join("、") : "") +
-        " | " + genClassic.source + "：「" + genClassic.quote + "」";
+        " | " + sourceForDisplay(genClassic.source) + "：「" + genClassic.quote + "」";
       return `<div class="lr-chuan-row" tabindex="0" role="button" data-lr-item="chuan-${t.step}" data-hb="${escapeHtml(t.branch)}" data-active="${idx === 0 ? "true" : "false"}" data-detail="${escapeHtml(detail)}">` +
         `<span style="font-weight:600">${escapeHtml(t.label)}</span>` +
         `<span style="color:var(--dv-muted)">${escapeHtml(t.relativeToDay)}</span>` +

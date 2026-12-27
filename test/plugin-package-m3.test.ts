@@ -290,4 +290,39 @@ describe("M3 deliverables: plugin manifest, skills, agent template, and README",
     expect(refText).toContain("《毕法赋》");
     expect(refText).toContain("白话转译");
   });
+
+  test("skills/bazi-reading/SKILL.md satisfies skill spec and documents deterministic BaZi workflow", () => {
+    const skillPath = join(ROOT, "skills", "bazi-reading", "SKILL.md");
+    const refPath = join(ROOT, "skills", "bazi-reading", "references", "classics.md");
+    const libraryPath = join(ROOT, "skills", "bazi-reading", "references", "library.md");
+    expect(existsSync(skillPath)).toBe(true);
+    expect(existsSync(refPath)).toBe(true);
+    expect(existsSync(libraryPath)).toBe(true);
+
+    const { meta, body } = parseFrontmatter(readFileSync(skillPath, "utf8"));
+    expect(meta.name).toBe("bazi-reading");
+    const desc = meta.description ?? "";
+    expect(desc.length).toBeGreaterThan(20);
+    expect(desc.length).toBeLessThanOrEqual(1024);
+
+    for (const kw of [
+      "bazi_chart",
+      "真太阳时",
+      "月令",
+      "十神",
+      "大运",
+      "流年",
+      "调候",
+      "滴天髓",
+      "子平真诠",
+      "取用五法",
+      "严禁",
+    ]) {
+      expect(body).toContain(kw);
+    }
+
+    const refText = readFileSync(refPath, "utf8");
+    expect(refText).toContain("天道有寒暖，发育万物");
+    expect(refText).toContain("取用五法");
+  });
 });

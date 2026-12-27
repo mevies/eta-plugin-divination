@@ -13,23 +13,27 @@ export interface ClassicalQuoteEntry {
   quote: string;
 }
 
-/** 《壬归》卷一·起例提纲与八门核心原句 */
+/**
+ * 《壬归》校译释论（郭子晟本，于公校译）已核对原句。
+ * 注意：旧版曾把「占断八门」误归《壬归》，2026-12-27 已按原书校正；
+ * 其余未核对条目在输出时统一标注「通行整理，非原文逐字」。
+ */
 export const RENGUI_DOCTRINE_CLASSICS: Record<string, ClassicalQuoteEntry> = {
   tiGang: {
-    source: "《壬归·卷一·总纲》",
-    quote: "占时为先锋门，月将为值事门，日干为外事门，日辰为内事门，初传为发端门，中传为移易门，末传为归计门，年命为变体门。",
+    source: "《壬归》校译释论 PDF p.19（观四课之加临第一）",
+    quote: "凡日课为主，为尊，为人，为动，为远，为高；辰课为彼，为卑，为地，为静，为近，为小。",
   },
   keChuan: {
-    source: "《壬归·卷一·课传总论》",
-    quote: "四课明主客之定象，三传决事体之初终；课吉传凶者先成后败，课凶传吉者先阻后通。",
+    source: "《壬归》校译释论 PDF p.41（明三传始终第三）",
+    quote: "凡初传吉，末传凶，事主先易后难。初传凶，末传吉，事主先难后易。",
   },
   nianMing: {
-    source: "《壬归·卷二·变体门》",
-    quote: "三传定事之成败，年命主己之吉凶；传凶而年命乘吉神生干者终免于祸，传吉而年命乘凶将克干者美中生忧。",
+    source: "《壬归》校译释论 PDF p.30（察用神之生克第二）",
+    quote: "凡用神克行年，谋事不成；克本命，命运颠倒。",
   },
   kongWang: {
-    source: "《大六壬指南·卷一·空亡论》",
-    quote: "空亡最忌发用与末传：初空则事无发端，中空则半途稽留，末空则终无结果；唯忧讼病灾逢空反吉。",
+    source: "《壬归》校译释论 PDF p.30（察用神之生克第二）",
+    quote: "若空亡发用，为本身空，忧喜俱不成，托人多诈，闻事不实，求脱忧，未能脱，小事出旬可望，大事终久难成。",
   },
 };
 
@@ -270,6 +274,17 @@ export const PATTERN_CLASSICS: Record<string, ClassicalQuoteEntry> = {
 };
 
 /** Assemble 4..10 deterministic classical notes matched by the current Da Liu Ren chart. */
+/**
+ * 2026-12-27 校勘：仅已核对的新库原句保留来源；其余旧版“原句”统一标明为通行整理。
+ * 同时用于 classicalNotes 与 patterns[].classicalSource，避免旧摘录被当成逐字原文。
+ */
+export function sourceForDisplay(source: string): string {
+  if (source.includes("校译释论") || source.includes("《六壬粹言》") || source.includes("通行整理")) {
+    return source;
+  }
+  return `${source}（通行整理，非原文逐字）`;
+}
+
 export function buildDaliurenClassicalNotes(params: {
   jiuZongMen: DaliurenJiuZongMenResult;
   fourLessons: readonly [
@@ -289,15 +304,15 @@ export function buildDaliurenClassicalNotes(params: {
     if (seenQuotes.has(entry.quote)) return;
     seenQuotes.add(entry.quote);
     notes.push({
-      source: entry.source,
+      source: sourceForDisplay(entry.source),
       target,
       quote: entry.quote,
       trigger,
     });
   }
 
-  // 1. 《壬归》八门总纲
-  pushNote(RENGUI_DOCTRINE_CLASSICS.tiGang!, "八门提纲", "大六壬《壬归》先锋/值事/外事/内事/发端/移易/归计/变体八门总纲");
+  // 1. 《壬归》开篇：日课为主、辰课为彼（旧版误归的“八门”不再冒充壬归原文）
+  pushNote(RENGUI_DOCTRINE_CLASSICS.tiGang!, "四课主客（日课为主，辰课为彼）", "《壬归》开篇·观四课之加临第一（校译释论 PDF p.19）");
 
   // 2. 九宗门当课发用专论
   const subKey = jiuZongMen.subPattern.replace(/^反吟·/, "").replace(/·杜传$/, "").replace(/\(伏吟\)$/, "");

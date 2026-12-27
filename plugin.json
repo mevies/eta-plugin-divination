@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "divination",
-  "version": "0.1.0",
-  "description": "确定性京房纳甲六爻、紫微斗数与大六壬排盘插件，支持真太阳时、中气换将、多人物档案、交互式方盘与每日运势自动化。",
+  "version": "0.2.0",
+  "description": "确定性四柱八字、京房纳甲六爻、紫微斗数与大六壬排盘插件，支持真太阳时、中气换将、多人物档案、交互式方盘与每日运势自动化。",
   "author": {
     "name": "mevies",
     "email": "2802178365@qq.com",
@@ -15,6 +15,8 @@
     "liuyao",
     "ziwei",
     "daliuren",
+    "bazi",
+    "four-pillars",
     "iching",
     "astrology",
     "automation"

@@ -10,6 +10,7 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import { loadPluginConfig } from "./config";
+import { castBaziChart } from "./engines/bazi";
 import { castDaliurenChart } from "./engines/daliuren";
 import { castLiuyaoChart } from "./engines/liuyao";
 import { buildZiweiChart } from "./engines/ziwei";
@@ -36,6 +37,7 @@ import {
   upsertProfile,
 } from "./store/profiles";
 import type {
+  BaziToolOutput,
   DaliurenToolOutput,
   DivinationPluginConfig,
   LiuyaoToolOutput,
@@ -118,10 +120,31 @@ const DaliurenCastArgsSchema = z.object({
   artifactHtmlPath: z.string().optional(),
 });
 
+const BaziBirthArgsSchema = z.object({
+  name: z.string().optional(),
+  calendarType: z.enum(["solar", "lunar"]).optional(),
+  solarDate: z.string().optional(),
+  lunarDate: z.string().optional(),
+  isLeapMonth: z.boolean().optional(),
+  leapMonthMode: z.enum(["split_mid", "current", "next_month"]).optional(),
+  time: z.string(),
+  gender: z.enum(["male", "female"]),
+  longitude: z.number().min(-180).max(180).optional(),
+  dstAdjustMinutes: z.number().int().min(-180).max(180).optional(),
+  ziHourMode: z.enum(["split", "next_day"]).optional(),
+});
+
+const BaziChartArgsSchema = z.object({
+  profileId: z.string().default("self"),
+  birth: BaziBirthArgsSchema.optional(),
+  targetYear: z.number().int().min(1900).max(2100).optional(),
+  saveHistory: z.boolean().default(false),
+});
+
 const DivinationHistoryArgsSchema = z.object({
   action: z.enum(["list", "get", "record_feedback"]),
   recordId: z.string().optional(),
-  type: z.enum(["liuyao", "ziwei", "daliuren"]).optional(),
+  type: z.enum(["liuyao", "ziwei", "daliuren", "bazi"]).optional(),
   profileId: z.string().optional(),
   query: z.string().optional(),
   startDate: z.string().optional(),
@@ -265,7 +288,7 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
     name: "daliuren_cast",
     title: "大六壬起课与九宗门式盘",
     description:
-      "100% 确定性大六壬排盘工具（支持正时 time、报数活时 number、指定干支/月将/占时 manual）。内置精确中气换月将、十干寄宫四课、九宗门发三传（含归家计克涉害/八专/伏吟/反吟）、十二天将双贵人口诀、25 项实战神煞、本命行年及《壬归》《大六壬指南》《毕法赋》精炼原典命中，输出 <30KB 传统十二宫交互方盘 HTML。",
+      "100% 确定性大六壬排盘工具（支持正时 time、报数活时 number、指定干支/月将/占时 manual）。内置精确中气换月将、十干寄宫四课、九宗门发三传（含归家计克涉害/八专/伏吟/反吟）、十二天将双贵人口诀、25 项实战神煞、本命行年；《壬归》校译释论已核对原句 + 其余标注「通行整理，非原文逐字」的课义参考，输出 <30KB 传统十二宫交互方盘 HTML。",
     inputSchema: {
       type: "object",
       properties: {
@@ -353,16 +376,70 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
     },
   },
   {
+    name: "bazi_chart",
+    title: "八字四柱与岁运排盘",
+    description:
+      "确定性八字排盘与岁运基础工具（真太阳时、节气月令、四柱、藏干十神、五行与旺衰参考、穷通调候速查、大运/起运/流年流月、命宫身宫胎元胎息、滴天髓十干体象）。输出结构化 JSON 与纯文本盘面。四柱/十神/大运/流年等事实层确定性计算；格局与用神由 bazi-reading 技能按流派综合判断，不写死唯一答案。",
+    inputSchema: {
+      type: "object",
+      properties: {
+        profileId: {
+          type: "string",
+          default: "self",
+          description: "已保存的人物档案 ID（默认 'self'；未建档时回退读取插件默认生辰配置）",
+        },
+        birth: {
+          type: "object",
+          description: "临时排盘生辰参数（传入时优先级高于 profileId）",
+          properties: {
+            name: { type: "string", description: "命主姓名或称谓" },
+            calendarType: { type: "string", enum: ["solar", "lunar"], default: "solar" },
+            solarDate: { type: "string", description: "公历出生日期 YYYY-MM-DD" },
+            lunarDate: { type: "string", description: "农历出生日期 YYYY-MM-DD" },
+            isLeapMonth: { type: "boolean", description: "农历出生月是否为闰月" },
+            leapMonthMode: { type: "string", enum: ["split_mid", "current", "next_month"] },
+            time: { type: "string", description: "24小时制出生时间 HH:MM" },
+            gender: { type: "string", enum: ["male", "female"] },
+            longitude: { type: "number", minimum: -180, maximum: 180 },
+            dstAdjustMinutes: {
+              type: "integer",
+              minimum: -180,
+              maximum: 180,
+              description: "可选：钟表时处于夏令时时传入 +60（会先减掉 60 分钟再校真太阳时）",
+            },
+            ziHourMode: {
+              type: "string",
+              enum: ["split", "next_day"],
+              description: "可选：本命单独覆盖早晚子时口径；split(默认) 晚子时日柱归当日，next_day 日时一起滚入次日",
+            },
+          },
+          required: ["time", "gender"],
+        },
+        targetYear: {
+          type: "integer",
+          minimum: 1900,
+          maximum: 2100,
+          description: "目标流年（默认当前年份；用于定位大运、交运提醒与流年流月）",
+        },
+        saveHistory: {
+          type: "boolean",
+          default: false,
+          description: "是否将本次八字记录写入 history.jsonl（默认 false）",
+        },
+      },
+    },
+  },
+  {
     name: "divination_history",
     title: "历史卦例查询与应验反馈",
     description:
-      "查询 PLUGIN_DATA/history.jsonl 中的历史六爻卦例、紫微推运与大六壬课例记录，或对指定 recordId 记录事后实际应验结果（record_feedback）。",
+      "查询 PLUGIN_DATA/history.jsonl 中的历史六爻卦例、紫微推运、大六壬课例与八字命盘记录，或对指定 recordId 记录事后实际应验结果（record_feedback）。",
     inputSchema: {
       type: "object",
       properties: {
         action: { type: "string", enum: ["list", "get", "record_feedback"], description: "操作类型" },
         recordId: { type: "string", description: "get 或 record_feedback 时的目标记录 ID" },
-        type: { type: "string", enum: ["liuyao", "ziwei", "daliuren"] },
+        type: { type: "string", enum: ["liuyao", "ziwei", "daliuren", "bazi"] },
         profileId: { type: "string" },
         query: { type: "string", description: "关键词检索（匹配占问、卦名摘要或应验反馈）" },
         startDate: { type: "string", description: "起始日期 YYYY-MM-DD" },
@@ -548,6 +625,89 @@ export async function dispatchDivinationToolCall(
         plainTextBoard,
         widgetHtml,
         ...(artifactWrittenTo ? { artifactWrittenTo } : {}),
+      };
+      return jsonResult(output);
+    }
+
+    case "bazi_chart": {
+      const args = BaziChartArgsSchema.parse(rawArgs ?? {});
+      let resolvedBirth: {
+        name?: string;
+        calendarType: "solar" | "lunar";
+        solarDate?: string;
+        lunarDate?: string;
+        isLeapMonth?: boolean;
+        leapMonthMode?: "split_mid" | "current" | "next_month";
+        time: string;
+        gender: "male" | "female";
+        longitude?: number;
+        dstAdjustMinutes?: number;
+        useTrueSolarTime: boolean;
+        ziHourMode: "split" | "next_day";
+      };
+      let usedProfileId: string | undefined;
+
+      if (args.birth) {
+        resolvedBirth = {
+          name: args.birth.name,
+          calendarType: args.birth.calendarType ?? "solar",
+          solarDate: args.birth.solarDate,
+          lunarDate: args.birth.lunarDate,
+          isLeapMonth: args.birth.isLeapMonth,
+          leapMonthMode: args.birth.leapMonthMode,
+          time: args.birth.time,
+          gender: args.birth.gender,
+          longitude: args.birth.longitude ?? cfg.defaultLongitude,
+          dstAdjustMinutes: args.birth.dstAdjustMinutes,
+          useTrueSolarTime: cfg.useTrueSolarTime,
+          ziHourMode: args.birth.ziHourMode ?? cfg.ziHourMode,
+        };
+      } else {
+        const targetProfileId = args.profileId?.trim() || "self";
+        const profile = resolveProfileOrConfigFallback(targetProfileId, cfg);
+        if (!profile) {
+          throw new Error(
+            `未找到人物档案 "${targetProfileId}"，且插件尚未配置默认生辰（default_birth_date / default_birth_time）。请先调用 divination_profiles 创建档案，或在 bazi_chart 中直接传入 birth 参数。`,
+          );
+        }
+        usedProfileId = profile.id;
+        resolvedBirth = {
+          name: profile.name,
+          calendarType: profile.calendarType ?? "solar",
+          solarDate: profile.solarDate,
+          lunarDate: profile.lunarDate,
+          isLeapMonth: profile.isLeapMonth,
+          leapMonthMode: profile.leapMonthMode,
+          time: profile.time,
+          gender: profile.gender,
+          longitude: profile.longitude ?? cfg.defaultLongitude,
+          useTrueSolarTime: cfg.useTrueSolarTime,
+          ziHourMode: cfg.ziHourMode,
+        };
+      }
+
+      const chart = castBaziChart({
+        birth: resolvedBirth,
+        targetYear: args.targetYear ?? new Date().getFullYear(),
+      });
+
+      let recordId: string | undefined;
+      if (args.saveHistory) {
+        const rec = appendHistoryRecord(
+          {
+            type: "bazi",
+            ...(usedProfileId ? { profileId: usedProfileId } : {}),
+            summary: `${chart.fourPillars.year.ganZhi} ${chart.fourPillars.month.ganZhi} ${chart.fourPillars.day.ganZhi} ${chart.fourPillars.hour.ganZhi} · 日主${chart.dayMaster.gan}${chart.dayMaster.element} · ${chart.genderLabel}`,
+            payload: chart,
+          },
+          { dataDir: cfg.pluginDataDir },
+        );
+        recordId = rec.recordId;
+      }
+
+      const output: BaziToolOutput = {
+        ...(recordId ? { recordId } : {}),
+        ...chart,
       };
       return jsonResult(output);
     }
@@ -745,7 +905,7 @@ export async function dispatchDivinationToolCall(
 }
 
 /**
- * Create a configured MCP server instance registering the 5 divination tools.
+ * Create a configured MCP server instance registering the 6 divination tools.
  */
 export function createDivinationMcpServer(
   envOverride?: Record<string, string | undefined>,
@@ -753,7 +913,7 @@ export function createDivinationMcpServer(
   const server = new Server(
     {
       name: "divination",
-      version: "0.1.0",
+      version: "0.2.0",
     },
     {
       capabilities: {

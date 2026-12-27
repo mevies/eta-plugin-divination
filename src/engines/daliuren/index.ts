@@ -20,7 +20,7 @@ import {
   parseGanZhiPillar,
   resolveYueJiang,
 } from "./board";
-import { buildDaliurenClassicalNotes } from "./classics";
+import { buildDaliurenClassicalNotes, sourceForDisplay } from "./classics";
 import { deriveJiuZongMen } from "./jiuzongmen";
 import { detectDaliurenPatterns } from "./patterns";
 import { computeAndAttachShenSha } from "./shensha";
@@ -265,7 +265,7 @@ export function castDaliurenChart(
       : undefined;
 
   // Classical Patterns (课体与毕法赋)
-  const patterns = detectDaliurenPatterns({
+  const rawPatterns = detectDaliurenPatterns({
     fourPillars,
     xunShouBranch: xunInfo.xunShouBranch,
     nobleEarthBranch: nobleInfo.nobleEarthBranch,
@@ -274,6 +274,10 @@ export function castDaliurenChart(
     jiuZongMen,
     shenSha,
   });
+  const patterns = rawPatterns.map((pat) => ({
+    ...pat,
+    classicalSource: sourceForDisplay(pat.classicalSource),
+  }));
 
   // Deterministic Classical Quotes (4..10 entries)
   const classicalNotes = buildDaliurenClassicalNotes({

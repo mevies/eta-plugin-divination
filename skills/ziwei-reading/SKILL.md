@@ -139,3 +139,11 @@ description: "专业紫微斗数本命与流运解盘规程（三合格局、四
 3. **三方四正与四化引动链分析**：
    - 拆解 `surrounded`（命迁财官联动）与 `mutagenChains` / `keyAlerts`；若触发双禄叠吉、叠忌冲照或禄忌同宫，先引对应《太微赋》原句，再用通俗语言点明当下的顺风突破口与高摩擦风险点。
 4. **顺势与避坑行动建议**：给出 2~3 条贴合现实场景的具体行动清单与重点关注时间节点。
+
+---
+
+## 六、扩展知识库（2026-12-27 补全；本地可选语料）
+
+- 若工作区根目录存在 `knowledge/`（可选本地语料，不随本仓库分发）：**先读本技能 `references/library.md`**，再看 `knowledge/curated/ziwei/` 的 `geju_conditions_and_critique.md`、`ziyun_xingqing_index.md`。没有该目录时，以工具输出与 `references/classics.md` 为准。
+- **校勘红线**：旧版 `classics.md` 的赋文是教学摘要，不是《紫微斗数全书》逐字点校本；现代注家/紫云/王亭之的话不能标成古书原句。格局要按条件成立：紫府同宫须寅申坐命＋左右魁钺＋无煞；机月同梁须四星会齐；羊陀夹忌须夹化忌且限年引动（《紫微斗数精成》p.58–63）。王亭之指出「紫府同宫不一定福厚」「日月并明过份牵强」「杀破狼三曜性格不同」「机月同梁作吏人」是古代偏见——引用标王亭之，不标《全书》。
+- 新收全文：`ziwei_jingcheng.txt`、`zhongzhou_*`、`wangtingzhi_tan_doushu.txt`、`ziyun_xingqing_*.txt`（23 个）等 32 篇；检索：`python scripts/kb_search.py --query "关键词" --system ziwei`。

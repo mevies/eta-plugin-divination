@@ -3,6 +3,8 @@
  * Shared across deterministic engines (M1), persistence/renderers/MCP server (M2), and skills (M3).
  */
 
+import type { BaziChartResult } from "./engines/bazi";
+
 export type HeavenlyStem = "甲" | "乙" | "丙" | "丁" | "戊" | "己" | "庚" | "辛" | "壬" | "癸";
 export type EarthlyBranch = "子" | "丑" | "寅" | "卯" | "辰" | "巳" | "午" | "未" | "申" | "酉" | "戌" | "亥";
 export type FiveElement = "木" | "火" | "土" | "金" | "水";
@@ -853,11 +855,12 @@ export interface DaliurenChartResult {
 // 5. Persistence & MCP Tool Output Contracts
 // ============================================================================
 
-export type DivinationRecordType = "liuyao" | "ziwei" | "daliuren";
+export type DivinationRecordType = "liuyao" | "ziwei" | "daliuren" | "bazi";
 export type DivinationRecordPayload =
   | LiuyaoChartResult
   | ZiweiChartResult
-  | DaliurenChartResult;
+  | DaliurenChartResult
+  | BaziChartResult;
 
 export interface DivinationProfile {
   id: string;
@@ -909,4 +912,8 @@ export interface DaliurenToolOutput extends DaliurenChartResult {
   plainTextBoard: string;
   widgetHtml: string;
   artifactWrittenTo?: string;
+}
+
+export interface BaziToolOutput extends BaziChartResult {
+  recordId?: string;
 }
