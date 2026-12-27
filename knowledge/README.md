@@ -33,7 +33,7 @@ knowledge/
 ```
 
 - **查书优先用 MCP 工具**：`knowledge_search`（关键词/正则，返回文件、PDF 页、行号、片段）与 `knowledge_read`（按文件+页码读原文/读笔记）。
-- **本地开发**：`scripts/kb_search.py`、`kb_page.py` 仍可查本目录；`divination/` 是插件仓库；`knowledge/` 通过目录联接挂在仓库 `divination/knowledge/`，GitHub 上则就是仓库根 `knowledge/`。
+- **本地开发**：本工作区把 `knowledge/` 通过目录联接挂在 `divination/knowledge/`；GitHub 上就是仓库根 `knowledge/`。本地维护脚本在 `scripts/`（不随插件仓库分发，见第 6 节）。
 
 ## 3. 引用纪律：四级证据，不要混用
 
@@ -91,7 +91,9 @@ $kb = 'E:\AI项目文件\山医命相卜\scripts\kb_search.py'
 
 输出含：`[文件] p.页 L行号：…snippet…`。也可以直接打开 `extracted/...txt`（页面标记 `=== PDF p.N ===`）。
 
-## 6. 复现 / 维护脚本
+## 6. 复现 / 维护（仅本地工作区；不随插件仓库分发）
+
+以下脚本位于仓库外的本地工作区 `E:/AI项目文件/山医命相卜/scripts/`，用于维护这份语料；GitHub 用户不需要它们，直接使用 `knowledge_search` / `knowledge_read` 即可。脚本内含本机路径，迁移到其他机器需改 `WS`/`ROOT` 常量。
 
 | 脚本 | 作用 |
 |---|---|
