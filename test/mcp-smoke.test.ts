@@ -9,6 +9,7 @@ import {
   readFileSync,
   rmSync,
   symlinkSync,
+  writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -120,7 +121,7 @@ class RawStdioJsonRpcClient {
 }
 
 describe("Standalone single-file dist/server.mjs MCP stdio JSON-RPC smoke test (zero node_modules)", () => {
-  test("node dist/server.mjs runs from isolated temp dir without node_modules and passes MCP handshake + all 6 tools + artifactHtmlPath writes", async () => {
+  test("node dist/server.mjs runs from isolated temp dir without node_modules and passes MCP handshake + all 8 tools + artifactHtmlPath writes", async () => {
     const repoRoot = resolve(import.meta.dir, "..");
     const bundleSrc = join(repoRoot, "dist", "server.mjs");
     expect(existsSync(bundleSrc)).toBe(true);
@@ -134,6 +135,19 @@ describe("Standalone single-file dist/server.mjs MCP stdio JSON-RPC smoke test (
     mkdirSync(join(pluginDir, "dist"), { recursive: true });
     mkdirSync(dataDir, { recursive: true });
     mkdirSync(workCwd, { recursive: true });
+    const knowledgeFixture = join(isolatedBase, "knowledge-fixture");
+    mkdirSync(join(knowledgeFixture, "extracted", "daliuren"), { recursive: true });
+    mkdirSync(join(knowledgeFixture, "curated", "bazi"), { recursive: true });
+    writeFileSync(
+      join(knowledgeFixture, "extracted", "daliuren", "sample.txt"),
+      "# 测试书\n# system: daliuren\n\n=== PDF p.1 ===\n三传递生人举荐，三传互克众人欺。\n",
+      "utf8",
+    );
+    writeFileSync(
+      join(knowledgeFixture, "curated", "bazi", "note.md"),
+      "# 测试校读笔记\n\n戊土固重，水润物生，火燥物病。\n",
+      "utf8",
+    );
 
     // Copy ONLY plugin.json, mcp.json, and dist/server.mjs
     copyFileSync(join(repoRoot, "plugin.json"), join(pluginDir, "plugin.json"));
@@ -159,6 +173,7 @@ describe("Standalone single-file dist/server.mjs MCP stdio JSON-RPC smoke test (
         DIVINATION_USE_TRUE_SOLAR_TIME: "true",
         DIVINATION_ZI_HOUR_MODE: "split",
         DIVINATION_ZIWEI_ALGORITHM: "default",
+        DIVINATION_KNOWLEDGE_DIR: knowledgeFixture,
       },
     });
 
@@ -184,6 +199,8 @@ describe("Standalone single-file dist/server.mjs MCP stdio JSON-RPC smoke test (
         "daliuren_cast",
         "bazi_chart",
         "divination_history",
+        "knowledge_search",
+        "knowledge_read",
       ]);
 
       // 2. Tool 3: divination_profiles (upsert self + family, list, get, delete)
@@ -386,6 +403,34 @@ describe("Standalone single-file dist/server.mjs MCP stdio JSON-RPC smoke test (
       const histGetJson = JSON.parse(histGetRes.result.content[0].text);
       expect(histGetJson.found).toBe(true);
       expect(histGetJson.record.feedback.outcome).toBe("accurate");
+
+      // 6. Knowledge tools: search bundled corpus fixture + read the matched page.
+      const ksRes = await client.request("tools/call", {
+        name: "knowledge_search",
+        arguments: { query: "三传递生", system: "daliuren" },
+      });
+      expect(ksRes.result?.isError).toBeUndefined();
+      const ksJson = JSON.parse(ksRes.result.content[0].text);
+      expect(ksJson.count).toBe(1);
+      expect(ksJson.results[0].file).toBe("extracted/daliuren/sample.txt");
+      expect(ksJson.results[0].page).toBe(1);
+      expect(ksJson.results[0].snippet).toContain("三传递生人举荐");
+
+      const krRes = await client.request("tools/call", {
+        name: "knowledge_read",
+        arguments: { file: "extracted/daliuren/sample.txt", page: 1 },
+      });
+      expect(krRes.result?.isError).toBeUndefined();
+      const krJson = JSON.parse(krRes.result.content[0].text);
+      expect(krJson.page).toBe(1);
+      expect(krJson.text).toContain("三传互克众人欺");
+
+      const krCuratedRes = await client.request("tools/call", {
+        name: "knowledge_read",
+        arguments: { file: "curated/bazi/note.md" },
+      });
+      const krCuratedJson = JSON.parse(krCuratedRes.result.content[0].text);
+      expect(krCuratedJson.text).toContain("水润物生");
 
       // Verify atomic persistence files in PLUGIN_DATA and zero .tmp leftovers
       expect(readdirSync(dataDir).sort()).toEqual(["history.jsonl", "profiles.json"]);

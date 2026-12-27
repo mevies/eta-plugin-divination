@@ -4,7 +4,7 @@
 
 `eta-plugin-divination`（插件标识：`divination`）是专为 **Eta**（兼容 Agent Plugin Spec `1.0.0`、Claude Code / Cursor 插件规范）构建的独立排盘与命理自动化插件。
 
-> **DSH 分支说明（2026-12-25）**：在原有六爻、紫微、大六壬之上新增 `bazi_chart` 八字工具、`bazi` 历史类型与 `bazi-reading` 技能；兼容 Eta 与 DeepSeek Harness（DSH）。DSH 的安装、默认参数、验收与回滚见工作区根目录的部署说明（不随本仓库分发）；本文件其余部分保留上游 Eta 文档。
+> **DSH 分支说明（2026-12-25；2026-12-27 全量知识库 0.3.0）**：在原有六爻、紫微、大六壬之上新增 `bazi_chart` 八字工具、`bazi` 历史类型与 `bazi-reading` 技能，并内置三书库 `knowledge/` 与 `knowledge_search` / `knowledge_read` 工具；兼容 Eta 与 DeepSeek Harness（DSH）。DSH 的安装、默认参数、验收与回滚见工作区根目录的部署说明（不随本仓库分发）；本文件其余部分保留上游 Eta 文档。
 
 本插件将传统历法与术数中最易产生大模型心算幻觉的环节——**真太阳时校正（均时差 Equation of Time + 地理经度时差 + 早晚子时切分）、精确节气四柱、京房纳甲六十四卦装卦（世应/六亲/六神/伏神/旬空/月破/暗动/进退神/回头生克）以及紫微斗数十二宫安星与本命/大限/流年/流月/流日/流时四化叠宫**——全部交由纯本地确定性引擎计算，离线可运行，所有生辰与历史卦例仅保存在本机 `${PLUGIN_DATA}`。
 
@@ -98,7 +98,7 @@ ln -s /path/to/eta-plugin-divination ~/.eta/plugins/divination
 
 ## 三、MCP 工具一览与日常对话示例
 
-插件注册了 6 个确定性 MCP 工具（在 DSH 会话中为 `mcp__divination__*`；在 Eta 会话中前缀自动折叠为 `divination`）：
+插件注册了 8 个 MCP 工具（在 DSH 会话中为 `mcp__divination__*`；在 Eta 会话中前缀自动折叠为 `divination`）：
 
 1. `liuyao_cast`：六爻起卦与京房纳甲排盘（支持 `coin_random` / `manual_lines` / `numbers` / `datetime` 4 种模式）。
 2. `ziwei_chart`：紫微斗数本命与大限/流年/流月/流日/流时排盘及三方四正、四化引动聚焦提取。
@@ -106,6 +106,8 @@ ln -s /path/to/eta-plugin-divination ~/.eta/plugins/divination
 4. `bazi_chart`（新增）：四柱八字、藏干十神、五行/旺衰参考、调候速查、大运/起运/交运/流年流月、胎元命宫身宫与《滴天髓》原典命中（`plainTextBoard` + JSON）。
 5. `divination_profiles`：多人物生辰档案原子管理（`list` / `upsert` / `get` / `delete`，保存在 `${PLUGIN_DATA}/profiles.json`）。
 6. `divination_history`：历史起卦、推运、六壬课例与八字命盘记录检索及事后应验反馈回写（`list` / `get` / `record_feedback`，兼容 `liuyao` / `ziwei` / `daliuren` / `bazi`，保存在 `${PLUGIN_DATA}/history.jsonl`）。
+7. `knowledge_search`（新增）：在内置三书库知识库 `knowledge/` 中检索（关键词或正则），返回文件、PDF 页、行号与上下文；支持按 `daliuren` / `ziwei` / `bazi` 或书名过滤。
+8. `knowledge_read`（新增）：按 `knowledge_search` 返回的文件与页码读取原文，或直接读取某篇校读笔记。
 
 ### 日常对话提问示例
 
@@ -121,6 +123,8 @@ ln -s /path/to/eta-plugin-divination ~/.eta/plugins/divination
   > 「帮我把伴侣的生辰存为档案 `partner`：公历 1996-11-03 09:20，女，出生地成都（东经 104.1），然后排一下她今年的流年事业运。」
 - **历史卦例复盘反馈**：
   > 「上周测客户续约那一卦应验了，今天下午已经顺利签完合同，帮我记录一下应验反馈。」
+- **查书/查课例**：
+  > 「在知识库里查一下《六壬粹言》讲『三传递生』的原文，再找《紫微斗数精成》里紫府同宫的成立条件。」
 
 ---
 
@@ -188,9 +192,13 @@ bun run build
 
 > 项目已改用 `esbuild` 打包（`src/server.ts` → `dist/server.mjs`，Node 20 目标）；如本机有 Bun，也可继续用 `bun test` 跑单元测试。
 
-### 扩展知识库（可选，不随仓库分发）
+### 内置三书库知识库（`knowledge/`，随仓库分发）
 
-本地若存在工作区根目录 `knowledge/`（自备扫描书 OCR、全文与校读笔记），各技能会优先引用其中的校勘成果；该目录体积大且涉及原书版权，**不随本仓库推送**。没有该目录时，工具输出与各技能 `references/classics.md` 仍可独立使用；校勘红线与检索方式见各技能 `references/library.md`。
+本仓库自带 `knowledge/`：三书库 **254 件 / 约 5.9 GB 藏书**的全文/OCR（合计 39,051 页 PDF；其中 OCR 约 36,306 页，另有文本层抽取与 13 件 Word 文本），加 11 篇校读笔记与 254 行总目录。任何人 clone 本仓库后，都可通过 MCP 工具 **`knowledge_search`** / **`knowledge_read`** 调用，无需本机安装 Python 或原始 PDF。
+
+- 总入口：`knowledge/README.md`；总目录：`knowledge/catalog.md`；分系统校读索引：`knowledge/curated/{daliuren,ziwei,bazi}/README.md`。
+- **OCR 质量**：现代横排书可读；繁体竖排、古刻本、手稿的 raw OCR 错字/串行较多，**只作检索线索，逐字引用前回看原书页或校读笔记**。详见 `knowledge/README.md`。
+- **来源与版权**：`knowledge/` 的 OCR/全文来自研究者自备藏书，原书版权归原作者/出版社所有，仅供研习与检索；若权利人提出异议，请联系删除。插件代码（MIT）与书籍内容版权分开。
 
 ### 数据持久化目录说明
 

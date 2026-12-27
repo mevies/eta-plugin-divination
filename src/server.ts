@@ -10,6 +10,7 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
 import { loadPluginConfig } from "./config";
+import { readKnowledge, searchKnowledge } from "./knowledge";
 import { castBaziChart } from "./engines/bazi";
 import { castDaliurenChart } from "./engines/daliuren";
 import { castLiuyaoChart } from "./engines/liuyao";
@@ -153,6 +154,21 @@ const DivinationHistoryArgsSchema = z.object({
   includePayload: z.boolean().default(false),
   feedback: z.string().optional(),
   outcome: z.enum(["accurate", "partial", "inaccurate", "pending"]).optional(),
+});
+
+const KnowledgeSearchArgsSchema = z.object({
+  query: z.string().min(1, "query 不能为空"),
+  system: z.enum(["all", "daliuren", "ziwei", "bazi"]).default("all"),
+  book: z.string().optional(),
+  limit: z.number().int().min(1).max(20).default(8),
+  context: z.number().int().min(20).max(600).default(140),
+  regex: z.boolean().default(false),
+});
+
+const KnowledgeReadArgsSchema = z.object({
+  file: z.string().min(1, "file 不能为空"),
+  page: z.number().int().min(1).optional(),
+  maxChars: z.number().int().min(200).max(20000).default(6000),
 });
 
 export const DIVINATION_TOOLS: readonly Tool[] = [
@@ -450,6 +466,39 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
         outcome: { type: "string", enum: ["accurate", "partial", "inaccurate", "pending"] },
       },
       required: ["action"],
+    },
+  },
+  {
+    name: "knowledge_search",
+    title: "三书库知识库全文检索",
+    description:
+      "在随插件分发的三书库知识库（knowledge/，含大六壬、紫微斗数、四柱八字 254 件书的 OCR/全文与校读笔记）中按关键词或正则检索。返回文件、PDF 页、行号与上下文片段；用于引用原书原文、查找课例/格局/命例。OCR 为原始识别，逐字引用前用 knowledge_read 查看上下文或回看校读笔记。",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "检索关键词；regex=true 时为 JavaScript 正则" },
+        system: { type: "string", enum: ["all", "daliuren", "ziwei", "bazi"], default: "all" },
+        book: { type: "string", description: "可选书名/文件名过滤（子串匹配）" },
+        limit: { type: "integer", minimum: 1, maximum: 20, default: 8 },
+        context: { type: "integer", minimum: 20, maximum: 600, default: 140, description: "命中前后保留的上下文字符数" },
+        regex: { type: "boolean", default: false },
+      },
+      required: ["query"],
+    },
+  },
+  {
+    name: "knowledge_read",
+    title: "读取知识库页面或笔记",
+    description:
+      "读取 knowledge/ 下某个文件的内容。传 page 时只返回该 PDF 页的 OCR/原文（页标记 === PDF p.N ===）；不传则返回文件开头，最多 maxChars 字符。file 必须是 knowledge/ 下相对路径（如 extracted/bazi/xxx.txt 或 curated/daliuren/rngui_core.md）。",
+    inputSchema: {
+      type: "object",
+      properties: {
+        file: { type: "string", description: "knowledge/ 下相对路径，如 extracted/daliuren/xxx.txt" },
+        page: { type: "integer", minimum: 1, description: "可选 PDF 页码（与 knowledge_search 返回的 page 对应）" },
+        maxChars: { type: "integer", minimum: 200, maximum: 20000, default: 6000 },
+      },
+      required: ["file"],
     },
   },
 ];
@@ -899,13 +948,23 @@ export async function dispatchDivinationToolCall(
       }
       break;
     }
+
+    case "knowledge_search": {
+      const args = KnowledgeSearchArgsSchema.parse(rawArgs ?? {});
+      return jsonResult(searchKnowledge(args, cfg.pluginRoot));
+    }
+
+    case "knowledge_read": {
+      const args = KnowledgeReadArgsSchema.parse(rawArgs ?? {});
+      return jsonResult(readKnowledge(args, cfg.pluginRoot));
+    }
   }
 
   throw new Error(`Unknown tool: "${toolName}"`);
 }
 
 /**
- * Create a configured MCP server instance registering the 6 divination tools.
+ * Create a configured MCP server instance registering the 8 MCP tools.
  */
 export function createDivinationMcpServer(
   envOverride?: Record<string, string | undefined>,
@@ -913,7 +972,7 @@ export function createDivinationMcpServer(
   const server = new Server(
     {
       name: "divination",
-      version: "0.2.0",
+      version: "0.3.0",
     },
     {
       capabilities: {

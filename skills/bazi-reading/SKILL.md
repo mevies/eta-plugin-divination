@@ -176,9 +176,9 @@ mcp__divination__bazi_chart({
 
 ---
 
-## 六、扩展知识库（2026-12-27 补全；本地可选语料）
+## 六、扩展知识库（2026-12-27 全量补全；随插件分发）
 
-若工作区根目录存在 `knowledge/`（可选本地语料，不随本仓库分发）：**先读 `references/library.md`**，再读 `knowledge/curated/bazi/` 的 `ditiansui_chanwei_notes.md`、`ziping_zhenquan_notes.md`、`qiongtong_baojian_verification.md`。本地语料含 11 部核心书 OCR（《滴天髓阐微》《子平真诠评注》《穷通宝鉴》上下、《三命通会》三册、《渊海子平》《神锋通考》《命理约言》等），全文在 `knowledge/extracted/bazi/`；没有该目录时，以工具输出与 `references/classics.md` 为准。
+插件仓库自带 `knowledge/`（全库 254 件：全文/OCR + 校读笔记）：**先读 `references/library.md`**，再用 MCP 工具 `knowledge_search` / `knowledge_read` 查 `knowledge/curated/bazi/` 的 `ditiansui_chanwei_notes.md`、`ziping_zhenquan_notes.md`、`qiongtong_baojian_verification.md` 与 `knowledge/extracted/bazi/` 全文。语料含 11 部核心书 + 25 件新扫描本（《滴天髓征义》《滴天髓补注》《命谱》《千里命稿》《五行精纪》《协纪辨方书》三册等）；若工具报找不到知识库，再以工具输出与 `references/classics.md` 为准。
 
 **校勘红线：**
 
@@ -187,4 +187,4 @@ mcp__divination__bazi_chart({
 3. `tiaoHou` 旧表只抽查了甲寅/戊辰/庚酉/癸酉四条，**全表 120 条未逐条点校**；继续按“速查参考”用，不宣称原文点校版。
 4. OCR 是 raw（有错字/页眉）；逐字引原文前回看原书页；不要把今译当原文；《造化玄钥》OCR 质量差，仅存目不引。
 
-检索（在工作区根目录）：`python scripts/kb_search.py --query "能知衰旺之真机" --system bazi`（输出文件、PDF 页、行号、片段）。
+检索：`knowledge_search({query:"能知衰旺之真机", system:"bazi"})`；按页读原文：`knowledge_read({file, page})`。本地开发也可在工作区根目录运行 `python scripts/kb_search.py --query "能知衰旺之真机" --system bazi`。**竖排/古本 OCR 质量有限，只作线索，勿把乱码当原文。**

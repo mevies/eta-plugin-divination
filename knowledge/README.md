@@ -1,0 +1,118 @@
+# 山医命相卜 · 三书库知识底座（2026-12-27 全量补全）
+
+本目录把三套藏书（`E:/BaiduNetdiskDownload/{大六壬书籍,紫微斗数书籍,四柱八字书籍}`）全部 OCR / 抽取、校读，变成**可检索、可回源、可校勘**的知识库；随 `eta-plugin-divination` 插件仓库分发，任何人 clone 仓库后可用 `knowledge_search` / `knowledge_read` 直接调用。
+
+## 1. 一眼看规模
+
+| 系统 | 藏书（catalog） | 已抽取 | 全文字符 | 说明 | 校读笔记 |
+|---|---:|---:|---:|---|---:|
+| 大六壬 | 125 件 / 2.27 GB | 125 件（15,785 PDF 页） | ≈813.8 万 | 新收 113 件：100 OCR + 5 文本层 + 8 Word | 4 篇 |
+| 紫微斗数 | 93 件 / 1.45 GB | 93 件（11,077 PDF 页） | ≈703.7 万 | 新收 61 件：55 OCR + 1 文本层 + 5 Word | 3 篇 |
+| 四柱八字 | 36 件 / 2.07 GB | 36 件（12,189 PDF 页） | ≈691.2 万 | 新收 25 件：25 OCR | 4 篇 |
+| **合计** | **254 件 / 5,936.5 MB** | **254 件（39,051 PDF 页）** | **≈2,208.6 万** | **OCR 191 件/36,306 页；文本层 46 件；Word/文本 17 件** | **11 个 md** |
+
+> **254/254 已抽取**，`catalog-only` 为 0。口径：PDF 页数来自源文件；OCR 191 件含原有 11 件 + 新 OCR 180 件（共 36,306 页）；46 件走 PDF 文本层（原有 40 + 新 6）；17 件为纯文本/Word 文本（原有 4 + 新 13）。
+>
+> **OCR 质量必须分层看**：现代横排书（多数白话/图解/注释本）OCR 可读；**繁体竖排、古刻本、手稿、彩印本的 raw OCR 错字、串行、漏字较多，只作检索线索**。逐字引用前回看原书影印页或 `curated/` 校读笔记；详见 `NOTICE.md` 与各系统 README。**OCR 不能替代原书，也不代表已经逐字点校。**
+
+## 2. 目录结构
+
+```text
+knowledge/
+  README.md                 ← 本文件：总说明、引用纪律、检索、质量分层
+  NOTICE.md                 ← 来源、版权与 OCR 质量说明
+  catalog.md / catalog.json ← 254 件书的总目录（系统/类别/书名/格式/页数/状态/抽取文件）
+  curated/                  ← 经校读的笔记（优先读这里）
+    daliuren/  README.md · rngui_core.md · cuiyan_jiuzongmen_bianfei.md · bifafu_100.md
+    ziwei/     README.md · geju_conditions_and_critique.md · ziyun_xingqing_index.md
+    bazi/      README.md · ditiansui_chanwei_notes.md · ziping_zhenquan_notes.md · qiongtong_baojian_verification.md
+  extracted/                ← 全文/OCR（按系统；PDF 页标记 `=== PDF p.N ===`）
+    daliuren/  ... 125 txt
+    ziwei/     ... 93 txt
+    bazi/      ... 36 txt
+```
+
+- **查书优先用 MCP 工具**：`knowledge_search`（关键词/正则，返回文件、PDF 页、行号、片段）与 `knowledge_read`（按文件+页码读原文/读笔记）。
+- **本地开发**：`scripts/kb_search.py`、`kb_page.py` 仍可查本目录；`divination/` 是插件仓库；`knowledge/` 通过目录联接挂在仓库 `divination/knowledge/`，GitHub 上则就是仓库根 `knowledge/`。
+
+## 3. 引用纪律：四级证据，不要混用
+
+| 级别 | 来源 | 怎么用 |
+|---|---|---|
+| **A. 工具确定性原句** | `bazi_chart.classicalNotes`、`ziwei_chart.focusSummary.classicalNotes/patterns[].classicalQuote`、`liuyao_cast` 卦爻辞/classicalNotes、`daliuren_cast` classicalNotes/patterns[].classicalQuote | 解盘/解课优先直接引用；必须带出处。 |
+| **B. 校读笔记** | `knowledge/curated/<system>/*.md`、`skills/<system>-reading/references/library.md` | 可直接引「原文块」；必须带书名+PDF 页；「白话/要义」只能作转述。 |
+| **C. 全文/OCR 语料** | `knowledge/extracted/<system>/*.txt` | 用来查上下文、案例、异说；**逐字引用前回查原书页**；OCR 本可能错字/页眉混入；竖排/古本只作线索。 |
+| **D. 目录/书目信息** | `catalog.md` / `catalog.json` | 证明“有这本书/该查哪本/源文件在哪”；不能当内容引用。 |
+
+**三条硬规则：**
+
+1. **不要把现代注家的观点标成古籍原文**：王亭之/紫云/大德山人/徐乐吾/方成竹/孙正治的现代论述，标明作者与书名。
+2. **不要把 OCR 的今译当古文**：`《滴天髓阐微》` 有原文/原注/任氏曰/今译四层；引原文只用「原文」层；现代白话译本（如《滴天髓征义》《渊海子平》白话全译）本身是今注今译。
+3. **旧版 `classics.md` 的“原句”若与本库冲突，以本库/原书为准**。本次已发现并纠正若干旧引文；详见各系统 README 与 `references/library.md`。
+
+## 4. 本次已发现并处理的校勘点
+
+- **大六壬**
+  - 「占断八门（先锋/值事/外事/内事/发端/移易/归计/变体）」**不是《壬归》原文**；本库《壬归》为郭子晟本、于公校译，卷目是开篇/易简例约/谋望/婚姻/农事/出行/三才，没有该段。已降级为“通行口诀（出处待考）”。
+  - 九宗门原文改用《六壬粹言》p.16–21；毕法 50 偶句全录并纠正「三传递克众人欺」→「三传**互克**众人欺」；旧版若干“毕法名句”非原赋。
+  - 默认配置（中气换将、甲戊庚牛羊、归家计克）与《六壬粹言·辨非十则》对照记录；行年、五行生墓、土墓等异说已列。
+  - 工具同步：`daliuren_cast.classicalNotes`、`patterns[].classicalSource` 与交互式盘面中的未核对旧引文统一后缀「（通行整理，非原文逐字）」；旧误归的“八门总纲”已替换为《壬归》校译释论 p.19“日课为主、辰课为彼”原句。引用带该后缀的句子时，不得写成「《大六壬指南》云」。
+- **紫微斗数**
+  - 格局要按条件成立（《紫微斗数精成》p.58–63）：紫府同宫须寅申坐命+左右魁钺+无煞；机月同梁须四星会齐；羊陀夹忌须夹化忌且限年引动。
+  - 王亭之对「紫府同宫不一定福厚」「日月并明过份牵强」「杀破狼三曜性格不同」「机月同梁作吏人」的现代重估；旧版把格局古歌当无条件断语，需降级为“条件格/倾向”。
+- **四柱八字**
+  - 《滴天髓》「寒暖燥湿」原文纠错：旧「天道有寒暖，地道有燥湿，人道有动静」→「天道有寒暖，发育万物，人道行之，不可过也。地道有燥湿，生成品汇，人道得之，不可偏也。」（《滴天髓阐微》p.177/179；`bazi_chart` 已同步）
+  - 取用四法 → **五法**（扶抑、病药、调候、专旺、通关）；补《子平真诠》成败救应、相神；补《滴天髓阐微》衰旺/中和/月令/生时/源流/通关等任注原文。
+  - 《穷通宝鉴》调候表**抽查四条**一致；全表 120 条仍未逐条点校，继续标“速查参考”。
+
+## 5. 怎么检索
+
+**推荐（任何 clone 了插件仓库的人）**：
+
+```js
+knowledge_search({ query: "三传递生", system: "daliuren", limit: 8 })
+knowledge_search({ query: "紫府同宫", system: "ziwei", limit: 8 })
+knowledge_search({ query: "戊土生于三月", system: "bazi", limit: 8 })
+knowledge_read({ file: "extracted/bazi/ditiansui_chanwei_ocr.txt", page: 116 })
+```
+
+**本地脚本（工作区根目录）**：
+
+```powershell
+$env:PYTHONUTF8='1'
+$py = 'C:\Users\kasim\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe'
+$kb = 'E:\AI项目文件\山医命相卜\scripts\kb_search.py'
+
+& $py $kb --query "三传递生" --system daliuren --limit 6
+& $py $kb --query "紫府同宫" --system ziwei --limit 6
+& $py $kb --query "能知衰旺之真机" --system bazi --limit 6
+& $py $kb --query "用神专求月令" --book ziping_zhenquan_pingzhu
+```
+
+输出含：`[文件] p.页 L行号：…snippet…`。也可以直接打开 `extracted/...txt`（页面标记 `=== PDF p.N ===`）。
+
+## 6. 复现 / 维护脚本
+
+| 脚本 | 作用 |
+|---|---|
+| `scripts/kb_full_extract.py` | 全量 199 件待抽取任务：PDF 文本层自动判定 → 文本层抽取或 10 路并行 OCR；支持断点续跑（`--prepare` / `--run --workers N` / `--status`） |
+| `scripts/kb_render_ocr.py` | 单本扫描 PDF 渲染 + Windows OCR（zh-Hans-CN）；`--match 书名 --pages all` 可重做单本 |
+| `scripts/kb_doc_extract.mjs` | 旧版 `.doc/.docx` 文本抽取（word-extractor） |
+| `scripts/kb_extract_embedded.py` | 原有 55 篇中的文本层抽取（历史脚本） |
+| `scripts/kb_catalog.py` | 重建 `knowledge/catalog.json` / `catalog.md` |
+| `scripts/kb_validate_full.py` | 全量验收：254 件、页标记、缺失/页数不符/低覆盖清单 |
+| `scripts/kb_search.py` / `kb_page.py` | 本地全文检索/读页（无外部依赖） |
+| `scripts/ocr_pages.ps1` | Windows.Media.Ocr（zh-Hans-CN）封装 |
+| `scripts/keep_awake.ps1` | 长 OCR 期间阻止系统休眠 |
+
+**全量复跑**：`python scripts/kb_full_extract.py --prepare` → `--run --workers 10`；`node scripts/kb_doc_extract.mjs` 处理 Word；`python scripts/kb_catalog.py` 重建目录；`python scripts/kb_validate_full.py` 验收。**断点**在 `artifacts/knowledge-update/ocr_parts/`；`--force` 会清掉对应输出重做。
+
+## 7. 覆盖与质量分层（实话实说）
+
+- **覆盖**：254/254 件均已抽取；PDF 总 39,051 页，其中 OCR 36,306 页（191 件）、文本层 46 件、Word/文本 17 件。所有 254 件都能在目录中定位到源文件与抽取文件。
+- **质量 A：文本层/Word**：原有 40 件 + 新 6 件 PDF 文本层，内容来自出版/电子版可复制文本；13 件 Word（含《紫微斗数精成》Word 全本）为原文文本；质量最高，但仍可能有转换错字。
+- **质量 B：现代横排 OCR（可读）**：多数白话/图解/注释本（如《图解六壬大全》《大六壬指南》2013、《滴天髓征义》《协纪辨方书》《紫微斗数精成》网络版、紫云系列等）。可检索、可读，但仍须核对原书页。
+- **质量 C：繁体竖排/古本/手稿 raw OCR（仅线索）**：如《六壬粹言》古籍本、《大六壬集应钤》古本（60 卷）、《大六壬断案新编》、《六壬大全》古籍本、《紫微斗数全书》旧版、方外人手稿、紫微斗数秘仪抄本、紫云手稿、部分八字古籍影印。Windows OCR 对竖排和手写常串行/错字，**不能当逐字原文引用**；要用请回看影印页或改用同书的现代排印本/校读笔记。
+- **低覆盖文件**：见 `artifacts/knowledge-update/full_validate.json` 的 `low_coverage` / `near_empty_pages`；空白页、纯图页、彩图页可能没有文字。
+- **《造化玄钥》**：旧 OCR 仅 9 KB，已重做 51 页 OCR；仍属低质量 raw OCR，**只存目不引用**（具体以重做后文件为准）。
+- **知识边界**：本库是**个人研习用检索库**，不是学术点校本；OCR/旧摘录可能有误，重要结论以原书影印页/校读笔记为准。书目与版权说明见 `NOTICE.md`。

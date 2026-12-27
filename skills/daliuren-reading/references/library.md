@@ -1,17 +1,19 @@
-# 大六壬扩展知识库（2026-12-27 补全）· 使用说明
+# 大六壬扩展知识库（2026-12-27 全量补全）· 使用说明
 
-本技能除 `classics.md` 外，可选配套本地源书库：工作区根目录 `knowledge/`（不随本仓库分发）。若本地存在该目录，解课引用其中的校读笔记与全文时，视为**比旧 `classics.md` 更高优先级的原文依据**；若没有该目录，工具输出与 `classics.md` 仍可独立使用。
+本插件仓库自带 `knowledge/`：三书库 254 件书的 OCR/全文、校读笔记与总目录，随 GitHub 仓库一起分发。优先通过 MCP 工具 **`knowledge_search`**（关键词/正则检索，返回文件、PDF 页、行号、片段）和 **`knowledge_read`**（按文件+页码读原文）调用；本地开发也可在工作区根目录运行 `scripts/kb_search.py`。解课引用其中的校读笔记与全文时，视为**比旧 `classics.md` 更高优先级的原文依据**。
 
-## 1. 校读笔记（若本地有 `knowledge/curated/daliuren/`，优先读）
+> **质量提醒**：全量 OCR 同时包含现代横排书与古籍竖排/刻本；Windows OCR 对现代横排效果较好，对繁体竖排、手稿、古刻本会有较多错字和串行。检索到竖排/古本内容时，只能作线索，逐字引用前必须回看原书页或 `classics.md`/校读笔记；不要把乱码当原文。
+
+## 1. 校读笔记（`knowledge/curated/daliuren/`，优先读）
 
 | 文件 | 内容 |
 |---|---|
 | `rngui_core.md` | 郭子晟《壬归》真本核心：四课益气/脱气/损气/制气、用神内外与应期、三传递生递克/全财全鬼/朝日夹定、天将类神、八煞；PDF 页 = 于公《〈壬归〉校译释论》199 页本 |
 | `cuiyan_jiuzongmen_bianfei.md` | 《六壬粹言》九宗门原文（p.16–21）、**辨非十则**（p.10–11）、八门归属校勘 |
 | `bifafu_100.md` | 《毕法赋》全 50 偶句/百法原文（逐句编号、原书页） |
-| `README.md` | 本系统知识库总说明（含未抽取书目范围） |
+| `README.md` | 本系统知识库总说明与全部书目范围 |
 
-全文在 `knowledge/extracted/daliuren/`：`rngui_jiaoyi_shilun.txt`、`liuren_cuiyan.txt`、`daliuren_xinjing*.txt`、`daliuren_shuoyue.txt`、`renxue_suoji*.txt`、`renzhan_huixuan.txt`、`liuren_guanlu_shenshu.txt`、`yuzhao_jinying.txt`、`bifafu_yuanwen.txt`。
+全文在 `knowledge/extracted/daliuren/`：除原有的 12 篇外，新收《大六壬指南》《御定六壬直指》上下册、三本《图解六壬大全》、《六壬大全》《大六壬断案新编》《壬占汇选》《袖里乾坤》《壬归精校本》《六壬寻源编》《大六壬集应钤》等 113 件（共约 1.47 万页 OCR/抽取）；完整清单见 `knowledge/catalog.md`。
 
 ## 2. 三条必须知道的校勘
 
@@ -20,16 +22,16 @@
 3. **工具口径**：中气换将、甲戊庚牛羊、归家计克涉害 = 与《六壬粹言·辨非十则》相近的通行取法；遇到“土墓用辰还是戌”“行年按丙寅还是按旬首”“昼夜贵人按卯酉还是按日出”等分歧，先说明采用《六壬粹言》/当前工具配置，不混用。
 4. **`daliuren_cast.classicalNotes` 的来源标记**：来源带「（通行整理，非原文逐字）」的是旧版归纳，只能当课义/白话参考，不能作原句引用；来源为《壬归》校译释论或 `knowledge/curated/daliuren/` 原文块的，才可按原文引用。工具已将旧误归的“八门”改为《壬归》卷一日课/辰课主客原句。
 
-## 3. 检索（本地无外网）
+## 3. 检索
 
-在工作区根目录执行（`python` 未加入 PATH 时换成你的 Python 解释器路径）：
+优先用 MCP 工具（对话中直接让 Agent 调）：
 
-```powershell
-$env:PYTHONUTF8='1'
-python scripts/kb_search.py --query "三传递生" --system daliuren
+```js
+knowledge_search({ query: "三传递生", system: "daliuren", limit: 8 })
+knowledge_read({ file: "extracted/daliuren/liuren_cuiyan.txt", page: 20 })
 ```
 
-输出 `[文件] p.页码：…`；页码是 PDF 页（见文件头 source_pdf）。
+也保留本地脚本：在工作区根目录 `python scripts/kb_search.py --query "三传递生" --system daliuren`。输出 `[文件] p.页码：…`；页码是 PDF 页（见文件头 source_pdf）。
 
 ## 4. 在解课中的用法（推荐顺序）
 

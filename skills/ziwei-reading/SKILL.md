@@ -142,8 +142,9 @@ description: "专业紫微斗数本命与流运解盘规程（三合格局、四
 
 ---
 
-## 六、扩展知识库（2026-12-27 补全；本地可选语料）
+## 六、扩展知识库（2026-12-27 全量补全；随插件分发）
 
-- 若工作区根目录存在 `knowledge/`（可选本地语料，不随本仓库分发）：**先读本技能 `references/library.md`**，再看 `knowledge/curated/ziwei/` 的 `geju_conditions_and_critique.md`、`ziyun_xingqing_index.md`。没有该目录时，以工具输出与 `references/classics.md` 为准。
+- 插件仓库自带 `knowledge/`（全库 254 件：全文/OCR + 校读笔记）：**先读本技能 `references/library.md`**，再用 MCP 工具 `knowledge_search` / `knowledge_read` 查 `knowledge/curated/ziwei/` 的 `geju_conditions_and_critique.md`、`ziyun_xingqing_index.md` 与 `knowledge/extracted/ziwei/` 全文。若工具报找不到知识库，再以工具输出与 `references/classics.md` 为准。
 - **校勘红线**：旧版 `classics.md` 的赋文是教学摘要，不是《紫微斗数全书》逐字点校本；现代注家/紫云/王亭之的话不能标成古书原句。格局要按条件成立：紫府同宫须寅申坐命＋左右魁钺＋无煞；机月同梁须四星会齐；羊陀夹忌须夹化忌且限年引动（《紫微斗数精成》p.58–63）。王亭之指出「紫府同宫不一定福厚」「日月并明过份牵强」「杀破狼三曜性格不同」「机月同梁作吏人」是古代偏见——引用标王亭之，不标《全书》。
 - 新收全文：`ziwei_jingcheng.txt`、`zhongzhou_*`、`wangtingzhi_tan_doushu.txt`、`ziyun_xingqing_*.txt`（23 个）等 32 篇；检索：`python scripts/kb_search.py --query "关键词" --system ziwei`。
+- 全量后新增《紫微斗数全书》各版、陆斌兆/王亭之讲义、方外人飞星、紫云论事业/求财/姻缘/疾病等共 61 件；优先用 `knowledge_search({query,system:"ziwei"})`，本地脚本仍可用。**竖排/古本 OCR 质量有限，只作线索，勿把乱码当原文。**

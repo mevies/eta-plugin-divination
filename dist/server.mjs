@@ -2983,7 +2983,7 @@ var require_compile = __commonJS({
       const schOrFunc = root.refs[ref];
       if (schOrFunc)
         return schOrFunc;
-      let _sch = resolve3.call(this, root, ref);
+      let _sch = resolve4.call(this, root, ref);
       if (_sch === void 0) {
         const schema = (_a = root.localRefs) === null || _a === void 0 ? void 0 : _a[ref];
         const { schemaId } = this.opts;
@@ -3010,7 +3010,7 @@ var require_compile = __commonJS({
     function sameSchemaEnv(s1, s2) {
       return s1.schema === s2.schema && s1.root === s2.root && s1.baseId === s2.baseId;
     }
-    function resolve3(root, ref) {
+    function resolve4(root, ref) {
       let sch;
       while (typeof (sch = this.refs[ref]) == "string")
         ref = sch;
@@ -3874,7 +3874,7 @@ var require_fast_uri = __commonJS({
       }
       return uri;
     }
-    function resolve3(baseURI, relativeURI, options) {
+    function resolve4(baseURI, relativeURI, options) {
       const schemelessOptions = options ? Object.assign({ scheme: "null" }, options) : { scheme: "null" };
       const {
         parsed: baseParsed,
@@ -3910,50 +3910,50 @@ var require_fast_uri = __commonJS({
       schemelessOptions.skipEscape = true;
       return serialize(resolved, schemelessOptions);
     }
-    function resolveComponent(base, relative, options, skipNormalization) {
+    function resolveComponent(base, relative2, options, skipNormalization) {
       const target = {};
       if (!skipNormalization) {
         base = parse3(serialize(base, options), options);
-        relative = parse3(serialize(relative, options), options);
+        relative2 = parse3(serialize(relative2, options), options);
       }
       options = options || {};
-      if (!options.tolerant && relative.scheme) {
-        target.scheme = relative.scheme;
-        target.userinfo = relative.userinfo;
-        target.host = relative.host;
-        target.port = relative.port;
-        target.path = removeDotSegments(relative.path || "");
-        target.query = relative.query;
+      if (!options.tolerant && relative2.scheme) {
+        target.scheme = relative2.scheme;
+        target.userinfo = relative2.userinfo;
+        target.host = relative2.host;
+        target.port = relative2.port;
+        target.path = removeDotSegments(relative2.path || "");
+        target.query = relative2.query;
       } else {
-        if (relative.userinfo !== void 0 || relative.host !== void 0 || relative.port !== void 0) {
-          target.userinfo = relative.userinfo;
-          target.host = relative.host;
-          target.port = relative.port;
-          target.path = removeDotSegments(relative.path || "");
-          target.query = relative.query;
+        if (relative2.userinfo !== void 0 || relative2.host !== void 0 || relative2.port !== void 0) {
+          target.userinfo = relative2.userinfo;
+          target.host = relative2.host;
+          target.port = relative2.port;
+          target.path = removeDotSegments(relative2.path || "");
+          target.query = relative2.query;
         } else {
-          if (!relative.path) {
+          if (!relative2.path) {
             target.path = base.path;
-            if (relative.query !== void 0) {
-              target.query = relative.query;
+            if (relative2.query !== void 0) {
+              target.query = relative2.query;
             } else {
               target.query = base.query;
             }
           } else {
-            if (relative.path[0] === "/") {
-              target.path = removeDotSegments(relative.path);
+            if (relative2.path[0] === "/") {
+              target.path = removeDotSegments(relative2.path);
             } else {
               const baseHasAuthority = base.userinfo !== void 0 || base.host !== void 0 || base.port !== void 0;
               if (baseHasAuthority && !base.path) {
-                target.path = "/" + relative.path;
+                target.path = "/" + relative2.path;
               } else if (!base.path) {
-                target.path = relative.path;
+                target.path = relative2.path;
               } else {
-                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative.path;
+                target.path = base.path.slice(0, base.path.lastIndexOf("/") + 1) + relative2.path;
               }
               target.path = base.scheme === void 0 && !baseHasAuthority && target.path[0] !== "/" ? removeDotSegmentsRelative(target.path) : removeDotSegments(target.path);
             }
-            target.query = relative.query;
+            target.query = relative2.query;
           }
           target.userinfo = base.userinfo;
           target.host = base.host;
@@ -3961,7 +3961,7 @@ var require_fast_uri = __commonJS({
         }
         target.scheme = base.scheme;
       }
-      target.fragment = relative.fragment;
+      target.fragment = relative2.fragment;
       return target;
     }
     function equal(uriA, uriB, options) {
@@ -4265,7 +4265,7 @@ var require_fast_uri = __commonJS({
     var fastUri = {
       SCHEMES,
       normalize,
-      resolve: resolve3,
+      resolve: resolve4,
       resolveComponent,
       equal,
       serialize,
@@ -31588,8 +31588,8 @@ var require_i18next = __commonJS({
     var defer = () => {
       let res;
       let rej;
-      const promise = new Promise((resolve3, reject) => {
-        res = resolve3;
+      const promise = new Promise((resolve4, reject) => {
+        res = resolve4;
         rej = reject;
       });
       promise.resolve = res;
@@ -32929,9 +32929,9 @@ var require_i18next = __commonJS({
         let value;
         let clonedOptions;
         const handleHasOptions = (key, inheritedOptions) => {
-          const sep = this.nestingOptionsSeparator;
-          if (!key.includes(sep)) return key;
-          const c = key.split(new RegExp(`${regexEscape(sep)}[ ]*{`));
+          const sep2 = this.nestingOptionsSeparator;
+          if (!key.includes(sep2)) return key;
+          const c = key.split(new RegExp(`${regexEscape(sep2)}[ ]*{`));
           let optionsString = `{${c[1]}`;
           key = c[0];
           optionsString = this.interpolate(optionsString, clonedOptions);
@@ -32948,7 +32948,7 @@ var require_i18next = __commonJS({
             };
           } catch (e) {
             this.logger.warn(`failed parsing options string in nesting for key ${key}`, e);
-            return `${key}${sep}${optionsString}`;
+            return `${key}${sep2}${optionsString}`;
           }
           if (clonedOptions.defaultValue && clonedOptions.defaultValue.includes(this.prefix)) delete clonedOptions.defaultValue;
           return key;
@@ -39421,7 +39421,7 @@ var require_FunctionalPalace = __commonJS({
             }
             var locations = (0, natalStar_1.starLocations)(astrolabe.palaces);
             var keys = (0, targetMutagens_1.targets)(heavenlyStem);
-            var resolve3 = function(index, mutagen) {
+            var resolve4 = function(index, mutagen) {
               var star = keys[index];
               if (!star) {
                 throw new Error("mutagedPlaces cannot resolve star for ".concat(mutagen, "."));
@@ -39433,7 +39433,7 @@ var require_FunctionalPalace = __commonJS({
               palace.setAstrolabe(astrolabe);
               return palace;
             };
-            return [resolve3(0, "\u7984"), resolve3(1, "\u6743"), resolve3(2, "\u79D1"), resolve3(3, "\u5FCC")];
+            return [resolve4(0, "\u7984"), resolve4(1, "\u6743"), resolve4(2, "\u79D1"), resolve4(3, "\u5FCC")];
           };
           this.index = data.index;
           this.name = data.name;
@@ -41190,7 +41190,7 @@ var require_lib3 = __commonJS({
 
 // src/server.ts
 import { realpathSync } from "node:fs";
-import { resolve as resolve2 } from "node:path";
+import { resolve as resolve3 } from "node:path";
 import { pathToFileURL } from "node:url";
 
 // node_modules/.pnpm/zod@3.25.76/node_modules/zod/v3/external.js
@@ -51141,7 +51141,7 @@ var Protocol = class {
           return;
         }
         const pollInterval = task2.pollInterval ?? this._options?.defaultTaskPollInterval ?? 1e3;
-        await new Promise((resolve3) => setTimeout(resolve3, pollInterval));
+        await new Promise((resolve4) => setTimeout(resolve4, pollInterval));
         options?.signal?.throwIfAborted();
       }
     } catch (error2) {
@@ -51158,7 +51158,7 @@ var Protocol = class {
    */
   request(request, resultSchema, options) {
     const { relatedRequestId, resumptionToken, onresumptiontoken, task, relatedTask } = options ?? {};
-    return new Promise((resolve3, reject) => {
+    return new Promise((resolve4, reject) => {
       const earlyReject = (error2) => {
         reject(error2);
       };
@@ -51236,7 +51236,7 @@ var Protocol = class {
           if (!parseResult.success) {
             reject(parseResult.error);
           } else {
-            resolve3(parseResult.data);
+            resolve4(parseResult.data);
           }
         } catch (error2) {
           reject(error2);
@@ -51498,12 +51498,12 @@ var Protocol = class {
       }
     } catch {
     }
-    return new Promise((resolve3, reject) => {
+    return new Promise((resolve4, reject) => {
       if (signal.aborted) {
         reject(new McpError(ErrorCode.InvalidRequest, "Request cancelled"));
         return;
       }
-      const timeoutId = setTimeout(resolve3, interval);
+      const timeoutId = setTimeout(resolve4, interval);
       signal.addEventListener("abort", () => {
         clearTimeout(timeoutId);
         reject(new McpError(ErrorCode.InvalidRequest, "Request cancelled"));
@@ -52379,12 +52379,12 @@ var StdioServerTransport = class {
     this.onclose?.();
   }
   send(message) {
-    return new Promise((resolve3) => {
+    return new Promise((resolve4) => {
       const json = serializeMessage(message);
       if (this._stdout.write(json)) {
-        resolve3();
+        resolve4();
       } else {
-        this._stdout.once("drain", resolve3);
+        this._stdout.once("drain", resolve4);
       }
     });
   }
@@ -52462,6 +52462,175 @@ function loadPluginConfig(env = process.env) {
 function ensurePluginDataDir(config2 = loadPluginConfig()) {
   mkdirSync(config2.pluginDataDir, { recursive: true });
   return config2.pluginDataDir;
+}
+
+// src/knowledge.ts
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { dirname, isAbsolute, join as join2, relative, resolve as resolve2, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+function resolveKnowledgeDir(pluginRoot) {
+  const envDir = process.env.DIVINATION_KNOWLEDGE_DIR?.trim();
+  const moduleDir = dirname(fileURLToPath(import.meta.url));
+  const candidates = [
+    envDir,
+    // dist/server.mjs -> ../knowledge; src/knowledge.ts -> ../knowledge
+    join2(moduleDir, "..", "knowledge"),
+    join2(pluginRoot, "knowledge"),
+    join2(pluginRoot, "..", "knowledge"),
+    join2(process.cwd(), "knowledge"),
+    join2(process.cwd(), "..", "knowledge")
+  ].filter((x) => Boolean(x));
+  for (const cand of candidates) {
+    const dir = resolve2(cand);
+    if (existsSync(join2(dir, "extracted")) || existsSync(join2(dir, "curated")) || existsSync(join2(dir, "catalog.json"))) {
+      return dir;
+    }
+  }
+  return null;
+}
+function walkFiles(dir, exts, out = []) {
+  if (!existsSync(dir)) return out;
+  for (const name of readdirSync(dir)) {
+    if (name.startsWith(".")) continue;
+    const p = join2(dir, name);
+    const st = statSync(p);
+    if (st.isDirectory()) walkFiles(p, exts, out);
+    else if (exts.some((e) => name.toLowerCase().endsWith(e))) out.push(p);
+  }
+  return out;
+}
+function titleFor(text, fallback) {
+  const head = text.slice(0, 800);
+  const m = head.match(/^#\s+(.+)$/m);
+  return (m?.[1] ?? fallback).trim();
+}
+function systemFor(rel, text) {
+  const parts = rel.split("/");
+  const candidate = parts[0] === "curated" || parts[0] === "extracted" ? parts[1] : parts[0];
+  if (candidate === "daliuren" || candidate === "ziwei" || candidate === "bazi") return candidate;
+  const m = text.slice(0, 500).match(/^#\s*system:\s*(daliuren|ziwei|bazi)\b/m);
+  return m?.[1] ?? "general";
+}
+function collectFiles(knowledgeDir, system) {
+  const roots = ["curated", "extracted"].map((name) => join2(knowledgeDir, name)).filter((p) => existsSync(p));
+  const out = [];
+  for (const root of roots) {
+    for (const abs of walkFiles(root, [".txt", ".md"])) {
+      const rel = relative(knowledgeDir, abs).split(sep).join("/");
+      const first = rel.split("/")[0];
+      const sys = first === "curated" || first === "extracted" ? rel.split("/")[1] : "";
+      if (system !== "all" && sys !== system) continue;
+      out.push({ file: rel, abs });
+    }
+  }
+  return out;
+}
+function searchKnowledge(args, pluginRoot) {
+  const knowledgeDir = resolveKnowledgeDir(pluginRoot);
+  if (!knowledgeDir) {
+    throw new Error(
+      "\u672A\u627E\u5230\u77E5\u8BC6\u5E93\u76EE\u5F55\u3002\u8BF7\u786E\u8BA4\u63D2\u4EF6\u76EE\u5F55\u4E0B\u5B58\u5728 knowledge/\uFF08extracted\u3001curated \u6216 catalog.json\uFF09\uFF1B\u4E5F\u53EF\u7528 DIVINATION_KNOWLEDGE_DIR \u6307\u5411\u77E5\u8BC6\u5E93\u3002"
+    );
+  }
+  const system = args.system ?? "all";
+  const limit = Math.min(Math.max(args.limit ?? 8, 1), 20);
+  const context = Math.min(Math.max(args.context ?? 140, 20), 600);
+  let pat;
+  try {
+    pat = new RegExp(args.regex ? args.query : args.query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+  } catch (e) {
+    throw new Error(`query \u6B63\u5219\u65E0\u6548\uFF1A${e instanceof Error ? e.message : String(e)}`);
+  }
+  const book = args.book?.trim().toLowerCase();
+  const results = [];
+  for (const { file, abs } of collectFiles(knowledgeDir, system)) {
+    let text;
+    try {
+      text = readFileSync(abs, "utf8");
+    } catch {
+      continue;
+    }
+    const title = titleFor(text, file.split("/").pop() ?? file);
+    if (book && !file.toLowerCase().includes(book) && !title.toLowerCase().includes(book)) continue;
+    const lines = text.split(/\r?\n/);
+    let page = null;
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i] ?? "";
+      const pm = line.match(/^=== PDF p\.(\d+) ===$/);
+      if (pm) {
+        page = Number(pm[1]);
+        continue;
+      }
+      pat.lastIndex = 0;
+      const m = pat.exec(line);
+      if (!m) continue;
+      const start = Math.max(0, m.index - context);
+      const end = Math.min(line.length, m.index + m[0].length + context);
+      const snippet = (start > 0 ? "\u2026" : "") + line.slice(start, end).trim() + (end < line.length ? "\u2026" : "");
+      results.push({
+        system: systemFor(file, text),
+        file,
+        title,
+        page,
+        line: i + 1,
+        snippet
+      });
+      if (results.length >= limit) {
+        return { query: args.query, system, knowledgeDir, count: results.length, results };
+      }
+    }
+  }
+  return { query: args.query, system, knowledgeDir, count: results.length, results };
+}
+function readKnowledge(args, pluginRoot) {
+  const knowledgeDir = resolveKnowledgeDir(pluginRoot);
+  if (!knowledgeDir) {
+    throw new Error(
+      "\u672A\u627E\u5230\u77E5\u8BC6\u5E93\u76EE\u5F55\u3002\u8BF7\u786E\u8BA4\u63D2\u4EF6\u76EE\u5F55\u4E0B\u5B58\u5728 knowledge/\uFF08extracted\u3001curated \u6216 catalog.json\uFF09\uFF1B\u4E5F\u53EF\u7528 DIVINATION_KNOWLEDGE_DIR \u6307\u5411\u77E5\u8BC6\u5E93\u3002"
+    );
+  }
+  const rel = args.file.replace(/\\/g, "/").replace(/^\/+/, "");
+  if (rel.split("/").includes("..") || isAbsolute(rel)) {
+    throw new Error("file \u5FC5\u987B\u662F knowledge/ \u4E0B\u7684\u76F8\u5BF9\u8DEF\u5F84\uFF0C\u4E0D\u80FD\u5305\u542B .. \u6216\u7EDD\u5BF9\u8DEF\u5F84\u3002");
+  }
+  const abs = resolve2(knowledgeDir, rel);
+  const rootWithSep = knowledgeDir.endsWith(sep) ? knowledgeDir : knowledgeDir + sep;
+  if (abs !== knowledgeDir && !abs.startsWith(rootWithSep)) {
+    throw new Error("file \u5FC5\u987B\u662F knowledge/ \u4E0B\u7684\u76F8\u5BF9\u8DEF\u5F84\u3002");
+  }
+  let text;
+  try {
+    if (!statSync(abs).isFile()) throw new Error("not a file");
+    text = readFileSync(abs, "utf8");
+  } catch {
+    throw new Error(`\u672A\u627E\u5230\u77E5\u8BC6\u5E93\u6587\u4EF6\uFF1A${rel}`);
+  }
+  const maxChars = Math.min(Math.max(args.maxChars ?? 6e3, 200), 2e4);
+  const title = titleFor(text, rel.split("/").pop() ?? rel);
+  const system = systemFor(rel, text);
+  let page = null;
+  let body = text;
+  if (args.page !== void 0) {
+    const marker = `=== PDF p.${args.page} ===`;
+    const start = text.indexOf(marker);
+    if (start < 0) {
+      throw new Error(`\u6587\u4EF6 ${rel} \u4E2D\u672A\u627E\u5230\u9875\u6807\u8BB0 ${marker}\uFF08\u53EF\u80FD\u8BE5\u4E66\u4E0D\u662F\u9010\u9875 PDF/OCR\uFF0C\u6216\u9875\u7801\u4E0D\u5B58\u5728\uFF09\u3002`);
+    }
+    page = args.page;
+    const from = start + marker.length;
+    const next = text.indexOf("\n=== PDF p.", from);
+    body = text.slice(from, next < 0 ? void 0 : next).trim();
+  }
+  const truncated = body.length > maxChars;
+  return {
+    file: rel,
+    title,
+    system,
+    page,
+    chars: body.length,
+    truncated,
+    text: truncated ? body.slice(0, maxChars) : body
+  };
 }
 
 // src/engines/bazi.ts
@@ -59595,21 +59764,21 @@ function hashCode2(s) {
 import { randomBytes } from "node:crypto";
 import {
   closeSync,
-  existsSync,
+  existsSync as existsSync2,
   fsyncSync,
   mkdirSync as mkdirSync2,
   openSync,
-  readFileSync,
+  readFileSync as readFileSync2,
   renameSync,
   unlinkSync,
   writeSync
 } from "node:fs";
-import { dirname, join as join2 } from "node:path";
+import { dirname as dirname2, join as join3 } from "node:path";
 function writeTextFileAtomic(targetPath, content) {
-  const dir = dirname(targetPath);
+  const dir = dirname2(targetPath);
   mkdirSync2(dir, { recursive: true });
   const suffix = `${process.pid}.${Date.now()}.${randomBytes(4).toString("hex")}.tmp`;
-  const tempPath = join2(dir, `.${targetPath.split(/[\\/]/).pop() ?? "data"}.${suffix}`);
+  const tempPath = join3(dir, `.${targetPath.split(/[\\/]/).pop() ?? "data"}.${suffix}`);
   let fd;
   try {
     fd = openSync(tempPath, "w", 384);
@@ -59623,7 +59792,7 @@ function writeTextFileAtomic(targetPath, content) {
     } catch (err) {
       const code = err?.code;
       if (code === "EPERM" || code === "EACCES" || code === "EEXIST") {
-        if (existsSync(targetPath)) {
+        if (existsSync2(targetPath)) {
           unlinkSync(targetPath);
         }
         renameSync(tempPath, targetPath);
@@ -59638,7 +59807,7 @@ function writeTextFileAtomic(targetPath, content) {
       } catch {
       }
     }
-    if (existsSync(tempPath)) {
+    if (existsSync2(tempPath)) {
       try {
         unlinkSync(tempPath);
       } catch {
@@ -59647,17 +59816,17 @@ function writeTextFileAtomic(targetPath, content) {
   }
 }
 function readTextFileIfExists(targetPath) {
-  if (!existsSync(targetPath)) return void 0;
-  return readFileSync(targetPath, "utf8");
+  if (!existsSync2(targetPath)) return void 0;
+  return readFileSync2(targetPath, "utf8");
 }
 
 // src/store/history.ts
 import { randomBytes as randomBytes2 } from "node:crypto";
-import { join as join3 } from "node:path";
+import { join as join4 } from "node:path";
 var HISTORY_FILENAME = "history.jsonl";
 function resolveHistoryPath(options) {
   const dataDir = options?.dataDir ? ensurePluginDataDir({ pluginDataDir: options.dataDir }) : ensurePluginDataDir();
-  return join3(dataDir, HISTORY_FILENAME);
+  return join4(dataDir, HISTORY_FILENAME);
 }
 function generateHistoryRecordId(type, now = /* @__PURE__ */ new Date()) {
   const compactDate = now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
@@ -59786,14 +59955,14 @@ function recordHistoryFeedback(params, options) {
 }
 
 // src/store/profiles.ts
-import { join as join4 } from "node:path";
+import { join as join5 } from "node:path";
 var PROFILES_FILENAME = "profiles.json";
 var DATE_RE2 = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
 var TIME_RE2 = /^([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$/;
 var ID_RE = /^[A-Za-z0-9_.-]{1,64}$/;
 function resolveProfilesPath(options) {
   const dataDir = options?.dataDir ? ensurePluginDataDir({ pluginDataDir: options.dataDir }) : ensurePluginDataDir();
-  return join4(dataDir, PROFILES_FILENAME);
+  return join5(dataDir, PROFILES_FILENAME);
 }
 function loadProfilesPayload(filePath) {
   const raw = readTextFileIfExists(filePath);
@@ -60039,6 +60208,19 @@ var DivinationHistoryArgsSchema = external_exports.object({
   includePayload: external_exports.boolean().default(false),
   feedback: external_exports.string().optional(),
   outcome: external_exports.enum(["accurate", "partial", "inaccurate", "pending"]).optional()
+});
+var KnowledgeSearchArgsSchema = external_exports.object({
+  query: external_exports.string().min(1, "query \u4E0D\u80FD\u4E3A\u7A7A"),
+  system: external_exports.enum(["all", "daliuren", "ziwei", "bazi"]).default("all"),
+  book: external_exports.string().optional(),
+  limit: external_exports.number().int().min(1).max(20).default(8),
+  context: external_exports.number().int().min(20).max(600).default(140),
+  regex: external_exports.boolean().default(false)
+});
+var KnowledgeReadArgsSchema = external_exports.object({
+  file: external_exports.string().min(1, "file \u4E0D\u80FD\u4E3A\u7A7A"),
+  page: external_exports.number().int().min(1).optional(),
+  maxChars: external_exports.number().int().min(200).max(2e4).default(6e3)
 });
 var DIVINATION_TOOLS = [
   {
@@ -60330,6 +60512,37 @@ var DIVINATION_TOOLS = [
       },
       required: ["action"]
     }
+  },
+  {
+    name: "knowledge_search",
+    title: "\u4E09\u4E66\u5E93\u77E5\u8BC6\u5E93\u5168\u6587\u68C0\u7D22",
+    description: "\u5728\u968F\u63D2\u4EF6\u5206\u53D1\u7684\u4E09\u4E66\u5E93\u77E5\u8BC6\u5E93\uFF08knowledge/\uFF0C\u542B\u5927\u516D\u58EC\u3001\u7D2B\u5FAE\u6597\u6570\u3001\u56DB\u67F1\u516B\u5B57 254 \u4EF6\u4E66\u7684 OCR/\u5168\u6587\u4E0E\u6821\u8BFB\u7B14\u8BB0\uFF09\u4E2D\u6309\u5173\u952E\u8BCD\u6216\u6B63\u5219\u68C0\u7D22\u3002\u8FD4\u56DE\u6587\u4EF6\u3001PDF \u9875\u3001\u884C\u53F7\u4E0E\u4E0A\u4E0B\u6587\u7247\u6BB5\uFF1B\u7528\u4E8E\u5F15\u7528\u539F\u4E66\u539F\u6587\u3001\u67E5\u627E\u8BFE\u4F8B/\u683C\u5C40/\u547D\u4F8B\u3002OCR \u4E3A\u539F\u59CB\u8BC6\u522B\uFF0C\u9010\u5B57\u5F15\u7528\u524D\u7528 knowledge_read \u67E5\u770B\u4E0A\u4E0B\u6587\u6216\u56DE\u770B\u6821\u8BFB\u7B14\u8BB0\u3002",
+    inputSchema: {
+      type: "object",
+      properties: {
+        query: { type: "string", description: "\u68C0\u7D22\u5173\u952E\u8BCD\uFF1Bregex=true \u65F6\u4E3A JavaScript \u6B63\u5219" },
+        system: { type: "string", enum: ["all", "daliuren", "ziwei", "bazi"], default: "all" },
+        book: { type: "string", description: "\u53EF\u9009\u4E66\u540D/\u6587\u4EF6\u540D\u8FC7\u6EE4\uFF08\u5B50\u4E32\u5339\u914D\uFF09" },
+        limit: { type: "integer", minimum: 1, maximum: 20, default: 8 },
+        context: { type: "integer", minimum: 20, maximum: 600, default: 140, description: "\u547D\u4E2D\u524D\u540E\u4FDD\u7559\u7684\u4E0A\u4E0B\u6587\u5B57\u7B26\u6570" },
+        regex: { type: "boolean", default: false }
+      },
+      required: ["query"]
+    }
+  },
+  {
+    name: "knowledge_read",
+    title: "\u8BFB\u53D6\u77E5\u8BC6\u5E93\u9875\u9762\u6216\u7B14\u8BB0",
+    description: "\u8BFB\u53D6 knowledge/ \u4E0B\u67D0\u4E2A\u6587\u4EF6\u7684\u5185\u5BB9\u3002\u4F20 page \u65F6\u53EA\u8FD4\u56DE\u8BE5 PDF \u9875\u7684 OCR/\u539F\u6587\uFF08\u9875\u6807\u8BB0 === PDF p.N ===\uFF09\uFF1B\u4E0D\u4F20\u5219\u8FD4\u56DE\u6587\u4EF6\u5F00\u5934\uFF0C\u6700\u591A maxChars \u5B57\u7B26\u3002file \u5FC5\u987B\u662F knowledge/ \u4E0B\u76F8\u5BF9\u8DEF\u5F84\uFF08\u5982 extracted/bazi/xxx.txt \u6216 curated/daliuren/rngui_core.md\uFF09\u3002",
+    inputSchema: {
+      type: "object",
+      properties: {
+        file: { type: "string", description: "knowledge/ \u4E0B\u76F8\u5BF9\u8DEF\u5F84\uFF0C\u5982 extracted/daliuren/xxx.txt" },
+        page: { type: "integer", minimum: 1, description: "\u53EF\u9009 PDF \u9875\u7801\uFF08\u4E0E knowledge_search \u8FD4\u56DE\u7684 page \u5BF9\u5E94\uFF09" },
+        maxChars: { type: "integer", minimum: 200, maximum: 2e4, default: 6e3 }
+      },
+      required: ["file"]
+    }
   }
 ];
 function jsonResult(data) {
@@ -60364,7 +60577,7 @@ function errorResult(err) {
 function writeArtifactHtmlIfRequested(artifactHtmlPath, html) {
   const trimmed = artifactHtmlPath?.trim();
   if (!trimmed) return void 0;
-  const resolvedPath = resolve2(process.cwd(), trimmed);
+  const resolvedPath = resolve3(process.cwd(), trimmed);
   writeTextFileAtomic(resolvedPath, html);
   return resolvedPath;
 }
@@ -60722,6 +60935,14 @@ async function dispatchDivinationToolCall(toolName, rawArgs, cfg) {
       }
       break;
     }
+    case "knowledge_search": {
+      const args = KnowledgeSearchArgsSchema.parse(rawArgs ?? {});
+      return jsonResult(searchKnowledge(args, cfg.pluginRoot));
+    }
+    case "knowledge_read": {
+      const args = KnowledgeReadArgsSchema.parse(rawArgs ?? {});
+      return jsonResult(readKnowledge(args, cfg.pluginRoot));
+    }
   }
   throw new Error(`Unknown tool: "${toolName}"`);
 }
@@ -60729,7 +60950,7 @@ function createDivinationMcpServer(envOverride) {
   const server = new Server(
     {
       name: "divination",
-      version: "0.2.0"
+      version: "0.3.0"
     },
     {
       capabilities: {
@@ -60761,9 +60982,9 @@ async function startStdioServer() {
   await server.connect(transport);
 }
 function isEntryHrefMatch(metaUrl, argv1) {
-  if (metaUrl === pathToFileURL(resolve2(argv1)).href) return true;
+  if (metaUrl === pathToFileURL(resolve3(argv1)).href) return true;
   try {
-    return realpathSync(new URL(metaUrl)) === realpathSync(resolve2(argv1));
+    return realpathSync(new URL(metaUrl)) === realpathSync(resolve3(argv1));
   } catch {
     return false;
   }

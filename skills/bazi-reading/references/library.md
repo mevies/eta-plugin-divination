@@ -1,6 +1,8 @@
-# 四柱八字扩展知识库（2026-12-27 补全）· 使用说明
+# 四柱八字扩展知识库（2026-12-27 全量补全）· 使用说明
 
-可选配套本地源书库：工作区根目录 `knowledge/`（不随本仓库分发）。本技能除 `classics.md` 外，补充 11 部 OCR 核心典籍与 3 篇校读笔记；若本地没有 `knowledge/`，工具输出与 `classics.md` 仍可独立使用。
+本插件仓库自带 `knowledge/`（随 GitHub 仓库分发），用 MCP 工具 **`knowledge_search`** / **`knowledge_read`** 调用；本地开发也可用工作区根目录的 `scripts/kb_search.py`。本技能除 `classics.md` 外，补充 36 件书（11 部核心 OCR + 25 件新扫描本）与 3 篇校读笔记。
+
+> **质量提醒**：全量 OCR 同时包含现代横排书与古籍竖排/刻本；Windows OCR 对现代横排书效果较好，对繁体竖排、手稿、古刻本会有较多错字和串行。检索到竖排/古本内容时只能作线索，逐字引用前回看原书页或校读笔记；《造化玄钥》已重做 OCR，但仍须以影印页为准。
 
 ## 1. 必读校读笔记（`knowledge/curated/bazi/`）
 
@@ -9,9 +11,9 @@
 | `ditiansui_chanwei_notes.md` | 《滴天髓阐微》任注：月令、生时、衰旺、中和、源流、通关、寒暖燥湿、隐显、众寡（含“得时失令是死法”“通根比干多重要”“旺极不可损”） |
 | `ziping_zhenquan_notes.md` | 《子平真诠评注》徐评：用神专求月令、取用五法（补病药）、成败救应、相神紧要 |
 | `qiongtong_baojian_verification.md` | 《穷通宝鉴》调候表抽查（甲寅/戊辰/庚酉/癸酉）原文对照；全表 120 条未逐条点校 |
-| `README.md` | 本系统知识库总说明、未抽取书目 |
+| `README.md` | 本系统知识库总说明与全部书目 |
 
-OCR 全文：`knowledge/extracted/bazi/`（`ditiansui_chanwei_ocr.txt`、`ziping_zhenquan_pingzhu_ocr.txt`、`qiongtong_baojian_shang/xia_ocr.txt`、`sanming_tonghui_shang/zhong/xia_ocr.txt`、`yuanhai_ziping_ocr.txt`、`shenfeng_tongkao_ocr.txt`、`mingli_yueyan_ocr.txt`、`zaohua_xuanyao_ocr.txt`[质量差，仅存目]）。
+OCR 全文：`knowledge/extracted/bazi/`（原有 `ditiansui_chanwei_ocr.txt`、`ziping_zhenquan_pingzhu_ocr.txt`、`qiongtong_baojian_shang/xia_ocr.txt`、`sanming_tonghui_shang/zhong/xia_ocr.txt`、`yuanhai_ziping_ocr.txt`、`shenfeng_tongkao_ocr.txt`、`mingli_yueyan_ocr.txt`、`zaohua_xuanyao_ocr.txt`；新收《滴天髓征义》《滴天髓补注》《命谱》《千里命稿》《五行精纪》《协纪辨方书》三册、《玉照定真经》《兰台妙选评注》《渊海子平》多版本、邵伟华《四柱预测学》等 25 件）。
 
 ## 2. 本次校勘（引用前必看）
 
@@ -21,7 +23,7 @@ OCR 全文：`knowledge/extracted/bazi/`（`ditiansui_chanwei_ocr.txt`、`ziping
 2. **取用五法**：扶抑、**病药**、调候、专旺、通关（《子平真诠评注》徐评 p.110）；旧版漏了病药，已补。
 3. **《穷通宝鉴》速查表**：仍为“旧库整理表”，抽查 4 条方向相符；**不要宣称全表已点校**。`bazi_chart.tiaoHou` 只给方向，必须回查原书/《qiongtong_baojian_verification.md》。
 4. **《命理约言》看用神法**偏重“扶抑”一路，与《子平真诠》“专求月令”表述不同；这是流派差异，引用时标作者，不混为一谈。
-5. **OCR 是 raw**：有错字、页眉页脚混入；逐字引用前回看原书影印页。不要把白话今译当原文。
+5. **OCR 是 raw**：有错字、页眉页脚混入；竖排/古本尤其明显；逐字引用前回看原书影印页。不要把白话今译当原文。
 
 ## 3. 解盘用法（接旧七步法）
 
@@ -32,11 +34,13 @@ OCR 全文：`knowledge/extracted/bazi/`（`ditiansui_chanwei_ocr.txt`、`ziping
 
 ## 4. 检索
 
-在工作区根目录执行（`python` 未加入 PATH 时换成你的 Python 解释器路径）：
+优先用 MCP 工具：
 
-```powershell
-$env:PYTHONUTF8='1'
-python scripts/kb_search.py --query "能知衰旺之真机" --system bazi
+```js
+knowledge_search({ query: "能知衰旺之真机", system: "bazi", limit: 8 })
+knowledge_read({ file: "extracted/bazi/ditiansui_chanwei_ocr.txt", page: 116 })
 ```
+
+本地脚本：`python scripts/kb_search.py --query "能知衰旺之真机" --system bazi`（工作区根目录）。
 
 常用：`衰旺`、`通根`、`中和`、`源流`、`通关`、`寒暖`、`燥湿`、`月令`、`生时`、`相神`、`成败救应`、`病药`、`扶抑`、`专旺`、`调候`、`论行运`、`戊土生于三月`、`八月庚金`。

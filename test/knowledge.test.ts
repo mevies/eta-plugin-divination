@@ -1,0 +1,56 @@
+import { describe, expect, test } from "bun:test";
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { readKnowledge, searchKnowledge } from "../src/knowledge";
+
+const ROOT = resolve(import.meta.dir, "..");
+const KB = join(ROOT, "knowledge");
+
+describe("bundled three-library knowledge corpus", () => {
+  test("all 254 catalog entries are extracted and present in the repo", () => {
+    const catalogPath = join(KB, "catalog.json");
+    expect(existsSync(catalogPath)).toBe(true);
+    const catalog = JSON.parse(readFileSync(catalogPath, "utf8")) as {
+      system: string;
+      status: string;
+      extracted_file: string;
+      pages?: number;
+    }[];
+    expect(catalog.length).toBe(254);
+    expect(catalog.filter((r) => r.status === "catalog-only").length).toBe(0);
+    for (const row of catalog) {
+      expect(row.extracted_file.length).toBeGreaterThan(0);
+      expect(existsSync(join(KB, row.extracted_file))).toBe(true);
+    }
+  });
+
+  test("knowledge_search finds a BaZi passage and knowledge_read returns that page", () => {
+    const found = searchKnowledge(
+      { query: "能知衰旺之真机", system: "bazi", book: "ditiansui_chanwei", limit: 20 },
+      ROOT,
+    );
+    expect(found.count).toBeGreaterThan(0);
+    const pageHit = found.results.find((r) => r.page != null);
+    expect(pageHit).toBeDefined();
+    const page = readKnowledge({ file: pageHit!.file, page: pageHit!.page!, maxChars: 4000 }, ROOT);
+    expect(page.page).toBe(pageHit!.page);
+    expect(page.text).toContain("能知衰旺之真机");
+  });
+
+  test("knowledge_read supports curated notes and rejects path traversal", () => {
+    const note = readKnowledge({ file: "curated/daliuren/rngui_core.md" }, ROOT);
+    expect(note.text.length).toBeGreaterThan(100);
+    expect(note.system).toBe("daliuren");
+    expect(() => readKnowledge({ file: "../package.json" }, ROOT)).toThrow();
+    expect(() => readKnowledge({ file: "/etc/passwd" }, ROOT)).toThrow();
+  });
+
+  test("knowledge_search supports regex and title/book filters", () => {
+    const found = searchKnowledge(
+      { query: "三传递生|三传互克", system: "daliuren", book: "毕法", regex: true, limit: 5 },
+      ROOT,
+    );
+    expect(found.count).toBeGreaterThan(0);
+    expect(found.results.every((r) => r.system === "daliuren")).toBe(true);
+  });
+});

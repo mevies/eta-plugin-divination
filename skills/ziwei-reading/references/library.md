@@ -1,6 +1,8 @@
-# 紫微斗数扩展知识库（2026-12-27 补全）· 使用说明
+# 紫微斗数扩展知识库（2026-12-27 全量补全）· 使用说明
 
-可选配套本地源书库：工作区根目录 `knowledge/`（不随本仓库分发）。本技能除 `classics.md` 外，补充：
+本插件仓库自带 `knowledge/`（随 GitHub 仓库分发），用 MCP 工具 **`knowledge_search`** / **`knowledge_read`** 调用；本地开发也可用工作区根目录的 `scripts/kb_search.py`。本技能除 `classics.md` 外，补充：
+
+> **质量提醒**：全量 OCR 同时包含现代横排书与古籍竖排/刻本；Windows OCR 对现代横排书效果较好，对繁体竖排、手稿、古刻本会有较多错字和串行。检索到竖排/古本内容时只能作线索，逐字引用前回看原书页或校读笔记。
 
 ## 1. 必读校读笔记（`knowledge/curated/ziwei/`）
 
@@ -10,7 +12,7 @@
 | `ziyun_xingqing_index.md` | 23 个紫云星情文件主题索引（十四主星 + 昌曲/魁钺/辅弼/禄存/羊陀/火铃/空劫/四化等） |
 | `README.md` | 本系统知识库总说明、校勘与覆盖 |
 
-全文在 `knowledge/extracted/ziwei/`：`ziwei_jingcheng.txt`（603 页）、`zhongzhou_chuji_jiangyi.txt`、`zhongzhou_shenzao_shang/xia.txt`、`wangtingzhi_tan_doushu.txt`、`ziyun_xingqing_*.txt`（23 个）、`ziyun_jiben_changshi.txt`、`ziyun_jichu_jiangyi.txt` 等 32 篇。
+全文在 `knowledge/extracted/ziwei/`：除原有 32 篇外，新收《紫微斗数全书》多个版本、陆斌兆/王亭之《紫微斗数讲义》补注与《安星法及推断实例》、《紫微初阶/进阶》、方外人飞星系列、紫云论事业/求财/姻缘/疾病等、梁若瑜《飞星紫微斗数四化专论》等 61 件（共约 9,800 页 OCR/抽取）；完整清单见 `knowledge/catalog.md`。
 
 ## 2. 三条必须知道的校正
 
@@ -20,12 +22,14 @@
 
 ## 3. 检索
 
-在工作区根目录执行（`python` 未加入 PATH 时换成你的 Python 解释器路径）：
+优先用 MCP 工具：
 
-```powershell
-$env:PYTHONUTF8='1'
-python scripts/kb_search.py --query "紫府同宫" --system ziwei
+```js
+knowledge_search({ query: "紫府同宫", system: "ziwei", limit: 8 })
+knowledge_read({ file: "extracted/ziwei/ziwei_jingcheng.txt", page: 58 })
 ```
+
+本地脚本：`python scripts/kb_search.py --query "紫府同宫" --system ziwei`（工作区根目录）。
 
 ## 4. 解盘时怎么用
 

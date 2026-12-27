@@ -120,9 +120,9 @@ description: "正统大六壬解课规程（《壬归》八门提纲、《大六
 
 ---
 
-## 六、扩展知识库（2026-12-27 补全；本地可选语料）
+## 六、扩展知识库（2026-12-27 全量补全；随插件分发）
 
-- 若工作区根目录存在 `knowledge/`（可选本地语料，不随本仓库分发）：**先读本技能 `references/library.md`**，再看 `knowledge/curated/daliuren/` 的 `rngui_core.md`、`cuiyan_jiuzongmen_bianfei.md`、`bifafu_100.md`。没有该目录时，以工具输出与 `references/classics.md` 为准。
+- 插件仓库自带 `knowledge/`（全库 254 件：全文/OCR + 校读笔记）：**先读本技能 `references/library.md`**，再用 MCP 工具 `knowledge_search` / `knowledge_read` 查 `knowledge/curated/daliuren/` 的 `rngui_core.md`、`cuiyan_jiuzongmen_bianfei.md`、`bifafu_100.md` 与 `knowledge/extracted/daliuren/` 全文。若工具报找不到知识库，再以工具输出与 `references/classics.md` 为准。
 - **校勘红线**：旧版 `references/classics.md` 的「《壬归》八门」「九宗门原句」「毕法名句」多为意译/误归——八门不是《壬归》原文；九宗门以《六壬粹言》p.16–21 为准；毕法以 50 偶句原文为准（「三传互克」不是「递克」）。白话转译仍可参考旧版，但原文引用以新库为准。
 - **工具输出注意**：`daliuren_cast` 的 `classicalNotes` 与 `patterns[].classicalSource` 中，来源带「（通行整理，非原文逐字）」的是旧版归纳，不是原句；不要把它写成「《大六壬指南》云」。需要引原句时用 `knowledge/curated/daliuren/` 的原文块或 `classicalNotes` 中来源为《壬归》校译释论的条目。
-- 全文检索（在工作区根目录）：`python scripts/kb_search.py --query "关键词" --system daliuren`（输出文件、PDF 页、行号、片段）。OCR/内嵌文本均有页面标记；逐字引用前回看原书页。
+- 全文检索：`knowledge_search({query:"关键词", system:"daliuren"})`；按页读原文：`knowledge_read({file, page})`。本地开发也可在工作区根目录运行 `python scripts/kb_search.py --query "关键词" --system daliuren`（输出文件、PDF 页、行号、片段）。OCR/内嵌文本均有页面标记；逐字引用前回看原书页。**竖排/古本 OCR 质量有限，只作线索，勿把乱码当原文。**
