@@ -108,6 +108,7 @@ export function loadPluginConfig(
       env.DIVINATION_DALIUREN_YUEJIANG_MODE?.trim(),
       "zhongqi",
     ),
+    includeWidget: parseBooleanEnv(env.DIVINATION_INCLUDE_WIDGET, true),
   };
 }
 

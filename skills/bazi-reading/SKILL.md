@@ -1,18 +1,21 @@
 ---
 name: bazi-reading
-description: "专业四柱八字解命规程（《滴天髓》气势、《穷通宝鉴》调候、《子平真诠》格局，兼参《三命通会》《渊海子平》《神峰通考》）。当用户请求排八字、看一生格局与大运、流年运势、事业财运婚姻健康，或复盘旧命例时触发。在独立 DeepSeek Harness 中必须先调用 mcp__divination__bazi_chart 取得确定性四柱/藏干/十神/大运/流年，再按「先气候、后格局；先气势、后十神」的七步法解盘；不得自行心算排盘或编造古籍。"
+description: "专业四柱八字解命规程（《滴天髓》气势、《穷通宝鉴》调候、《子平真诠》格局，兼参《三命通会》《渊海子平》《神峰通考》）。当用户请求排八字、看一生格局与大运、流年运势、事业财运婚姻健康，或复盘旧命例时触发。强制先调用 divination 插件的 bazi_chart 获取确定性四柱/藏干/十神/大运/流年与原典，再按「先气候、后格局；先气势、后十神」七步法解盘，采用「先引原典、再译白话」风格，严禁心算排盘或编造古籍。"
 ---
 
 # 四柱八字解命规程（`bazi-reading`）
 
-本规程用于指导 Agent 依据 `divination` MCP 服务的 `bazi_chart` 确定性排盘结果，完成有依据链、有分寸、可落地的八字解读。
+本规程用于指导 Agent 依据 `divination` MCP 服务的 `bazi_chart` 确定性排盘结果，完成有依据链、有分寸、可落地的八字解读（兼容 **Eta** 与 **独立 DeepSeek Harness / DSH** 双宿主）。
 
-> **独立 DeepSeek Harness（dsh）适配说明（先读）**
+> **双宿主运行环境自适应说明（Eta & 独立 DSH，先读）**
 >
-> - 八字工具：`mcp__divination__bazi_chart`；档案：`mcp__divination__divination_profiles`；历史：`mcp__divination__divination_history`（`type: "bazi"`）。下文简写的 `bazi_chart` 均指带前缀的 dsh 工具。
-> - 独立 dsh **没有** `show_widget`、`show_html`、`visualize_read_me`、`publish_artifact`、`report`、`handoff`。八字盘面展示 `plainTextBoard`，需要留档时保存工具返回或另写 Markdown；不要调用上述不存在的工具。
-> - 默认参数由 dsh 的 MCP 配置注入：经度 `116.4`、真太阳时开启、早晚子时 `split`、大运顺逆按年干阴阳与性别、流年以**立春**为界。数据保存在 Eta 的 `${PLUGIN_DATA}`（DSH 为 `~/.dsh/data/divination`）。
-> - 旧的 `bazi-liuyao-consultation` 与旧命理库已于 2026-12-25 停用并备份；**唯一 Bazi 知识源是本技能 + `references/classics.md` + `bazi_chart` 输出**。
+> - **工具名自适应**：按当前会话实际注册的工具名调用 `bazi_chart`、`divination_profiles`、`divination_history`（`type: "bazi"`）、`knowledge_search`、`knowledge_read`（在不同宿主/运行时下可能显示为无前缀名、`divination__bazi_chart` 或 `mcp__divination__bazi_chart`）。
+> - **盘面渲染按当前可用工具分支**：
+>   1. **对话宿主提供 `show_html` 或 `show_widget`（如 Eta 桌面/Web 会话）且返回含 `widgetHtml`**：本会话首次使用时先静默调用一次 `visualize_read_me({ modules: ["interactive"] })`，再调用 `show_html`（或同签名的 `show_widget`）原样渲染 `result.widgetHtml`（`< 30KB` 四柱大运流月交互盘），严禁手改或截断 HTML。
+>   2. **当前会话无 `show_html` / `show_widget`（如独立 CLI DSH 或纯文本 IM 渠道）**：直接展示代码块包裹的 `plainTextBoard`（独立 DSH 可在 MCP `env` 中设 `DIVINATION_INCLUDE_WIDGET=false` 或传 `includeWidget: false` 省去 HTML 上下文），**切勿调用当前会话未注册的工具**。
+>   3. **定时自动化会话（工具列表含 `publish_artifact` / `report` / `handoff`，即 Eta Routines）**：传入基于当前工作目录解析的绝对路径 `artifactHtmlPath`（如 `path.resolve("chart-bazi/index.html")`），调用 `publish_artifact` 发布独立交互盘，再用 `report` 输出解读、`handoff` 留存交接笔记；独立 DSH 无上述工具时直接输出或保存 Markdown。
+> - **参数与数据隔离**：默认经度、真太阳时、早晚子时 `split` 由宿主 MCP 配置注入；流年以**立春**为界。档案与历史仅保存在本机 `${PLUGIN_DATA}`（Eta 默认为 `~/.eta/plugins/data/divination`，独立 DSH 通常为 `~/.dsh/data/divination`）。
+> - **知识源边界**：唯一八字知识源是 `bazi_chart` 确定性输出 + 本技能 + `references/classics.md` + `references/library.md`（配合 `knowledge_search` / `knowledge_read` 检索随插件分发的 `knowledge/`）。
 
 ---
 

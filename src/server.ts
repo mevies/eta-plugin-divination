@@ -15,6 +15,7 @@ import { castBaziChart } from "./engines/bazi";
 import { castDaliurenChart } from "./engines/daliuren";
 import { castLiuyaoChart } from "./engines/liuyao";
 import { buildZiweiChart } from "./engines/ziwei";
+import { renderBaziArtifactHtml, renderBaziWidgetHtml } from "./render/bazi-html";
 import { renderDaliurenArtifactHtml, renderDaliurenWidgetHtml } from "./render/daliuren-html";
 import { renderLiuyaoArtifactHtml, renderLiuyaoWidgetHtml } from "./render/liuyao-html";
 import {
@@ -56,6 +57,7 @@ const LiuyaoCastArgsSchema = z.object({
   castTime: z.string().optional(),
   longitude: z.number().min(-180).max(180).optional(),
   saveHistory: z.boolean().default(true),
+  includeWidget: z.boolean().optional(),
   artifactHtmlPath: z.string().optional(),
 });
 
@@ -77,6 +79,7 @@ const ZiweiChartArgsSchema = z.object({
   targetDate: z.string().optional(),
   scope: z.enum(["natal", "yearly", "monthly", "daily", "hourly"]).default("daily"),
   saveHistory: z.boolean().default(false),
+  includeWidget: z.boolean().optional(),
   artifactHtmlPath: z.string().optional(),
 });
 
@@ -118,6 +121,7 @@ const DaliurenCastArgsSchema = z.object({
   gender: z.enum(["male", "female"]).optional(),
   longitude: z.number().min(-180).max(180).optional(),
   saveHistory: z.boolean().default(true),
+  includeWidget: z.boolean().optional(),
   artifactHtmlPath: z.string().optional(),
 });
 
@@ -140,6 +144,8 @@ const BaziChartArgsSchema = z.object({
   birth: BaziBirthArgsSchema.optional(),
   targetYear: z.number().int().min(1900).max(2100).optional(),
   saveHistory: z.boolean().default(false),
+  includeWidget: z.boolean().optional(),
+  artifactHtmlPath: z.string().optional(),
 });
 
 const DivinationHistoryArgsSchema = z.object({
@@ -216,6 +222,10 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
           default: true,
           description: "是否自动写入 PLUGIN_DATA/history.jsonl（默认 true）",
         },
+        includeWidget: {
+          type: "boolean",
+          description: "是否在返回 JSON 中附带 <30KB widgetHtml（默认跟随 DIVINATION_INCLUDE_WIDGET，未设置时为 true；无 Widget 的 CLI 宿主可传 false 节省上下文）",
+        },
         artifactHtmlPath: {
           type: "string",
           description: "可选路径（如 './artifact/index.html'）：直接把独立无外链交互式 HTML 写入该路径供 publish_artifact 发布",
@@ -267,6 +277,10 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
           type: "boolean",
           default: false,
           description: "是否将本次紫微推运记录写入 history.jsonl（默认 false）",
+        },
+        includeWidget: {
+          type: "boolean",
+          description: "是否在返回 JSON 中附带 <30KB widgetHtml（默认跟随 DIVINATION_INCLUDE_WIDGET，未设置时为 true）",
         },
         artifactHtmlPath: {
           type: "string",
@@ -383,6 +397,10 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
           default: true,
           description: "是否自动写入 PLUGIN_DATA/history.jsonl（默认 true，记录前缀 lr_）",
         },
+        includeWidget: {
+          type: "boolean",
+          description: "是否在返回 JSON 中附带 <30KB widgetHtml（默认跟随 DIVINATION_INCLUDE_WIDGET，未设置时为 true）",
+        },
         artifactHtmlPath: {
           type: "string",
           description: "可选路径（如 './chart-daliuren/index.html'）：直接写出独立交互式大六壬方盘 HTML",
@@ -395,7 +413,7 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
     name: "bazi_chart",
     title: "八字四柱与岁运排盘",
     description:
-      "确定性八字排盘与岁运基础工具（真太阳时、节气月令、四柱、藏干十神、五行与旺衰参考、穷通调候速查、大运/起运/流年流月、命宫身宫胎元胎息、滴天髓十干体象）。输出结构化 JSON 与纯文本盘面。四柱/十神/大运/流年等事实层确定性计算；格局与用神由 bazi-reading 技能按流派综合判断，不写死唯一答案。",
+      "100% 确定性八字四柱与岁运排盘工具（真太阳时、节气月令、四柱、藏干十神、五行与旺衰参考、穷通调候速查、大运/起运/流年流月、命宫身宫胎元胎息、滴天髓十干体象）。输出结构化 JSON、纯文本盘面与 <30KB 交互式四柱大运 HTML 盘面，并支持直写独立 Artifact HTML。格局与用神由 bazi-reading 技能按流派综合判断，不写死唯一答案。",
     inputSchema: {
       type: "object",
       properties: {
@@ -441,6 +459,14 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
           type: "boolean",
           default: false,
           description: "是否将本次八字记录写入 history.jsonl（默认 false）",
+        },
+        includeWidget: {
+          type: "boolean",
+          description: "是否在返回 JSON 中附带 <30KB widgetHtml（默认跟随 DIVINATION_INCLUDE_WIDGET，未设置时为 true）",
+        },
+        artifactHtmlPath: {
+          type: "string",
+          description: "可选路径（如 './chart-bazi/index.html'）：直接写出独立无外链交互式八字四柱 HTML",
         },
       },
     },
@@ -564,8 +590,9 @@ export async function dispatchDivinationToolCall(
         ziHourMode: cfg.ziHourMode,
       });
 
+      const shouldIncludeWidget = args.includeWidget ?? cfg.includeWidget ?? true;
       const plainTextBoard = renderLiuyaoPlainText(chart);
-      const widgetHtml = renderLiuyaoWidgetHtml(chart);
+      const widgetHtml = shouldIncludeWidget ? renderLiuyaoWidgetHtml(chart) : undefined;
       const artifactWrittenTo = args.artifactHtmlPath
         ? writeArtifactHtmlIfRequested(args.artifactHtmlPath, renderLiuyaoArtifactHtml(chart))
         : undefined;
@@ -591,7 +618,7 @@ export async function dispatchDivinationToolCall(
         ...(recordId ? { recordId } : {}),
         ...chart,
         plainTextBoard,
-        widgetHtml,
+        ...(widgetHtml !== undefined ? { widgetHtml } : {}),
         ...(artifactWrittenTo ? { artifactWrittenTo } : {}),
       };
       return jsonResult(output);
@@ -648,8 +675,9 @@ export async function dispatchDivinationToolCall(
         scope: args.scope,
       });
 
+      const shouldIncludeWidget = args.includeWidget ?? cfg.includeWidget ?? true;
       const plainTextBoard = renderZiweiPlainText(chart);
-      const widgetHtml = renderZiweiWidgetHtml(chart);
+      const widgetHtml = shouldIncludeWidget ? renderZiweiWidgetHtml(chart) : undefined;
       const artifactWrittenTo = args.artifactHtmlPath
         ? writeArtifactHtmlIfRequested(args.artifactHtmlPath, renderZiweiArtifactHtml(chart))
         : undefined;
@@ -672,7 +700,7 @@ export async function dispatchDivinationToolCall(
         ...(recordId ? { recordId } : {}),
         ...chart,
         plainTextBoard,
-        widgetHtml,
+        ...(widgetHtml !== undefined ? { widgetHtml } : {}),
         ...(artifactWrittenTo ? { artifactWrittenTo } : {}),
       };
       return jsonResult(output);
@@ -740,6 +768,12 @@ export async function dispatchDivinationToolCall(
         targetYear: args.targetYear ?? new Date().getFullYear(),
       });
 
+      const shouldIncludeWidget = args.includeWidget ?? cfg.includeWidget ?? true;
+      const widgetHtml = shouldIncludeWidget ? renderBaziWidgetHtml(chart) : undefined;
+      const artifactWrittenTo = args.artifactHtmlPath
+        ? writeArtifactHtmlIfRequested(args.artifactHtmlPath, renderBaziArtifactHtml(chart))
+        : undefined;
+
       let recordId: string | undefined;
       if (args.saveHistory) {
         const rec = appendHistoryRecord(
@@ -757,6 +791,8 @@ export async function dispatchDivinationToolCall(
       const output: BaziToolOutput = {
         ...(recordId ? { recordId } : {}),
         ...chart,
+        ...(widgetHtml !== undefined ? { widgetHtml } : {}),
+        ...(artifactWrittenTo ? { artifactWrittenTo } : {}),
       };
       return jsonResult(output);
     }
@@ -806,8 +842,9 @@ export async function dispatchDivinationToolCall(
         ziHourMode: cfg.ziHourMode,
       });
 
+      const shouldIncludeWidget = args.includeWidget ?? cfg.includeWidget ?? true;
       const plainTextBoard = renderDaliurenPlainText(chart);
-      const widgetHtml = renderDaliurenWidgetHtml(chart);
+      const widgetHtml = shouldIncludeWidget ? renderDaliurenWidgetHtml(chart) : undefined;
       const artifactWrittenTo = args.artifactHtmlPath
         ? writeArtifactHtmlIfRequested(args.artifactHtmlPath, renderDaliurenArtifactHtml(chart))
         : undefined;
@@ -833,7 +870,7 @@ export async function dispatchDivinationToolCall(
         ...(recordId ? { recordId } : {}),
         ...chart,
         plainTextBoard,
-        widgetHtml,
+        ...(widgetHtml !== undefined ? { widgetHtml } : {}),
         ...(artifactWrittenTo ? { artifactWrittenTo } : {}),
       };
       return jsonResult(output);

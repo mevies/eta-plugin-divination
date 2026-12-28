@@ -53,4 +53,19 @@ describe("bundled three-library knowledge corpus", () => {
     expect(found.count).toBeGreaterThan(0);
     expect(found.results.every((r) => r.system === "daliuren")).toBe(true);
   });
+
+  test("all catalog extracted_file paths are strictly ASCII for Windows tar.exe unpack compatibility and legacy Chinese filenames remain readable", () => {
+    const catalog = JSON.parse(readFileSync(join(KB, "catalog.json"), "utf8")) as { extracted_file: string }[];
+    for (const row of catalog) {
+      expect(/^[a-z0-9/_.-]+$/.test(row.extracted_file)).toBe(true);
+    }
+    // Legacy numbered Chinese filename fallback
+    const legacyBazi = readKnowledge({ file: "extracted/bazi/bazi_001_周易与预测学_第9版1.txt", maxChars: 300 }, ROOT);
+    expect(legacyBazi.file).toBe("extracted/bazi/bazi_001.txt");
+    expect(legacyBazi.text.length).toBeGreaterThan(20);
+    // Legacy ziyun_xingqing Chinese star filename fallback
+    const legacyZiyun = readKnowledge({ file: "extracted/ziwei/ziyun_xingqing_紫微.txt", maxChars: 300 }, ROOT);
+    expect(legacyZiyun.file).toBe("extracted/ziwei/ziyun_xingqing_ziwei.txt");
+    expect(legacyZiyun.text).toContain("紫微");
+  });
 });

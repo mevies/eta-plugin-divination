@@ -1,5 +1,10 @@
 import { describe, expect, test } from "bun:test";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { loadPluginConfig } from "../src/config";
 import { castBaziChart } from "../src/engines/bazi";
+import { dispatchDivinationToolCall } from "../src/server";
 
 function pillars(chart: ReturnType<typeof castBaziChart>): string {
   return ["year", "month", "day", "hour"]
@@ -123,5 +128,40 @@ describe("BaZi deterministic facts engine (solar terms, true solar time, luck cy
 
     expect(chart.solarTime.trueSolarTime.startsWith("10:48")).toBe(true);
     expect(chart.dstAdjustMinutes).toBe(60);
+  });
+
+  test("bazi_chart MCP handler emits widgetHtml + artifactHtmlPath by default and omits widgetHtml when DIVINATION_INCLUDE_WIDGET=false", async () => {
+    const tmp = mkdtempSync(join(tmpdir(), "bazi-mcp-widget-"));
+    try {
+      const artifactFile = join(tmp, "chart-bazi", "index.html");
+      const etaCfg = loadPluginConfig({
+        PLUGIN_DATA: tmp,
+        DIVINATION_DEFAULT_BIRTH_DATE: "1996-05-01",
+        DIVINATION_DEFAULT_BIRTH_TIME: "06:00",
+        DIVINATION_DEFAULT_GENDER: "male",
+        DIVINATION_DEFAULT_LONGITUDE: "116.4",
+      });
+      const resEta = await dispatchDivinationToolCall("bazi_chart", { targetYear: 2027, artifactHtmlPath: artifactFile }, etaCfg);
+      const parsedEta = JSON.parse(resEta.content[0]!.text);
+      expect(typeof parsedEta.widgetHtml).toBe("string");
+      expect(Buffer.byteLength(parsedEta.widgetHtml, "utf8")).toBeLessThan(30 * 1024);
+      expect(existsSync(artifactFile)).toBe(true);
+      expect(readFileSync(artifactFile, "utf8").toLowerCase()).toContain("<!doctype html>");
+
+      const dshCfg = loadPluginConfig({
+        PLUGIN_DATA: tmp,
+        DIVINATION_DEFAULT_BIRTH_DATE: "1996-05-01",
+        DIVINATION_DEFAULT_BIRTH_TIME: "06:00",
+        DIVINATION_DEFAULT_GENDER: "male",
+        DIVINATION_DEFAULT_LONGITUDE: "116.4",
+        DIVINATION_INCLUDE_WIDGET: "false",
+      });
+      const resDsh = await dispatchDivinationToolCall("bazi_chart", { targetYear: 2027 }, dshCfg);
+      const parsedDsh = JSON.parse(resDsh.content[0]!.text);
+      expect("widgetHtml" in parsedDsh).toBe(false);
+      expect(typeof parsedDsh.plainTextBoard).toBe("string");
+    } finally {
+      rmSync(tmp, { recursive: true, force: true });
+    }
   });
 });

@@ -316,6 +316,9 @@ describe("M3 deliverables: plugin manifest, skills, agent template, and README",
       "滴天髓",
       "子平真诠",
       "取用五法",
+      "show_html",
+      "publish_artifact",
+      "DIVINATION_INCLUDE_WIDGET",
       "严禁",
     ]) {
       expect(body).toContain(kw);
