@@ -33,7 +33,7 @@ knowledge_read({ file: "extracted/ziwei/ziwei_jingcheng.txt", page: 58 })
 
 ## 4. 解盘时怎么用
 
-1. 先按旧规程调用 `mcp__divination__ziwei_chart` 并展示 `plainTextBoard`；
+1. 先按主规程调用 `ziwei_chart`（或 `mcp__divination__ziwei_chart`），有 `show_html` / `show_widget` 时渲染交互盘 `widgetHtml`，无该工具时展示 `plainTextBoard`；
 2. 看命宫三方四正、身宫、生年/大限/流年四化（tool 输出为准）；
 3. 若 tool 命中某格局，先引 `classicalNotes/patterns`；再用 `geju_conditions_and_critique.md` 检查**条件是否真的齐**、是否破格/有救应；
 4. 论性格/星性时，原典赋文（tool）为主，紫云星情作“单星赋性/组合”的补充（引用标紫云）；

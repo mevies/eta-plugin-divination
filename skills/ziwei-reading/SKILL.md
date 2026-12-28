@@ -12,7 +12,7 @@ description: "专业紫微斗数本命与流运解盘规程（三合格局、四
 ## 一、铁律与反幻觉边界（最高优先级）
 
 1. **100% 依赖确定性排盘工具，严禁心算安星与四化**：
-   - 任何紫微斗数本命或流年/流月/流日/流时解读，**必须首先调用** `ziwei_chart` 工具（在 Eta 会话中工具名通常为 `divination__ziwei_chart` 或 `ziwei_chart`）。
+   - 任何紫微斗数本命或流年/流月/流日/流时解读，**必须首先调用** `ziwei_chart` 工具（按当前宿主工具列表调用 `ziwei_chart`、`divination__ziwei_chart` 或 `mcp__divination__ziwei_chart`）。
    - 真太阳时换算（均时差 Equation of Time + 地理经度时差 + 早晚子时切分）、四柱命局、十二宫天干地支、十四主星及庙旺利陷亮度、辅佐煞杂曜、生年四化与大限/流年/流月/流日/流时四化叠宫映射，**100% 以 `ziwei_chart` 返回的 `astrolabeMeta`、`palaces[12]`、`transit` 与 `focusSummary` 为准**。
    - **严禁**大模型自行背诵十干四化表去覆盖工具结果（尤其是庚干、戊干、壬干等不同流派易混之处，一律以当前用户配置的 `ziwei_algorithm` 排盘输出为准），**严禁**臆造盘上不存在的主星、煞曜或大限区间。
 2. **100% 确定性古赋引用 + 现代白话讲透（严禁杜撰伪古文）**：
@@ -37,11 +37,11 @@ description: "专业紫微斗数本命与流运解盘规程（三合格局、四
    - 若当前宿主会话支持 `show_widget`（部分新版 Eta 宿主命名为同签名的 `show_html`）：
      1. 若本会话尚未调用过 `visualize_read_me`，先静默调用一次 `visualize_read_me({ modules: ["interactive"] })`（不在正文中提及）。
      2. 调用 `show_widget({ i_have_seen_read_me: true, title: "<命主> · 紫微斗数十二宫交互盘", widget_code: result.widgetHtml })`（若会话工具名为 `show_html` 则调用 `show_html`，参数一致），原样传入 `ziwei_chart` 生成的 `widgetHtml`（严格 `< 30KB`，内置本命/大限/流年/流日叠宫切换与点击宫位三方四正高亮）。
-   - 若在纯文本外部 IM 渠道，可引用 `result.plainTextBoard` 展示结构化摘要。
+   - 若当前会话未注册 `show_widget` / `show_html`（如独立 CLI DeepSeek Harness / DSH 或纯文本 IM 渠道），排盘时传 `includeWidget: false` 省去 HTML 上下文，直接引用 `result.plainTextBoard` 展示结构化摘要，切勿调用未注册工具。
 
 ### 2.2 每日与每月定时自动化工作流（Eta Automations / Routines）
 
-在 Eta 定时 Routine（Prompt 模式 Captain 会话）中，**不调用 `show_widget`**，而是利用 `artifactHtmlPath` 直写零外链独立站点并调用 `publish_artifact` + `report` + `handoff`：
+仅当运行在提供 `publish_artifact` / `report` / `handoff` 工具的 Eta 定时 Routine 中时，**不调用 `show_widget`**，利用 `artifactHtmlPath` 直写零外链独立站点并调用 `publish_artifact` + `report` + `handoff`（独立 DSH 无上述工具时跳过本节，直接输出 Markdown）：
 
 #### 模板 A：每日晨间紫微流日 + 日家六爻早报（每天 08:00 运行）
 1. 读取前一次运行的 `handoff` 笔记（如有），了解昨日关注焦点与待跟进事项。

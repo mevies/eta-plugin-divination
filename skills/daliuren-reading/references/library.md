@@ -35,7 +35,7 @@ knowledge_read({ file: "extracted/daliuren/liuren_cuiyan.txt", page: 20 })
 
 ## 4. 在解课中的用法（推荐顺序）
 
-1. 先照旧规程调用 `mcp__divination__daliuren_cast`，拿 `plainTextBoard`、`fourLessons`、`jiuZongMen`、`patterns`、`classicalNotes`、`nianMing`；
+1. 先照主规程调用 `daliuren_cast`（或 `mcp__divination__daliuren_cast`），拿盘面数据（有 `show_html`/`show_widget` 时渲染 `widgetHtml`，否则展示 `plainTextBoard`）与 `fourLessons`、`jiuZongMen`、`patterns`、`classicalNotes`、`nianMing`；
 2. 四课主客看 `rngui_core.md` 的益气/脱气/损气/制气/交克/互合/覆墓；
 3. 九宗门看 `cuiyan_jiuzongmen_bianfei.md` 的定义 + tool 的 `derivation`；不要背错课名；
 4. 三传初终、递生递克、全财全鬼、朝日夹定，照《壬归》原文讲；

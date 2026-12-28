@@ -10,7 +10,7 @@
     "pages": 399,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_001_御定六壬直指_附钤_御定六壬金口合占_御定卜筮精蕴故宫珍本丛刊_故宫.txt",
+    "extracted_file": "extracted/daliuren/daliuren_001.txt",
     "extracted_bytes": 574851
   },
   {
@@ -24,7 +24,7 @@
     "pages": 1561,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_002_御定六壬直指上下卷合订_故宫珍本丛刊_李峰注释_海南出版社2000.txt",
+    "extracted_file": "extracted/daliuren/daliuren_002.txt",
     "extracted_bytes": 2441414
   },
   {
@@ -38,7 +38,7 @@
     "pages": 430,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_003_御定六壬直指上册_张越校_华龄出版社2019.txt",
+    "extracted_file": "extracted/daliuren/daliuren_003.txt",
     "extracted_bytes": 758923
   },
   {
@@ -52,7 +52,7 @@
     "pages": 430,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_004_御定六壬直指下册_张越校_华龄出版社2019.txt",
+    "extracted_file": "extracted/daliuren/daliuren_004.txt",
     "extracted_bytes": 749582
   },
   {
@@ -66,7 +66,7 @@
     "pages": 219,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_005_大六壬探原_养生三要润德堂丛书全编4_清袁树珊撰_谢路军主编_邓同校.txt",
+    "extracted_file": "extracted/daliuren/daliuren_005.txt",
     "extracted_bytes": 317427
   },
   {
@@ -80,7 +80,7 @@
     "pages": 225,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_006_大六壬探原润德堂丛书六种_清袁树珊著_谢路军主编_邓同校_燕山出版社.txt",
+    "extracted_file": "extracted/daliuren/daliuren_006.txt",
     "extracted_bytes": 382731
   },
   {
@@ -94,7 +94,7 @@
     "pages": 218,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_007_六壬大全双页版_中国古代传统哲学解读文丛_明郭御青著_徐伟刚校_张志.txt",
+    "extracted_file": "extracted/daliuren/daliuren_007.txt",
     "extracted_bytes": 634135
   },
   {
@@ -108,7 +108,7 @@
     "pages": 450,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_008_六壬大全四库全书术数第二集_谢陆军主编_郑同校_华龄出版社2007.txt",
+    "extracted_file": "extracted/daliuren/daliuren_008.txt",
     "extracted_bytes": 704916
   },
   {
@@ -122,7 +122,7 @@
     "pages": 378,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_009_六壬大全繁体竖版_古本刻本_四库全书子部_明郭御青著.txt",
+    "extracted_file": "extracted/daliuren/daliuren_009.txt",
     "extracted_bytes": 313761
   },
   {
@@ -136,7 +136,7 @@
     "pages": 588,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_010_图解六壬大全第1部_白话图解本_占法及神煞_明郭载騋原著_许颐平主编.txt",
+    "extracted_file": "extracted/daliuren/daliuren_010.txt",
     "extracted_bytes": 784102
   },
   {
@@ -150,7 +150,7 @@
     "pages": 610,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_011_图解六壬大全第2部_白话图解本_吉凶占断_明郭载騋原著_许颐平主编.txt",
+    "extracted_file": "extracted/daliuren/daliuren_011.txt",
     "extracted_bytes": 984456
   },
   {
@@ -164,7 +164,7 @@
     "pages": 585,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_012_图解六壬大全第3部_白话图解本_毕法赋_明郭载騋原著_许颐平主编_程.txt",
+    "extracted_file": "extracted/daliuren/daliuren_012.txt",
     "extracted_bytes": 822323
   },
   {
@@ -178,7 +178,7 @@
     "pages": 517,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_013_袖里乾坤大六壬新探_张志春主编_徐伟刚编著_新疆人民出版社2004.txt",
+    "extracted_file": "extracted/daliuren/daliuren_013.txt",
     "extracted_bytes": 780014
   },
   {
@@ -192,7 +192,7 @@
     "pages": 585,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_014_图解六壬大全第3部_白话图解本_毕法赋_明郭载騋原著_许颐平主编_程.txt",
+    "extracted_file": "extracted/daliuren/daliuren_014.txt",
     "extracted_bytes": 822165
   },
   {
@@ -234,7 +234,7 @@
     "pages": null,
     "tier": "A·核心",
     "status": "txt",
-    "extracted_file": "extracted/daliuren/daliuren_015_壬归精校本简体版_赣南龙归人家校.txt",
+    "extracted_file": "extracted/daliuren/daliuren_015.txt",
     "extracted_bytes": 93480
   },
   {
@@ -248,7 +248,7 @@
     "pages": null,
     "tier": "A·核心",
     "status": "txt",
-    "extracted_file": "extracted/daliuren/daliuren_016_大六壬心镜简体原文.txt",
+    "extracted_file": "extracted/daliuren/daliuren_016.txt",
     "extracted_bytes": 174010
   },
   {
@@ -262,7 +262,7 @@
     "pages": 84,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/daliuren/daliuren_017_大六壬心镜简体手录版.txt",
+    "extracted_file": "extracted/daliuren/daliuren_017.txt",
     "extracted_bytes": 179061
   },
   {
@@ -290,7 +290,7 @@
     "pages": 158,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_018_大六壬心镜繁体竖版_唐徐道符_古本刻本如打开看模糊请放大看压缩率较高.txt",
+    "extracted_file": "extracted/daliuren/daliuren_018.txt",
     "extracted_bytes": 68351
   },
   {
@@ -318,7 +318,7 @@
     "pages": 231,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_019_大六壬指南珍本大六壬丛刊_明陈公献撰_郑同校_华龄出版社2013.txt",
+    "extracted_file": "extracted/daliuren/daliuren_019.txt",
     "extracted_bytes": 236834
   },
   {
@@ -332,7 +332,7 @@
     "pages": 83,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_020_大六壬指南简体竖排_中国古典未来学丛书_明陈公献手著_清程翔云鉴定.txt",
+    "extracted_file": "extracted/daliuren/daliuren_020.txt",
     "extracted_bytes": 179167
   },
   {
@@ -360,7 +360,7 @@
     "pages": null,
     "tier": "A·核心",
     "status": "txt",
-    "extracted_file": "extracted/daliuren/daliuren_021_大六壬说约简体版.txt",
+    "extracted_file": "extracted/daliuren/daliuren_021.txt",
     "extracted_bytes": 182295
   },
   {
@@ -374,7 +374,7 @@
     "pages": 667,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_022_大六壬断案新编繁体竖版_宋邵彦和著_张容平补注_程鉎爱辑_翔大图书印.txt",
+    "extracted_file": "extracted/daliuren/daliuren_022.txt",
     "extracted_bytes": 502040
   },
   {
@@ -388,7 +388,7 @@
     "pages": 390,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_023_大六壬断案疏正宋邵彦和著_刘科乐疏正_华龄出版社2012.txt",
+    "extracted_file": "extracted/daliuren/daliuren_023.txt",
     "extracted_bytes": 708501
   },
   {
@@ -416,7 +416,7 @@
     "pages": 357,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_024_壬占汇选清程树勋辑_肖岱宗校_华龄出版社2013.txt",
+    "extracted_file": "extracted/daliuren/daliuren_024.txt",
     "extracted_bytes": 628078
   },
   {
@@ -444,7 +444,7 @@
     "pages": 38,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_025_壬学琐记繁体竖版_古籍刻本_程树勋著.txt",
+    "extracted_file": "extracted/daliuren/daliuren_025.txt",
     "extracted_bytes": 9831
   },
   {
@@ -458,7 +458,7 @@
     "pages": null,
     "tier": "A·核心",
     "status": "txt",
-    "extracted_file": "extracted/daliuren/daliuren_026_增补壬学琐记.txt",
+    "extracted_file": "extracted/daliuren/daliuren_026.txt",
     "extracted_bytes": 72863
   },
   {
@@ -472,7 +472,7 @@
     "pages": 37,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_027_壬学琐记-旧抄本-黑白.txt",
+    "extracted_file": "extracted/daliuren/daliuren_027.txt",
     "extracted_bytes": 9133
   },
   {
@@ -500,7 +500,7 @@
     "pages": 89,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/daliuren/daliuren_028_六壬粹言简体台版_清_蛟门刘赤江_慕农甫编.txt",
+    "extracted_file": "extracted/daliuren/daliuren_028.txt",
     "extracted_bytes": 261631
   },
   {
@@ -528,7 +528,7 @@
     "pages": 169,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_029_六壬粹言繁体竖版_古籍刻本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_029.txt",
     "extracted_bytes": 64482
   },
   {
@@ -542,7 +542,7 @@
     "pages": 124,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_030_六壬粹言繁体竖版_蛟门刘赤江_慕农甫编_新文业出版.txt",
+    "extracted_file": "extracted/daliuren/daliuren_030.txt",
     "extracted_bytes": 137976
   },
   {
@@ -556,7 +556,7 @@
     "pages": 76,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/daliuren/daliuren_031_六壬粹言高清重编_简体版蛟门刘赤江_慕农甫编.txt",
+    "extracted_file": "extracted/daliuren/daliuren_031.txt",
     "extracted_bytes": 247358
   },
   {
@@ -584,7 +584,7 @@
     "pages": 47,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/daliuren/daliuren_032_大六壬管辂神书简体版.txt",
+    "extracted_file": "extracted/daliuren/daliuren_032.txt",
     "extracted_bytes": 126866
   },
   {
@@ -598,7 +598,7 @@
     "pages": 24,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/daliuren/daliuren_033_六壬管辂神书.txt",
+    "extracted_file": "extracted/daliuren/daliuren_033.txt",
     "extracted_bytes": 60796
   },
   {
@@ -626,7 +626,7 @@
     "pages": null,
     "tier": "A·核心",
     "status": "txt",
-    "extracted_file": "extracted/daliuren/daliuren_034_六壬管辂神书台湾.txt",
+    "extracted_file": "extracted/daliuren/daliuren_034.txt",
     "extracted_bytes": 95642
   },
   {
@@ -640,7 +640,7 @@
     "pages": 30,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_035_大六壬苗公射覆鬼撮脚繁体竖版_中华书局1985.txt",
+    "extracted_file": "extracted/daliuren/daliuren_035.txt",
     "extracted_bytes": 32985
   },
   {
@@ -654,7 +654,7 @@
     "pages": 205,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_036_大六壬苗公射覆鬼撮脚繁体竖版_大六壬祕本_清古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_036.txt",
     "extracted_bytes": 76547
   },
   {
@@ -668,7 +668,7 @@
     "pages": 319,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_037_大六壬玉藻金英三式法风水秘本_清刘日新著_孟想峰白话讲评_钱永主编.txt",
+    "extracted_file": "extracted/daliuren/daliuren_037.txt",
     "extracted_bytes": 506584
   },
   {
@@ -682,7 +682,7 @@
     "pages": null,
     "tier": "A·核心",
     "status": "txt",
-    "extracted_file": "extracted/daliuren/daliuren_038_大六壬玉藻金英整理版.txt",
+    "extracted_file": "extracted/daliuren/daliuren_038.txt",
     "extracted_bytes": 92040
   },
   {
@@ -710,7 +710,7 @@
     "pages": 54,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_039_大六壬集应钤卷之01甲子古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_039.txt",
     "extracted_bytes": 23312
   },
   {
@@ -724,7 +724,7 @@
     "pages": 45,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_040_大六壬集应钤卷之02乙丑古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_040.txt",
     "extracted_bytes": 23283
   },
   {
@@ -738,7 +738,7 @@
     "pages": 48,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_041_大六壬集应钤卷之03丙寅古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_041.txt",
     "extracted_bytes": 17633
   },
   {
@@ -752,7 +752,7 @@
     "pages": 43,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_042_大六壬集应钤卷之04丁卯古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_042.txt",
     "extracted_bytes": 17315
   },
   {
@@ -766,7 +766,7 @@
     "pages": 46,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_043_大六壬集应钤卷之05戊辰古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_043.txt",
     "extracted_bytes": 16389
   },
   {
@@ -780,7 +780,7 @@
     "pages": 46,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_044_大六壬集应钤卷之06己巳古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_044.txt",
     "extracted_bytes": 19649
   },
   {
@@ -794,7 +794,7 @@
     "pages": 43,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_045_大六壬集应钤卷之07庚午古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_045.txt",
     "extracted_bytes": 16587
   },
   {
@@ -808,7 +808,7 @@
     "pages": 43,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_046_大六壬集应钤卷之08辛未古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_046.txt",
     "extracted_bytes": 14129
   },
   {
@@ -822,7 +822,7 @@
     "pages": 40,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_047_大六壬集应钤卷之09壬申古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_047.txt",
     "extracted_bytes": 14435
   },
   {
@@ -836,7 +836,7 @@
     "pages": 44,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_048_大六壬集应钤卷之10癸酉古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_048.txt",
     "extracted_bytes": 17575
   },
   {
@@ -850,7 +850,7 @@
     "pages": 48,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_049_大六壬集应钤卷之11甲戌古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_049.txt",
     "extracted_bytes": 16985
   },
   {
@@ -864,7 +864,7 @@
     "pages": 41,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_050_大六壬集应钤卷之12乙亥古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_050.txt",
     "extracted_bytes": 16127
   },
   {
@@ -878,7 +878,7 @@
     "pages": 45,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_051_大六壬集应钤卷之13丙子古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_051.txt",
     "extracted_bytes": 13096
   },
   {
@@ -892,7 +892,7 @@
     "pages": 40,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_052_大六壬集应钤卷之14丁丑古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_052.txt",
     "extracted_bytes": 18709
   },
   {
@@ -906,7 +906,7 @@
     "pages": 40,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_053_大六壬集应钤卷之15戊寅古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_053.txt",
     "extracted_bytes": 19270
   },
   {
@@ -920,7 +920,7 @@
     "pages": 44,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_054_大六壬集应钤卷之16己卯古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_054.txt",
     "extracted_bytes": 13532
   },
   {
@@ -934,7 +934,7 @@
     "pages": 47,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_055_大六壬集应钤卷之17庚辰古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_055.txt",
     "extracted_bytes": 19224
   },
   {
@@ -948,7 +948,7 @@
     "pages": 43,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_056_大六壬集应钤卷之18辛巳古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_056.txt",
     "extracted_bytes": 19428
   },
   {
@@ -962,7 +962,7 @@
     "pages": 40,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_057_大六壬集应钤卷之19壬午古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_057.txt",
     "extracted_bytes": 11887
   },
   {
@@ -976,7 +976,7 @@
     "pages": 30,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_058_大六壬集应钤卷之20癸未古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_058.txt",
     "extracted_bytes": 5804
   },
   {
@@ -990,7 +990,7 @@
     "pages": 53,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_059_大六壬集应钤卷之21甲申古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_059.txt",
     "extracted_bytes": 16951
   },
   {
@@ -1004,7 +1004,7 @@
     "pages": 45,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_060_大六壬集应钤卷之22乙酉古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_060.txt",
     "extracted_bytes": 17346
   },
   {
@@ -1018,7 +1018,7 @@
     "pages": 49,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_061_大六壬集应钤卷之23丙戌古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_061.txt",
     "extracted_bytes": 18068
   },
   {
@@ -1032,7 +1032,7 @@
     "pages": 47,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_062_大六壬集应钤卷之24丁亥古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_062.txt",
     "extracted_bytes": 20878
   },
   {
@@ -1046,7 +1046,7 @@
     "pages": 43,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_063_大六壬集应钤卷之25戊子古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_063.txt",
     "extracted_bytes": 18573
   },
   {
@@ -1060,7 +1060,7 @@
     "pages": 39,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_064_大六壬集应钤卷之26己丑古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_064.txt",
     "extracted_bytes": 12318
   },
   {
@@ -1074,7 +1074,7 @@
     "pages": 45,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_065_大六壬集应钤卷之27庚寅古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_065.txt",
     "extracted_bytes": 11096
   },
   {
@@ -1088,7 +1088,7 @@
     "pages": 43,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_066_大六壬集应钤卷之28辛卯古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_066.txt",
     "extracted_bytes": 18918
   },
   {
@@ -1102,7 +1102,7 @@
     "pages": 43,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_067_大六壬集应钤卷之29壬辰古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_067.txt",
     "extracted_bytes": 19025
   },
   {
@@ -1116,7 +1116,7 @@
     "pages": 47,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_068_大六壬集应钤卷之30癸巳古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_068.txt",
     "extracted_bytes": 17549
   },
   {
@@ -1130,7 +1130,7 @@
     "pages": 43,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_069_大六壬集应钤卷之31甲午古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_069.txt",
     "extracted_bytes": 14264
   },
   {
@@ -1144,7 +1144,7 @@
     "pages": 42,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_070_大六壬集应钤卷之32乙未古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_070.txt",
     "extracted_bytes": 17712
   },
   {
@@ -1158,7 +1158,7 @@
     "pages": 42,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_071_大六壬集应钤卷之33丙申古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_071.txt",
     "extracted_bytes": 13471
   },
   {
@@ -1172,7 +1172,7 @@
     "pages": 40,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_072_大六壬集应钤卷之34丁酉古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_072.txt",
     "extracted_bytes": 9824
   },
   {
@@ -1186,7 +1186,7 @@
     "pages": 40,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_073_大六壬集应钤卷之35戊戌古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_073.txt",
     "extracted_bytes": 12549
   },
   {
@@ -1200,7 +1200,7 @@
     "pages": 41,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_074_大六壬集应钤卷之36己亥古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_074.txt",
     "extracted_bytes": 13712
   },
   {
@@ -1214,7 +1214,7 @@
     "pages": 44,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_075_大六壬集应钤卷之37庚子古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_075.txt",
     "extracted_bytes": 16262
   },
   {
@@ -1228,7 +1228,7 @@
     "pages": 42,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_076_大六壬集应钤卷之38辛丑古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_076.txt",
     "extracted_bytes": 19827
   },
   {
@@ -1242,7 +1242,7 @@
     "pages": 44,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_077_大六壬集应钤卷之39壬寅古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_077.txt",
     "extracted_bytes": 20306
   },
   {
@@ -1256,7 +1256,7 @@
     "pages": 42,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_078_大六壬集应钤卷之40癸卯古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_078.txt",
     "extracted_bytes": 18482
   },
   {
@@ -1270,7 +1270,7 @@
     "pages": 44,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_079_大六壬集应钤卷之41甲辰古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_079.txt",
     "extracted_bytes": 15656
   },
   {
@@ -1284,7 +1284,7 @@
     "pages": 49,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_080_大六壬集应钤卷之42乙巳古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_080.txt",
     "extracted_bytes": 15912
   },
   {
@@ -1298,7 +1298,7 @@
     "pages": 37,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_081_大六壬集应钤卷之43丙午古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_081.txt",
     "extracted_bytes": 13837
   },
   {
@@ -1312,7 +1312,7 @@
     "pages": 36,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_082_大六壬集应钤卷之44丁未古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_082.txt",
     "extracted_bytes": 10246
   },
   {
@@ -1326,7 +1326,7 @@
     "pages": 29,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_083_大六壬集应钤卷之45戊申古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_083.txt",
     "extracted_bytes": 7626
   },
   {
@@ -1340,7 +1340,7 @@
     "pages": 38,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_084_大六壬集应钤卷之46己酉古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_084.txt",
     "extracted_bytes": 12675
   },
   {
@@ -1354,7 +1354,7 @@
     "pages": 38,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_085_大六壬集应钤卷之47庚戌古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_085.txt",
     "extracted_bytes": 17428
   },
   {
@@ -1368,7 +1368,7 @@
     "pages": 38,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_086_大六壬集应钤卷之48辛亥古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_086.txt",
     "extracted_bytes": 12314
   },
   {
@@ -1382,7 +1382,7 @@
     "pages": 46,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_087_大六壬集应钤卷之49壬子古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_087.txt",
     "extracted_bytes": 14857
   },
   {
@@ -1396,7 +1396,7 @@
     "pages": 39,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_088_大六壬集应钤卷之50癸丑古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_088.txt",
     "extracted_bytes": 16709
   },
   {
@@ -1410,7 +1410,7 @@
     "pages": 42,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_089_大六壬集应钤卷之51甲寅古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_089.txt",
     "extracted_bytes": 19525
   },
   {
@@ -1424,7 +1424,7 @@
     "pages": 42,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_090_大六壬集应钤卷之52乙卯古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_090.txt",
     "extracted_bytes": 11678
   },
   {
@@ -1438,7 +1438,7 @@
     "pages": 39,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_091_大六壬集应钤卷之53丙辰古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_091.txt",
     "extracted_bytes": 14768
   },
   {
@@ -1452,7 +1452,7 @@
     "pages": 39,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_092_大六壬集应钤卷之54丁巳古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_092.txt",
     "extracted_bytes": 13792
   },
   {
@@ -1466,7 +1466,7 @@
     "pages": 37,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_093_大六壬集应钤卷之55戊午古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_093.txt",
     "extracted_bytes": 10788
   },
   {
@@ -1480,7 +1480,7 @@
     "pages": 38,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_094_大六壬集应钤卷之56己未古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_094.txt",
     "extracted_bytes": 13160
   },
   {
@@ -1494,7 +1494,7 @@
     "pages": 39,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_095_大六壬集应钤卷之57庚申古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_095.txt",
     "extracted_bytes": 16523
   },
   {
@@ -1508,7 +1508,7 @@
     "pages": 41,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_096_大六壬集应钤卷之58辛酉古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_096.txt",
     "extracted_bytes": 14851
   },
   {
@@ -1522,7 +1522,7 @@
     "pages": 41,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_097_大六壬集应钤卷之59壬戌古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_097.txt",
     "extracted_bytes": 16390
   },
   {
@@ -1536,7 +1536,7 @@
     "pages": 43,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_098_大六壬集应钤卷之60癸亥古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_098.txt",
     "extracted_bytes": 14187
   },
   {
@@ -1550,7 +1550,7 @@
     "pages": 5,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_099_大六壬集应钤卷之正文前序古本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_099.txt",
     "extracted_bytes": 2431
   },
   {
@@ -1564,7 +1564,7 @@
     "pages": null,
     "tier": "A·核心",
     "status": "txt",
-    "extracted_file": "extracted/daliuren/daliuren_100_六壬寻源编全本.txt",
+    "extracted_file": "extracted/daliuren/daliuren_100.txt",
     "extracted_bytes": 1366450
   },
   {
@@ -1578,7 +1578,7 @@
     "pages": 160,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_101_大六壬寻原.txt",
+    "extracted_file": "extracted/daliuren/daliuren_101.txt",
     "extracted_bytes": 33212
   },
   {
@@ -1592,7 +1592,7 @@
     "pages": null,
     "tier": "A·核心",
     "status": "txt",
-    "extracted_file": "extracted/daliuren/daliuren_102_寻源编·校对稿.txt",
+    "extracted_file": "extracted/daliuren/daliuren_102.txt",
     "extracted_bytes": 1369096
   },
   {
@@ -1606,7 +1606,7 @@
     "pages": 156,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_103_10大六壬寻源编第十卷.txt",
+    "extracted_file": "extracted/daliuren/daliuren_103.txt",
     "extracted_bytes": 8312
   },
   {
@@ -1620,7 +1620,7 @@
     "pages": 129,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_104_1大六壬寻源编第一卷.txt",
+    "extracted_file": "extracted/daliuren/daliuren_104.txt",
     "extracted_bytes": 54406
   },
   {
@@ -1634,7 +1634,7 @@
     "pages": 124,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_105_2大六壬寻源编第二卷.txt",
+    "extracted_file": "extracted/daliuren/daliuren_105.txt",
     "extracted_bytes": 38536
   },
   {
@@ -1648,7 +1648,7 @@
     "pages": 111,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_106_3大六壬寻源编第三卷.txt",
+    "extracted_file": "extracted/daliuren/daliuren_106.txt",
     "extracted_bytes": 37164
   },
   {
@@ -1662,7 +1662,7 @@
     "pages": 152,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_107_4大六壬寻源编第四卷.txt",
+    "extracted_file": "extracted/daliuren/daliuren_107.txt",
     "extracted_bytes": 45974
   },
   {
@@ -1676,7 +1676,7 @@
     "pages": 144,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_108_5大六壬寻源编_第五卷.txt",
+    "extracted_file": "extracted/daliuren/daliuren_108.txt",
     "extracted_bytes": 31984
   },
   {
@@ -1690,7 +1690,7 @@
     "pages": 107,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_109_6大六壬寻源编第六卷.txt",
+    "extracted_file": "extracted/daliuren/daliuren_109.txt",
     "extracted_bytes": 17328
   },
   {
@@ -1704,7 +1704,7 @@
     "pages": 127,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_110_7大六壬寻源编第七卷.txt",
+    "extracted_file": "extracted/daliuren/daliuren_110.txt",
     "extracted_bytes": 31327
   },
   {
@@ -1718,7 +1718,7 @@
     "pages": 121,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_111_8大六壬寻源编第八卷.txt",
+    "extracted_file": "extracted/daliuren/daliuren_111.txt",
     "extracted_bytes": 16024
   },
   {
@@ -1732,7 +1732,7 @@
     "pages": 113,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_112_9大六壬寻源编第九卷.txt",
+    "extracted_file": "extracted/daliuren/daliuren_112.txt",
     "extracted_bytes": 42843
   },
   {
@@ -1746,7 +1746,7 @@
     "pages": 382,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/daliuren/daliuren_113_六壬经纬_六壬粹言_六壬类聚繁体竖版_故宫珍本丛刊第419册_故宫博.txt",
+    "extracted_file": "extracted/daliuren/daliuren_113.txt",
     "extracted_bytes": 260554
   },
   {
@@ -1760,7 +1760,7 @@
     "pages": 152,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_001_安星法及推断实例斗数玄空系列_王亭之著_上海复旦大学出版社2013.txt",
+    "extracted_file": "extracted/ziwei/ziwei_001.txt",
     "extracted_bytes": 121799
   },
   {
@@ -1774,7 +1774,7 @@
     "pages": 99,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_002_紫微斗数讲义补注_上册_安星法_世传钦天监秘笈_陆兆斌编著_王亭之补.txt",
+    "extracted_file": "extracted/ziwei/ziwei_002.txt",
     "extracted_bytes": 101626
   },
   {
@@ -1788,7 +1788,7 @@
     "pages": 100,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_003_紫微斗数讲义补注_下册_星耀性质下_世传钦天监秘笈_陆兆斌编著_王亭.txt",
+    "extracted_file": "extracted/ziwei/ziwei_003.txt",
     "extracted_bytes": 91824
   },
   {
@@ -1802,7 +1802,7 @@
     "pages": 98,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_004_紫微斗数讲义补注_中册_星耀性质上_世传钦天监秘笈_陆兆斌编著_王亭.txt",
+    "extracted_file": "extracted/ziwei/ziwei_004.txt",
     "extracted_bytes": 84010
   },
   {
@@ -1816,7 +1816,7 @@
     "pages": 275,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_005_紫微斗数讲义星曜性质斗数玄空系列_陆斌兆著_王亭之注释_复旦大学出版.txt",
+    "extracted_file": "extracted/ziwei/ziwei_005.txt",
     "extracted_bytes": 336223
   },
   {
@@ -1844,7 +1844,7 @@
     "pages": 578,
     "tier": "B·入门",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_006_图解紫微斗数上册_命理卷_白话全译_道教天文历数学_林庚凡编著_陕西.txt",
+    "extracted_file": "extracted/ziwei/ziwei_006.txt",
     "extracted_bytes": 1047418
   },
   {
@@ -1858,7 +1858,7 @@
     "pages": 577,
     "tier": "B·入门",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_007_图解紫微斗数下册_推理卷_白话全译_道教天文历数学_林庚凡编著_陕西.txt",
+    "extracted_file": "extracted/ziwei/ziwei_007.txt",
     "extracted_bytes": 1044506
   },
   {
@@ -1914,7 +1914,7 @@
     "pages": 36,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_008_王亭之-中州派紫微斗数讲义练习题.txt",
+    "extracted_file": "extracted/ziwei/ziwei_008.txt",
     "extracted_bytes": 20643
   },
   {
@@ -1928,7 +1928,7 @@
     "pages": 100,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_009_梁若瑜-飞星紫微斗数四化专论.txt",
+    "extracted_file": "extracted/ziwei/ziwei_009.txt",
     "extracted_bytes": 139304
   },
   {
@@ -1942,7 +1942,7 @@
     "pages": null,
     "tier": "A·核心",
     "status": "txt",
-    "extracted_file": "extracted/ziwei/ziwei_010_紫微斗数精成_上下编_大德山人.txt",
+    "extracted_file": "extracted/ziwei/ziwei_010.txt",
     "extracted_bytes": 1876543
   },
   {
@@ -1956,7 +1956,7 @@
     "pages": 84,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziwei_011_紫微斗数精成上下编_大德山人_网络版.txt",
+    "extracted_file": "extracted/ziwei/ziwei_011.txt",
     "extracted_bytes": 288427
   },
   {
@@ -1984,7 +1984,7 @@
     "pages": 319,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_012_紫微初阶繁体竖版_劝学斋主_泉源出版社.txt",
+    "extracted_file": "extracted/ziwei/ziwei_012.txt",
     "extracted_bytes": 309787
   },
   {
@@ -1998,7 +1998,7 @@
     "pages": 271,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_013_紫微进阶繁体竖版_劝学斋主_泉源出版社.txt",
+    "extracted_file": "extracted/ziwei/ziwei_013.txt",
     "extracted_bytes": 321333
   },
   {
@@ -2012,7 +2012,7 @@
     "pages": 392,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_014_紫微斗数秘仪抄本云可赠人整理392页.txt",
+    "extracted_file": "extracted/ziwei/ziwei_014.txt",
     "extracted_bytes": 624486
   },
   {
@@ -2026,7 +2026,7 @@
     "pages": 50,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_015_紫微斗数秘仪河洛仙机100问子阳.txt",
+    "extracted_file": "extracted/ziwei/ziwei_015.txt",
     "extracted_bytes": 49480
   },
   {
@@ -2040,7 +2040,7 @@
     "pages": 261,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_016_李子阳-紫微斗数秘仪传承.txt",
+    "extracted_file": "extracted/ziwei/ziwei_016.txt",
     "extracted_bytes": 277919
   },
   {
@@ -2054,7 +2054,7 @@
     "pages": 334,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_017_紫微斗数全书陈希夷著_梁湘润校_台湾文源书局出版1989.txt",
+    "extracted_file": "extracted/ziwei/ziwei_017.txt",
     "extracted_bytes": 243626
   },
   {
@@ -2068,7 +2068,7 @@
     "pages": 225,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_018_南北山人-紫微斗数全书.txt",
+    "extracted_file": "extracted/ziwei/ziwei_018.txt",
     "extracted_bytes": 459832
   },
   {
@@ -2082,7 +2082,7 @@
     "pages": 225,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_019_南北山人_紫微斗数全书明版今注.txt",
+    "extracted_file": "extracted/ziwei/ziwei_019.txt",
     "extracted_bytes": 459860
   },
   {
@@ -2096,7 +2096,7 @@
     "pages": 143,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_020_清晰版紫微斗数_全书可打印.txt",
+    "extracted_file": "extracted/ziwei/ziwei_020.txt",
     "extracted_bytes": 332315
   },
   {
@@ -2110,7 +2110,7 @@
     "pages": 27,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_021_紫微斗数全书.txt",
+    "extracted_file": "extracted/ziwei/ziwei_021.txt",
     "extracted_bytes": 67196
   },
   {
@@ -2124,7 +2124,7 @@
     "pages": 311,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_022_十八飞星策天紫微斗数全集精钞本_繁体竖版_陈希夷著_黄家骋校_大元书.txt",
+    "extracted_file": "extracted/ziwei/ziwei_022.txt",
     "extracted_bytes": 207392
   },
   {
@@ -2138,7 +2138,7 @@
     "pages": null,
     "tier": "A·核心",
     "status": "txt",
-    "extracted_file": "extracted/ziwei/ziwei_023_19-01-2015_事业盘看看紫云如何诠释迁移及扑役宫.txt",
+    "extracted_file": "extracted/ziwei/ziwei_023.txt",
     "extracted_bytes": 1494
   },
   {
@@ -2152,7 +2152,7 @@
     "pages": null,
     "tier": "A·核心",
     "status": "txt",
-    "extracted_file": "extracted/ziwei/ziwei_024_20140805-紫云老师关于斗数论人生摘录.txt",
+    "extracted_file": "extracted/ziwei/ziwei_024.txt",
     "extracted_bytes": 1121
   },
   {
@@ -2166,7 +2166,7 @@
     "pages": 112,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_025_A紫云斗数论名人.txt",
+    "extracted_file": "extracted/ziwei/ziwei_025.txt",
     "extracted_bytes": 236591
   },
   {
@@ -2180,7 +2180,7 @@
     "pages": 157,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_026_B紫云斗数论田宅.txt",
+    "extracted_file": "extracted/ziwei/ziwei_026.txt",
     "extracted_bytes": 220924
   },
   {
@@ -2194,7 +2194,7 @@
     "pages": 122,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_027_C紫云斗数论求财.txt",
+    "extracted_file": "extracted/ziwei/ziwei_027.txt",
     "extracted_bytes": 242121
   },
   {
@@ -2208,7 +2208,7 @@
     "pages": 153,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_028_D紫云斗数论事业.txt",
+    "extracted_file": "extracted/ziwei/ziwei_028.txt",
     "extracted_bytes": 209198
   },
   {
@@ -2222,7 +2222,7 @@
     "pages": 137,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_029_E紫云斗数谈父母.txt",
+    "extracted_file": "extracted/ziwei/ziwei_029.txt",
     "extracted_bytes": 202623
   },
   {
@@ -2236,7 +2236,7 @@
     "pages": 135,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_030_F紫云斗数论姻缘.txt",
+    "extracted_file": "extracted/ziwei/ziwei_030.txt",
     "extracted_bytes": 24095
   },
   {
@@ -2250,7 +2250,7 @@
     "pages": 126,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_031_H紫云斗数论人际关系.txt",
+    "extracted_file": "extracted/ziwei/ziwei_031.txt",
     "extracted_bytes": 46603
   },
   {
@@ -2264,7 +2264,7 @@
     "pages": 152,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_032_I紫云-斗数与人生.txt",
+    "extracted_file": "extracted/ziwei/ziwei_032.txt",
     "extracted_bytes": 258574
   },
   {
@@ -2278,7 +2278,7 @@
     "pages": 176,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_033_K紫云斗数论疾病.txt",
+    "extracted_file": "extracted/ziwei/ziwei_033.txt",
     "extracted_bytes": 261336
   },
   {
@@ -2292,7 +2292,7 @@
     "pages": 137,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_034_紫云_从斗数谈父母情.txt",
+    "extracted_file": "extracted/ziwei/ziwei_034.txt",
     "extracted_bytes": 202641
   },
   {
@@ -2306,7 +2306,7 @@
     "pages": 126,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_035_紫云_斗数看人际关系.txt",
+    "extracted_file": "extracted/ziwei/ziwei_035.txt",
     "extracted_bytes": 173837
   },
   {
@@ -2320,7 +2320,7 @@
     "pages": 153,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_036_紫云_斗数论事业.txt",
+    "extracted_file": "extracted/ziwei/ziwei_036.txt",
     "extracted_bytes": 200311
   },
   {
@@ -2334,7 +2334,7 @@
     "pages": 112,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_037_紫云_斗数论名人.txt",
+    "extracted_file": "extracted/ziwei/ziwei_037.txt",
     "extracted_bytes": 236597
   },
   {
@@ -2348,7 +2348,7 @@
     "pages": 112,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_038_紫云_斗数论命.txt",
+    "extracted_file": "extracted/ziwei/ziwei_038.txt",
     "extracted_bytes": 213678
   },
   {
@@ -2362,7 +2362,7 @@
     "pages": 135,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_039_紫云_斗数论姻缘.txt",
+    "extracted_file": "extracted/ziwei/ziwei_039.txt",
     "extracted_bytes": 24101
   },
   {
@@ -2376,7 +2376,7 @@
     "pages": 153,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_040_紫云_斗数论子女.txt",
+    "extracted_file": "extracted/ziwei/ziwei_040.txt",
     "extracted_bytes": 203268
   },
   {
@@ -2390,7 +2390,7 @@
     "pages": 122,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_041_紫云_斗数论求财.txt",
+    "extracted_file": "extracted/ziwei/ziwei_041.txt",
     "extracted_bytes": 242127
   },
   {
@@ -2404,7 +2404,7 @@
     "pages": 157,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_042_紫云_斗数论田宅.txt",
+    "extracted_file": "extracted/ziwei/ziwei_042.txt",
     "extracted_bytes": 220930
   },
   {
@@ -2418,7 +2418,7 @@
     "pages": 173,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_043_紫云_斗数论疾病.txt",
+    "extracted_file": "extracted/ziwei/ziwei_043.txt",
     "extracted_bytes": 220556
   },
   {
@@ -2432,7 +2432,7 @@
     "pages": 137,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_044_紫云_从斗数谈父母情.txt",
+    "extracted_file": "extracted/ziwei/ziwei_044.txt",
     "extracted_bytes": 200531
   },
   {
@@ -2446,7 +2446,7 @@
     "pages": 152,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_045_紫云_斗数与人生.txt",
+    "extracted_file": "extracted/ziwei/ziwei_045.txt",
     "extracted_bytes": 258641
   },
   {
@@ -2460,7 +2460,7 @@
     "pages": 126,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_046_紫云_斗数看人际关系.txt",
+    "extracted_file": "extracted/ziwei/ziwei_046.txt",
     "extracted_bytes": 173825
   },
   {
@@ -2474,7 +2474,7 @@
     "pages": 173,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_047_紫云_斗数论疾病.txt",
+    "extracted_file": "extracted/ziwei/ziwei_047.txt",
     "extracted_bytes": 220544
   },
   {
@@ -2488,7 +2488,7 @@
     "pages": 112,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_048_紫云-斗数论命.txt",
+    "extracted_file": "extracted/ziwei/ziwei_048.txt",
     "extracted_bytes": 213666
   },
   {
@@ -2512,11 +2512,11 @@
     "subcategory": "3、紫云系列全集",
     "rel": "3、深造阶段\\3、紫云系列全集\\紫云12-斗数论兄弟.pdf",
     "format": "pdf",
-    "size_mb": 30.0,
+    "size_mb": 30,
     "pages": 154,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_049_紫云12-斗数论兄弟.txt",
+    "extracted_file": "extracted/ziwei/ziwei_049.txt",
     "extracted_bytes": 299448
   },
   {
@@ -2544,7 +2544,7 @@
     "pages": 8,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_七杀.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_qisha.txt",
     "extracted_bytes": 28711
   },
   {
@@ -2558,7 +2558,7 @@
     "pages": 14,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_其他.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_qita.txt",
     "extracted_bytes": 39459
   },
   {
@@ -2572,7 +2572,7 @@
     "pages": 10,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_四化.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_sihua.txt",
     "extracted_bytes": 31589
   },
   {
@@ -2586,7 +2586,7 @@
     "pages": 7,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_天同.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_tiantong.txt",
     "extracted_bytes": 22729
   },
   {
@@ -2600,7 +2600,7 @@
     "pages": 7,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_天府.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_tianfu.txt",
     "extracted_bytes": 22603
   },
   {
@@ -2614,7 +2614,7 @@
     "pages": 11,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_天机.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_tianji.txt",
     "extracted_bytes": 37929
   },
   {
@@ -2628,7 +2628,7 @@
     "pages": 5,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_天梁.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_tianliang.txt",
     "extracted_bytes": 14218
   },
   {
@@ -2642,7 +2642,7 @@
     "pages": 4,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_天相.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_tianxiang.txt",
     "extracted_bytes": 13047
   },
   {
@@ -2656,7 +2656,7 @@
     "pages": 9,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_太阳.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_taiyang.txt",
     "extracted_bytes": 30600
   },
   {
@@ -2670,7 +2670,7 @@
     "pages": 6,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_太阴.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_taiyin.txt",
     "extracted_bytes": 16844
   },
   {
@@ -2684,7 +2684,7 @@
     "pages": 6,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_巨门.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_jumen.txt",
     "extracted_bytes": 16621
   },
   {
@@ -2698,7 +2698,7 @@
     "pages": 8,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_廉贞.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_lianzhen.txt",
     "extracted_bytes": 25338
   },
   {
@@ -2712,7 +2712,7 @@
     "pages": 9,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_昌曲.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_changqu.txt",
     "extracted_bytes": 25991
   },
   {
@@ -2726,7 +2726,7 @@
     "pages": 9,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_武曲.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_wuqu.txt",
     "extracted_bytes": 31919
   },
   {
@@ -2740,7 +2740,7 @@
     "pages": 6,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_火铃.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_huoling.txt",
     "extracted_bytes": 20343
   },
   {
@@ -2754,7 +2754,7 @@
     "pages": 9,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_破军.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_pojun.txt",
     "extracted_bytes": 32423
   },
   {
@@ -2768,7 +2768,7 @@
     "pages": 5,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_禄存.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_lucun.txt",
     "extracted_bytes": 16623
   },
   {
@@ -2782,7 +2782,7 @@
     "pages": 4,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_空劫.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_kongjie.txt",
     "extracted_bytes": 14505
   },
   {
@@ -2796,7 +2796,7 @@
     "pages": 10,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_紫微.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_ziwei.txt",
     "extracted_bytes": 34978
   },
   {
@@ -2810,7 +2810,7 @@
     "pages": 6,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_羊陀.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_yangtuo.txt",
     "extracted_bytes": 19208
   },
   {
@@ -2824,7 +2824,7 @@
     "pages": 9,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_贪狼.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_tanlang.txt",
     "extracted_bytes": 28055
   },
   {
@@ -2838,7 +2838,7 @@
     "pages": 4,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_辅弼.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_fubi.txt",
     "extracted_bytes": 12121
   },
   {
@@ -2852,7 +2852,7 @@
     "pages": 3,
     "tier": "A·核心",
     "status": "embedded-full",
-    "extracted_file": "extracted/ziwei/ziyun_xingqing_魁钺.txt",
+    "extracted_file": "extracted/ziwei/ziyun_xingqing_kuiyue.txt",
     "extracted_bytes": 7060
   },
   {
@@ -2880,7 +2880,7 @@
     "pages": 27,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_050_紫云派紫微斗数星曜赋性初中级授徒班讲义.txt",
+    "extracted_file": "extracted/ziwei/ziwei_050.txt",
     "extracted_bytes": 72086
   },
   {
@@ -2894,7 +2894,7 @@
     "pages": 13,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_051_紫云紫微斗数活盘班进阶班授徒讲义笔记手稿.txt",
+    "extracted_file": "extracted/ziwei/ziwei_051.txt",
     "extracted_bytes": 5268
   },
   {
@@ -2908,7 +2908,7 @@
     "pages": null,
     "tier": "A·核心",
     "status": "txt",
-    "extracted_file": "extracted/ziwei/ziwei_052_紫云语录.txt",
+    "extracted_file": "extracted/ziwei/ziwei_052.txt",
     "extracted_bytes": 7063
   },
   {
@@ -2922,7 +2922,7 @@
     "pages": 153,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_053_紫云斗数论子女.txt",
+    "extracted_file": "extracted/ziwei/ziwei_053.txt",
     "extracted_bytes": 203260
   },
   {
@@ -2936,7 +2936,7 @@
     "pages": null,
     "tier": "A·核心",
     "status": "txt",
-    "extracted_file": "extracted/ziwei/ziwei_054_紫微斗数红皮本星耀基础整理紫云学生.txt",
+    "extracted_file": "extracted/ziwei/ziwei_054.txt",
     "extracted_bytes": 117445
   },
   {
@@ -2964,7 +2964,7 @@
     "pages": 90,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_055_陈岳琦-正统飞星紫微斗数精美版.txt",
+    "extracted_file": "extracted/ziwei/ziwei_055.txt",
     "extracted_bytes": 134646
   },
   {
@@ -2978,7 +2978,7 @@
     "pages": 347,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_056_方外人紫微斗数手稿整理扫描版347页.txt",
+    "extracted_file": "extracted/ziwei/ziwei_056.txt",
     "extracted_bytes": 481482
   },
   {
@@ -2992,7 +2992,7 @@
     "pages": 212,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_057_方外人-开馆人紫微斗数01.txt",
+    "extracted_file": "extracted/ziwei/ziwei_057.txt",
     "extracted_bytes": 216712
   },
   {
@@ -3006,7 +3006,7 @@
     "pages": 184,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_058_方外人-开馆人紫微斗数02.txt",
+    "extracted_file": "extracted/ziwei/ziwei_058.txt",
     "extracted_bytes": 208280
   },
   {
@@ -3020,7 +3020,7 @@
     "pages": 44,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_059_方外人-河洛派紫微斗数集.txt",
+    "extracted_file": "extracted/ziwei/ziwei_059.txt",
     "extracted_bytes": 159177
   },
   {
@@ -3034,7 +3034,7 @@
     "pages": 485,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_060_方外人-飞星紫微斗数授课秘诀.txt",
+    "extracted_file": "extracted/ziwei/ziwei_060.txt",
     "extracted_bytes": 37579
   },
   {
@@ -3048,7 +3048,7 @@
     "pages": 112,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/ziwei/ziwei_061_紫微斗数开馆的第一本书.txt",
+    "extracted_file": "extracted/ziwei/ziwei_061.txt",
     "extracted_bytes": 51576
   },
   {
@@ -3062,7 +3062,7 @@
     "pages": 438,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_001_周易与预测学_第9版1.txt",
+    "extracted_file": "extracted/bazi/bazi_001.txt",
     "extracted_bytes": 669432
   },
   {
@@ -3076,7 +3076,7 @@
     "pages": 438,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_002_周易与预测学_第9版.txt",
+    "extracted_file": "extracted/bazi/bazi_002.txt",
     "extracted_bytes": 669426
   },
   {
@@ -3090,7 +3090,7 @@
     "pages": 4,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_003_老师傅关于八字分享的学习建议1.txt",
+    "extracted_file": "extracted/bazi/bazi_003.txt",
     "extracted_bytes": 5413
   },
   {
@@ -3104,7 +3104,7 @@
     "pages": 4,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_004_老师傅关于八字分享的学习建议.txt",
+    "extracted_file": "extracted/bazi/bazi_004.txt",
     "extracted_bytes": 5407
   },
   {
@@ -3118,7 +3118,7 @@
     "pages": 256,
     "tier": "B·入门",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_005_1邵伟华四柱预测学入门陈园著_邵伟华审_广州出版社1995入门推荐必.txt",
+    "extracted_file": "extracted/bazi/bazi_005.txt",
     "extracted_bytes": 339366
   },
   {
@@ -3132,7 +3132,7 @@
     "pages": 336,
     "tier": "B·入门",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_006_2四柱预测学邵伟华著_敦煌文艺出版社1993入门推荐必读.txt",
+    "extracted_file": "extracted/bazi/bazi_006.txt",
     "extracted_bytes": 464260
   },
   {
@@ -3146,7 +3146,7 @@
     "pages": 293,
     "tier": "B·入门",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_007_3中国古代算命术修订本_洪丕谟_姜玉珍_上海人民出版社1991.txt",
+    "extracted_file": "extracted/bazi/bazi_007.txt",
     "extracted_bytes": 429524
   },
   {
@@ -3160,7 +3160,7 @@
     "pages": 269,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_008_易天生命理约言.txt",
+    "extracted_file": "extracted/bazi/bazi_008.txt",
     "extracted_bytes": 176551
   },
   {
@@ -3188,7 +3188,7 @@
     "pages": 228,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_009_渊海子平_精美图文版_中国传统文化精华宋徐子平著_钟雷编2004.txt",
+    "extracted_file": "extracted/bazi/bazi_009.txt",
     "extracted_bytes": 272778
   },
   {
@@ -3216,7 +3216,7 @@
     "pages": 332,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_010_渊海子平白话全译_中国古代命书经典_宋徐子平著_赵嘉宁译2012.txt",
+    "extracted_file": "extracted/bazi/bazi_010.txt",
     "extracted_bytes": 604918
   },
   {
@@ -3230,7 +3230,7 @@
     "pages": 505,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_011_渊海子平白话图解_干支密码_宋徐子平_2010.txt",
+    "extracted_file": "extracted/bazi/bazi_011.txt",
     "extracted_bytes": 885467
   },
   {
@@ -3244,7 +3244,7 @@
     "pages": 245,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_012_古代命理探源全译本_袁树珊著_晓升译_19931.txt",
+    "extracted_file": "extracted/bazi/bazi_012.txt",
     "extracted_bytes": 402111
   },
   {
@@ -3258,7 +3258,7 @@
     "pages": 245,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_013_古代命理探源全译本_袁树珊著_晓升译_1993.txt",
+    "extracted_file": "extracted/bazi/bazi_013.txt",
     "extracted_bytes": 402105
   },
   {
@@ -3300,7 +3300,7 @@
     "pages": 51,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_014_造化玄钥繁体竖版_古籍原本彩本.txt",
+    "extracted_file": "extracted/bazi/bazi_014.txt",
     "extracted_bytes": 9544
   },
   {
@@ -3314,7 +3314,7 @@
     "pages": 423,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_015_千里命稿中国神秘文化通鉴_松卢主人_韦千里编著_1995.txt",
+    "extracted_file": "extracted/bazi/bazi_015.txt",
     "extracted_bytes": 373436
   },
   {
@@ -3328,7 +3328,7 @@
     "pages": 380,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_016_命谱润德堂丛书六种_清袁树珊著_谢陆军编_郑同校_北京燕山出版社20.txt",
+    "extracted_file": "extracted/bazi/bazi_016.txt",
     "extracted_bytes": 808021
   },
   {
@@ -3342,7 +3342,7 @@
     "pages": 534,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_017_滴天髓征义白话全译_中国古代占卜经典_明刘基撰_民国徐乐吾订正_孙正.txt",
+    "extracted_file": "extracted/bazi/bazi_017.txt",
     "extracted_bytes": 882542
   },
   {
@@ -3356,7 +3356,7 @@
     "pages": 343,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_018_滴天髓补注白话全译_中国古代占卜经典_明刘基撰_孙正治注_中医古籍出.txt",
+    "extracted_file": "extracted/bazi/bazi_018.txt",
     "extracted_bytes": 612646
   },
   {
@@ -3440,7 +3440,7 @@
     "pages": 449,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_019_协纪辨方书上_文白对照_足本全译_钦定四库全书_子部清允禄撰_孙正治.txt",
+    "extracted_file": "extracted/bazi/bazi_019.txt",
     "extracted_bytes": 809499
   },
   {
@@ -3454,7 +3454,7 @@
     "pages": 482,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_020_协纪辨方书下_文白对照_足本全译_钦定四库全书_子部清允禄撰_孙正治.txt",
+    "extracted_file": "extracted/bazi/bazi_020.txt",
     "extracted_bytes": 827810
   },
   {
@@ -3468,7 +3468,7 @@
     "pages": 465,
     "tier": "C·扩展",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_021_协纪辨方书中_文白对照_足本全译_钦定四库全书_子部清允禄撰_孙正治.txt",
+    "extracted_file": "extracted/bazi/bazi_021.txt",
     "extracted_bytes": 641731
   },
   {
@@ -3482,7 +3482,7 @@
     "pages": 490,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_022_玉照定真经白话详解图解本_四库全书白话图解_术数_文渊阁足本_晋郭璞.txt",
+    "extracted_file": "extracted/bazi/bazi_022.txt",
     "extracted_bytes": 593828
   },
   {
@@ -3496,7 +3496,7 @@
     "pages": 62,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_023_玉照定真经繁体竖版_四库全书珍本初集术数子部_郭璞撰.txt",
+    "extracted_file": "extracted/bazi/bazi_023.txt",
     "extracted_bytes": 36082
   },
   {
@@ -3510,7 +3510,7 @@
     "pages": 277,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_024_五行精纪命理通考五行渊微宋廖中著_郑同译_华龄出版社2010.txt",
+    "extracted_file": "extracted/bazi/bazi_024.txt",
     "extracted_bytes": 573807
   },
   {
@@ -3524,7 +3524,7 @@
     "pages": 368,
     "tier": "A·核心",
     "status": "ocr",
-    "extracted_file": "extracted/bazi/bazi_025_兰台妙选评注增订版_繁体竖版_增订四库术数类古籍稀见版会刊_明万民英.txt",
+    "extracted_file": "extracted/bazi/bazi_025.txt",
     "extracted_bytes": 239622
   },
   {

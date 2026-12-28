@@ -126,6 +126,11 @@ export function searchKnowledge(args: KnowledgeSearchArgs, pluginRoot: string): 
     throw new Error(`query 正则无效：${e instanceof Error ? e.message : String(e)}`);
   }
   const book = args.book?.trim().toLowerCase();
+  const bookNumPrefix = book?.match(/((?:bazi|daliuren|ziwei)_\d{3})_/)?.[1];
+  const bookZiyunKey = book?.match(/ziyun_xingqing_([^./\\]+)/)?.[1];
+  const bookZiyunAlt = bookZiyunKey
+    ? (LEGACY_ZIYUN_ALIAS[bookZiyunKey] ?? REVERSE_ZIYUN_ALIAS[bookZiyunKey])
+    : undefined;
   const results: KnowledgeSearchHit[] = [];
   for (const { file, abs } of collectFiles(knowledgeDir, system)) {
     let text: string;
@@ -135,7 +140,17 @@ export function searchKnowledge(args: KnowledgeSearchArgs, pluginRoot: string): 
       continue;
     }
     const title = titleFor(text, file.split("/").pop() ?? file);
-    if (book && !file.toLowerCase().includes(book) && !title.toLowerCase().includes(book)) continue;
+    const fileLc = file.toLowerCase();
+    const titleLc = title.toLowerCase();
+    if (
+      book &&
+      !fileLc.includes(book) &&
+      !titleLc.includes(book) &&
+      !(bookNumPrefix && fileLc.includes(bookNumPrefix)) &&
+      !(bookZiyunAlt && (fileLc.includes(`ziyun_xingqing_${bookZiyunAlt}`) || titleLc.includes(bookZiyunAlt)))
+    ) {
+      continue;
+    }
     const lines = text.split(/\r?\n/);
     let page: number | null = null;
     for (let i = 0; i < lines.length; i++) {
@@ -167,6 +182,65 @@ export function searchKnowledge(args: KnowledgeSearchArgs, pluginRoot: string): 
   return { query: args.query, system, knowledgeDir, count: results.length, results };
 }
 
+const LEGACY_ZIYUN_ALIAS: Record<string, string> = {
+  "七杀": "qisha",
+  "其他": "qita",
+  "四化": "sihua",
+  "天同": "tiantong",
+  "天府": "tianfu",
+  "天机": "tianji",
+  "天梁": "tianliang",
+  "天相": "tianxiang",
+  "太阳": "taiyang",
+  "太阴": "taiyin",
+  "巨门": "jumen",
+  "廉贞": "lianzhen",
+  "昌曲": "changqu",
+  "武曲": "wuqu",
+  "火铃": "huoling",
+  "破军": "pojun",
+  "禄存": "lucun",
+  "空劫": "kongjie",
+  "紫微": "ziwei",
+  "羊陀": "yangtuo",
+  "贪狼": "tanlang",
+  "辅弼": "fubi",
+  "魁钺": "kuiyue",
+};
+
+const REVERSE_ZIYUN_ALIAS: Record<string, string> = Object.fromEntries(
+  Object.entries(LEGACY_ZIYUN_ALIAS).map(([zh, py]) => [py, zh]),
+);
+
+function resolveLegacyKnowledgeRel(rel: string, knowledgeDir: string): string {
+  if (existsSync(resolve(knowledgeDir, rel))) return rel;
+  // 1. Legacy Chinese filename -> new ASCII filename
+  const numMatch = rel.match(/^(extracted\/(?:bazi|daliuren|ziwei)\/(?:bazi|daliuren|ziwei)_\d{3})_.+\.txt$/);
+  if (numMatch) {
+    const candidate = `${numMatch[1]}.txt`;
+    if (existsSync(resolve(knowledgeDir, candidate))) return candidate;
+  }
+  // 2. New ASCII numbered filename -> external legacy Chinese directory (DIVINATION_KNOWLEDGE_DIR)
+  const asciiNumMatch = rel.match(/^extracted\/(bazi|daliuren|ziwei)\/((?:bazi|daliuren|ziwei)_\d{3})\.txt$/);
+  if (asciiNumMatch) {
+    const sysDir = resolve(knowledgeDir, "extracted", asciiNumMatch[1]!);
+    const prefix = `${asciiNumMatch[2]}_`;
+    if (existsSync(sysDir)) {
+      const hit = readdirSync(sysDir).find((n) => n.startsWith(prefix) && n.endsWith(".txt"));
+      if (hit) return `extracted/${asciiNumMatch[1]}/${hit}`;
+    }
+  }
+  // 3. Ziyun star files: bidirectional Chinese <-> pinyin fallback
+  const zyMatch = rel.match(/^(extracted\/ziwei\/ziyun_xingqing_)(.+)\.txt$/);
+  const starKey = zyMatch?.[2];
+  const altKey = starKey ? (LEGACY_ZIYUN_ALIAS[starKey] ?? REVERSE_ZIYUN_ALIAS[starKey]) : undefined;
+  if (zyMatch && altKey) {
+    const candidate = `${zyMatch[1]}${altKey}.txt`;
+    if (existsSync(resolve(knowledgeDir, candidate))) return candidate;
+  }
+  return rel;
+}
+
 export function readKnowledge(
   args: { file: string; page?: number; maxChars?: number },
   pluginRoot: string,
@@ -177,10 +251,11 @@ export function readKnowledge(
       "未找到知识库目录。请确认插件目录下存在 knowledge/（extracted、curated 或 catalog.json）；也可用 DIVINATION_KNOWLEDGE_DIR 指向知识库。",
     );
   }
-  const rel = args.file.replace(/\\/g, "/").replace(/^\/+/, "");
-  if (rel.split("/").includes("..") || isAbsolute(rel)) {
+  const rawRel = args.file.replace(/\\/g, "/").replace(/^\/+/, "");
+  if (rawRel.split("/").includes("..") || isAbsolute(rawRel)) {
     throw new Error("file 必须是 knowledge/ 下的相对路径，不能包含 .. 或绝对路径。");
   }
+  const rel = resolveLegacyKnowledgeRel(rawRel, knowledgeDir);
   const abs = resolve(knowledgeDir, rel);
   const rootWithSep = knowledgeDir.endsWith(sep) ? knowledgeDir : knowledgeDir + sep;
   if (abs !== knowledgeDir && !abs.startsWith(rootWithSep)) {

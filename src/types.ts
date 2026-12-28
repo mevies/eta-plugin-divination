@@ -37,6 +37,8 @@ export interface DivinationPluginConfig {
   ziweiAlgorithm: ZiweiAlgorithm;
   daliurenNobleRule: DaliurenNobleRule;
   daliurenYueJiangMode: DaliurenYueJiangMode;
+  /** Whether chart tools emit <30KB widgetHtml in JSON output (default true; set DIVINATION_INCLUDE_WIDGET=false in CLI DSH to save tokens) */
+  includeWidget?: boolean;
 }
 
 // ============================================================================
@@ -896,24 +898,26 @@ export interface DivinationHistoryRecord {
 export interface LiuyaoToolOutput extends LiuyaoChartResult {
   recordId?: string;
   plainTextBoard: string;
-  widgetHtml: string;
+  widgetHtml?: string;
   artifactWrittenTo?: string;
 }
 
 export interface ZiweiToolOutput extends ZiweiChartResult {
   recordId?: string;
   plainTextBoard: string;
-  widgetHtml: string;
+  widgetHtml?: string;
   artifactWrittenTo?: string;
 }
 
 export interface DaliurenToolOutput extends DaliurenChartResult {
   recordId?: string;
   plainTextBoard: string;
-  widgetHtml: string;
+  widgetHtml?: string;
   artifactWrittenTo?: string;
 }
 
 export interface BaziToolOutput extends BaziChartResult {
   recordId?: string;
+  widgetHtml?: string;
+  artifactWrittenTo?: string;
 }

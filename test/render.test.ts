@@ -1,8 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import vm from "node:vm";
+import { castBaziChart } from "../src/engines/bazi";
 import { castDaliurenChart } from "../src/engines/daliuren";
 import { castLiuyaoChart } from "../src/engines/liuyao";
 import { buildZiweiChart } from "../src/engines/ziwei";
+import { renderBaziArtifactHtml, renderBaziWidgetHtml } from "../src/render/bazi-html";
 import { renderDaliurenArtifactHtml, renderDaliurenWidgetHtml } from "../src/render/daliuren-html";
 import { renderLiuyaoArtifactHtml, renderLiuyaoWidgetHtml } from "../src/render/liuyao-html";
 import {
@@ -368,5 +370,53 @@ describe("Interactive HTML & Plain-Text Board Renderers (Eta DESIGN.md & Sandbox
     chuanRows[2]!.click(); // 末传
     expect(chuanRows[2]!.getAttribute("data-active")).toBe("true");
     expect(inspector?.textContent).toContain("【末传·归计门】");
+  });
+
+  test("BaZi Four-Pillars & DaYun widgetHtml (< 30KB) and artifactHtml pass sandbox click inspector checks", () => {
+    const chart = castBaziChart({
+      birth: {
+        name: "测试乾造",
+        solarDate: "1996-05-01",
+        time: "06:00",
+        gender: "male",
+        longitude: 116.4,
+      },
+      targetYear: 2027,
+    });
+
+    const widget = renderBaziWidgetHtml(chart);
+    const widgetBytes = Buffer.byteLength(widget, "utf8");
+    expect(widgetBytes).toBeLessThan(30 * 1024);
+    expect(widget).toContain("border-radius: 0px");
+    expect(widget).toContain("60ms linear");
+    expect(widget).toContain("八字四柱盘 · 测试乾造");
+    expect(widget.toLowerCase()).not.toContain("<!doctype");
+
+    const artifact = renderBaziArtifactHtml(chart);
+    expect(artifact.toLowerCase()).toContain("<!doctype html>");
+    expect(artifact).not.toMatch(/localStorage|sessionStorage|indexedDB|document\.cookie|https?:\/\//i);
+
+    const dom = runInRestrictedSandbox(artifact);
+    const cols = dom.allNodes.filter((n) => n.classes.has("bz-col"));
+    expect(cols.length).toBe(4);
+    const dayuns = dom.allNodes.filter((n) => n.classes.has("bz-dy"));
+    expect(dayuns.length).toBeGreaterThan(5);
+    const liuyues = dom.allNodes.filter((n) => n.classes.has("bz-ly-cell"));
+    expect(liuyues.length).toBe(12);
+
+    const inspector = dom.allNodes.find((n) => n.getAttribute("data-role") === "bz-inspector");
+    expect(inspector).toBeDefined();
+
+    cols[1]!.click(); // 月柱
+    expect(cols[1]!.getAttribute("data-active")).toBe("true");
+    expect(inspector?.textContent).toContain("月柱 壬辰");
+
+    dayuns[2]!.click();
+    expect(dayuns[2]!.getAttribute("data-active")).toBe("true");
+    expect(inspector?.textContent).toContain("大运第");
+
+    liuyues[0]!.click();
+    expect(liuyues[0]!.getAttribute("data-active")).toBe("true");
+    expect(inspector?.textContent).toContain("2027年");
   });
 });

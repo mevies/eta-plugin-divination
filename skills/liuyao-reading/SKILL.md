@@ -12,7 +12,7 @@ description: "专业六爻京房纳甲断卦规程（《周易》《黄金策》
 ## 一、铁律与反幻觉边界（最高优先级）
 
 1. **100% 依赖确定性工具，严禁心算排盘**：
-   - 任何六爻起卦或装卦请求，**必须首先调用** `liuyao_cast` 工具（在 Eta 会话中工具名通常显示为 `divination__liuyao_cast` 或 `liuyao_cast`）。
+   - 任何六爻起卦或装卦请求，**必须首先调用** `liuyao_cast` 工具（按当前宿主工具列表调用 `liuyao_cast`、`divination__liuyao_cast` 或 `mcp__divination__liuyao_cast`）。
    - 四柱节气、日辰月建、旬空二支、本卦/变卦八宫归属、世应爻位、《周易·大象传》（`greatImage`）、384 爻辞（`yaoCi`）、浑天甲子干支、六亲、六神、伏神、生克标签及命中的古典歌诀（`classicalNotes`），**一律以 `liuyao_cast` 返回的 `fourPillars`、`primaryHexagram`、`changedHexagram`、`lines[6]`、`hexagramTags` 与 `classicalNotes` 字段为准**。
    - **严禁**大模型脱离工具输出自行推算任何天干地支、自行编造地支六冲六合或篡改卦名爻辞。
 2. **100% 确定性原典引用 + 白话讲透（严禁杜撰伪古文）**：
@@ -38,13 +38,13 @@ description: "专业六爻京房纳甲断卦规程（《周易》《黄金策》
    - 若当前宿主会话提供 `show_widget`（部分新版 Eta 宿主命名为同签名的 `show_html`）工具：
      1. 若本会话尚未调用过 `visualize_read_me`，先静默调用一次 `visualize_read_me({ modules: ["interactive"] })`（不要在回复中提及该准备步骤）。
      2. 调用 `show_widget({ i_have_seen_read_me: true, title: "<本卦名> -> <变卦名> · 六爻纳甲盘", widget_code: result.widgetHtml })`（若工具名为 `show_html` 则调用 `show_html`，入参完全一致），直接传入 `liuyao_cast` 返回的 `widgetHtml`（已严格控制在 `< 30KB` 且适配 Eta 直角深浅色主题），**严禁手写篡改或截断 `widgetHtml`**。
-   - 若当前运行在外部 IM 渠道（微信 / Telegram / Discord 等不支持渲染 Widget 的纯文本端），在回复开头附上代码块包裹的 `result.plainTextBoard`。
+   - 若当前会话未注册 `show_widget` / `show_html`（如独立 CLI DeepSeek Harness / DSH，或微信 / Telegram / Discord 等纯文本渠道），排盘时传 `includeWidget: false` 省去 HTML 上下文，直接附上代码块包裹的 `result.plainTextBoard`，切勿调用未注册的工具。
 3. **历史复盘与应验反馈**：
    - 当用户反馈某次占卜的实际结果时，先用 `divination_history({ action: "list", type: "liuyao", query: "..." })` 定位 `recordId`，再调用 `divination_history({ action: "record_feedback", recordId, feedback: "...", outcome: "accurate" | "partial" | "inaccurate" | "pending" })` 原子写入应验记录。
 
 ### 2.2 定时自动化工作流（Eta Automations / Routines）
 
-在 Eta 无人值守定时 Routine（Captain 会话，工作目录为独立 Routine 运行目录）中，**不调用 `show_widget`**，严格按以下顺序执行：
+仅当运行在提供 `publish_artifact` / `report` / `handoff` 工具的 Eta 无人值守定时 Routine（Captain 会话）中时，**不调用 `show_widget`**，按以下顺序执行（独立 DSH 无上述工具时跳过本节，直接输出 Markdown）：
 
 1. **读取前次交接状态**：阅读系统注入的上一次 `handoff` 笔记（或按需调用 `list_runs` 查看近期反馈），了解昨日卦象关注点与待核验事项。
 2. **排盘并直写独立 HTML 盘面**：

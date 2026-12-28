@@ -12,7 +12,7 @@ description: "正统大六壬解课规程（《壬归》八门提纲、《大六
 ## 一、铁律与反幻觉边界（最高优先级）
 
 1. **100% 依赖确定性工具，严禁心算式盘**：
-   - 凡涉及大六壬起课、装盘或排四课三传，**必须首先调用** `daliuren_cast` 工具（在 Eta 会话中通常名为 `divination__daliuren_cast` 或 `daliuren_cast`）。
+   - 凡涉及大六壬起课、装盘或排四课三传，**必须首先调用** `daliuren_cast` 工具（按当前宿主工具列表调用 `daliuren_cast`、`divination__daliuren_cast` 或 `mcp__divination__daliuren_cast`）。
    - 真太阳时四柱、二十四节气中气换月将、十干寄宫、天地盘十二宫加临、四课上下生克、九宗门（贼克/比用/涉害归家计克/遥克/昴星/别责/八专/伏吟/反吟）发三传、昼夜贵人顺逆布十二天将、旬遁干与空亡陷空、本命行年、25 项神煞及命中的课体原典，**一律以 `daliuren_cast` 返回的 JSON 为唯一事实来源**。
    - **严禁**大模型脱离工具输出自行心算月将加占时、自行推算涉害深浅克数、自行排布天将顺逆或篡改三传干支。
 2. **100% 确定性原典引用 + 白话讲透（严禁杜撰伪古文）**：
@@ -37,13 +37,13 @@ description: "正统大六壬解课规程（《壬归》八门提纲、《大六
    - 若当前宿主会话支持 `show_widget`（或同签名的 `show_html`）：
      1. 若本会话尚未调用过 `visualize_read_me`，先静默调用一次 `visualize_read_me({ modules: ["interactive"] })`。
      2. 调用 `show_widget({ i_have_seen_read_me: true, title: "<日柱>日 <月将>将<占时>时 · <九宗门>式盘", widget_code: result.widgetHtml })`，原样传入工具生成的 `< 30KB` 传统外十二宫+内四课三传交互方盘 HTML，**严禁手改或截断 HTML**。
-   - 若在纯文本外部 IM 渠道，附上代码块包裹的 `result.plainTextBoard`。
+   - 若当前会话未注册 `show_widget` / `show_html`（如独立 CLI DeepSeek Harness / DSH 或纯文本外部 IM 渠道），排盘时传 `includeWidget: false` 省去 HTML 上下文，附上代码块包裹的 `result.plainTextBoard`，切勿调用未注册工具。
 3. **历史存档与应验闭环**：
    - 默认 `saveHistory: true` 会自动写入 `lr_` 前缀记录；事后用户反馈结果时，调用 `divination_history({ action: "record_feedback", recordId, feedback, outcome })` 闭环归档。
 
 ### 2.2 定时自动化工作流（Eta Automations / Routines）
 
-在无人值守 Routine 中，传入基于当前运行目录解析后的绝对路径 `artifactHtmlPath`（如 `path.resolve("chart-daliuren/index.html")`），再用 `publish_artifact({ path: "chart-daliuren", title: "大六壬式盘" })` 发布独立交互方盘，随后调用 `report` 输出断语、`handoff` 留存交接笔记。
+仅当运行在提供 `publish_artifact` / `report` / `handoff` 工具的 Eta 无人值守 Routine 中时，传入基于当前运行目录解析后的绝对路径 `artifactHtmlPath`（如 `path.resolve("chart-daliuren/index.html")`），再用 `publish_artifact({ path: "chart-daliuren", title: "大六壬式盘" })` 发布独立交互方盘，随后调用 `report` 输出断语、`handoff` 留存交接笔记（独立 DSH 无上述工具时直接输出 Markdown）。
 
 ---
 
