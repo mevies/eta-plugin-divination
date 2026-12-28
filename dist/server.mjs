@@ -55216,6 +55216,9 @@ function searchKnowledge(args, pluginRoot) {
     throw new Error(`query \u6B63\u5219\u65E0\u6548\uFF1A${e instanceof Error ? e.message : String(e)}`);
   }
   const book = args.book?.trim().toLowerCase();
+  const bookNumPrefix = book?.match(/((?:bazi|daliuren|ziwei)_\d{3})_/)?.[1];
+  const bookZiyunKey = book?.match(/ziyun_xingqing_([^./\\]+)/)?.[1];
+  const bookZiyunAlt = bookZiyunKey ? LEGACY_ZIYUN_ALIAS[bookZiyunKey] ?? REVERSE_ZIYUN_ALIAS[bookZiyunKey] : void 0;
   const results = [];
   for (const { file, abs } of collectFiles(knowledgeDir, system)) {
     let text;
@@ -55225,7 +55228,11 @@ function searchKnowledge(args, pluginRoot) {
       continue;
     }
     const title = titleFor(text, file.split("/").pop() ?? file);
-    if (book && !file.toLowerCase().includes(book) && !title.toLowerCase().includes(book)) continue;
+    const fileLc = file.toLowerCase();
+    const titleLc = title.toLowerCase();
+    if (book && !fileLc.includes(book) && !titleLc.includes(book) && !(bookNumPrefix && fileLc.includes(bookNumPrefix)) && !(bookZiyunAlt && (fileLc.includes(`ziyun_xingqing_${bookZiyunAlt}`) || titleLc.includes(bookZiyunAlt)))) {
+      continue;
+    }
     const lines = text.split(/\r?\n/);
     let page = null;
     for (let i = 0; i < lines.length; i++) {
@@ -55281,6 +55288,9 @@ var LEGACY_ZIYUN_ALIAS = {
   "\u8F85\u5F3C": "fubi",
   "\u9B41\u94BA": "kuiyue"
 };
+var REVERSE_ZIYUN_ALIAS = Object.fromEntries(
+  Object.entries(LEGACY_ZIYUN_ALIAS).map(([zh, py]) => [py, zh])
+);
 function resolveLegacyKnowledgeRel(rel, knowledgeDir) {
   if (existsSync(resolve2(knowledgeDir, rel))) return rel;
   const numMatch = rel.match(/^(extracted\/(?:bazi|daliuren|ziwei)\/(?:bazi|daliuren|ziwei)_\d{3})_.+\.txt$/);
@@ -55288,10 +55298,20 @@ function resolveLegacyKnowledgeRel(rel, knowledgeDir) {
     const candidate = `${numMatch[1]}.txt`;
     if (existsSync(resolve2(knowledgeDir, candidate))) return candidate;
   }
+  const asciiNumMatch = rel.match(/^extracted\/(bazi|daliuren|ziwei)\/((?:bazi|daliuren|ziwei)_\d{3})\.txt$/);
+  if (asciiNumMatch) {
+    const sysDir = resolve2(knowledgeDir, "extracted", asciiNumMatch[1]);
+    const prefix = `${asciiNumMatch[2]}_`;
+    if (existsSync(sysDir)) {
+      const hit = readdirSync(sysDir).find((n) => n.startsWith(prefix) && n.endsWith(".txt"));
+      if (hit) return `extracted/${asciiNumMatch[1]}/${hit}`;
+    }
+  }
   const zyMatch = rel.match(/^(extracted\/ziwei\/ziyun_xingqing_)(.+)\.txt$/);
   const starKey = zyMatch?.[2];
-  if (zyMatch && starKey && LEGACY_ZIYUN_ALIAS[starKey]) {
-    const candidate = `${zyMatch[1]}${LEGACY_ZIYUN_ALIAS[starKey]}.txt`;
+  const altKey = starKey ? LEGACY_ZIYUN_ALIAS[starKey] ?? REVERSE_ZIYUN_ALIAS[starKey] : void 0;
+  if (zyMatch && altKey) {
+    const candidate = `${zyMatch[1]}${altKey}.txt`;
     if (existsSync(resolve2(knowledgeDir, candidate))) return candidate;
   }
   return rel;

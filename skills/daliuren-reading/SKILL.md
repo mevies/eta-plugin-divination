@@ -37,7 +37,7 @@ description: "正统大六壬解课规程（《壬归》八门提纲、《大六
    - 若当前宿主会话支持 `show_widget`（或同签名的 `show_html`）：
      1. 若本会话尚未调用过 `visualize_read_me`，先静默调用一次 `visualize_read_me({ modules: ["interactive"] })`。
      2. 调用 `show_widget({ i_have_seen_read_me: true, title: "<日柱>日 <月将>将<占时>时 · <九宗门>式盘", widget_code: result.widgetHtml })`，原样传入工具生成的 `< 30KB` 传统外十二宫+内四课三传交互方盘 HTML，**严禁手改或截断 HTML**。
-   - 若当前会话未注册 `show_widget` / `show_html`（如独立 CLI DeepSeek Harness / DSH 或纯文本外部 IM 渠道），附上代码块包裹的 `result.plainTextBoard`，切勿调用未注册工具。
+   - 若当前会话未注册 `show_widget` / `show_html`（如独立 CLI DeepSeek Harness / DSH 或纯文本外部 IM 渠道），排盘时传 `includeWidget: false` 省去 HTML 上下文，附上代码块包裹的 `result.plainTextBoard`，切勿调用未注册工具。
 3. **历史存档与应验闭环**：
    - 默认 `saveHistory: true` 会自动写入 `lr_` 前缀记录；事后用户反馈结果时，调用 `divination_history({ action: "record_feedback", recordId, feedback, outcome })` 闭环归档。
 

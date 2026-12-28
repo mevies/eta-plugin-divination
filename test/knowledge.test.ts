@@ -67,5 +67,47 @@ describe("bundled three-library knowledge corpus", () => {
     const legacyZiyun = readKnowledge({ file: "extracted/ziwei/ziyun_xingqing_紫微.txt", maxChars: 300 }, ROOT);
     expect(legacyZiyun.file).toBe("extracted/ziwei/ziyun_xingqing_ziwei.txt");
     expect(legacyZiyun.text).toContain("紫微");
+
+    // Legacy combined filename passed as book filter in knowledge_search
+    const legacyBookSearch = searchKnowledge(
+      { query: "子平", system: "bazi", book: "bazi_009_渊海子平", limit: 3 },
+      ROOT,
+    );
+    expect(legacyBookSearch.count).toBeGreaterThan(0);
+    expect(legacyBookSearch.results[0]?.file).toBe("extracted/bazi/bazi_009.txt");
+  });
+
+  test("DIVINATION_KNOWLEDGE_DIR external un-renamed Chinese corpus remains readable via new ASCII paths", async () => {
+    const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const tmpKb = mkdtempSync(join(tmpdir(), "dsh-legacy-kb-"));
+    const prev = process.env.DIVINATION_KNOWLEDGE_DIR;
+    try {
+      mkdirSync(join(tmpKb, "extracted", "daliuren"), { recursive: true });
+      mkdirSync(join(tmpKb, "extracted", "ziwei"), { recursive: true });
+      writeFileSync(
+        join(tmpKb, "extracted", "daliuren", "daliuren_004_大六壬指南.txt"),
+        "# 《大六壬指南》\n=== PDF p.1 ===\n陈公献大六壬指南测试页",
+        "utf8",
+      );
+      writeFileSync(
+        join(tmpKb, "extracted", "ziwei", "ziyun_xingqing_紫微.txt"),
+        "# 紫云星情之紫微\n紫微帝座测试",
+        "utf8",
+      );
+      process.env.DIVINATION_KNOWLEDGE_DIR = tmpKb;
+
+      const r1 = readKnowledge({ file: "extracted/daliuren/daliuren_004.txt", page: 1 }, ROOT);
+      expect(r1.file).toBe("extracted/daliuren/daliuren_004_大六壬指南.txt");
+      expect(r1.text).toContain("陈公献大六壬指南测试页");
+
+      const r2 = readKnowledge({ file: "extracted/ziwei/ziyun_xingqing_ziwei.txt" }, ROOT);
+      expect(r2.file).toBe("extracted/ziwei/ziyun_xingqing_紫微.txt");
+      expect(r2.text).toContain("紫微帝座测试");
+    } finally {
+      if (prev === undefined) delete process.env.DIVINATION_KNOWLEDGE_DIR;
+      else process.env.DIVINATION_KNOWLEDGE_DIR = prev;
+      rmSync(tmpKb, { recursive: true, force: true });
+    }
   });
 });

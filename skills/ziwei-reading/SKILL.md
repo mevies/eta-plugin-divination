@@ -37,7 +37,7 @@ description: "专业紫微斗数本命与流运解盘规程（三合格局、四
    - 若当前宿主会话支持 `show_widget`（部分新版 Eta 宿主命名为同签名的 `show_html`）：
      1. 若本会话尚未调用过 `visualize_read_me`，先静默调用一次 `visualize_read_me({ modules: ["interactive"] })`（不在正文中提及）。
      2. 调用 `show_widget({ i_have_seen_read_me: true, title: "<命主> · 紫微斗数十二宫交互盘", widget_code: result.widgetHtml })`（若会话工具名为 `show_html` 则调用 `show_html`，参数一致），原样传入 `ziwei_chart` 生成的 `widgetHtml`（严格 `< 30KB`，内置本命/大限/流年/流日叠宫切换与点击宫位三方四正高亮）。
-   - 若当前会话未注册 `show_widget` / `show_html`（如独立 CLI DeepSeek Harness / DSH 或纯文本 IM 渠道），直接引用 `result.plainTextBoard` 展示结构化摘要，切勿调用未注册工具。
+   - 若当前会话未注册 `show_widget` / `show_html`（如独立 CLI DeepSeek Harness / DSH 或纯文本 IM 渠道），排盘时传 `includeWidget: false` 省去 HTML 上下文，直接引用 `result.plainTextBoard` 展示结构化摘要，切勿调用未注册工具。
 
 ### 2.2 每日与每月定时自动化工作流（Eta Automations / Routines）
 

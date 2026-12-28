@@ -12,7 +12,7 @@ description: "专业四柱八字解命规程（《滴天髓》气势、《穷通
 > - **工具名自适应**：按当前会话实际注册的工具名调用 `bazi_chart`、`divination_profiles`、`divination_history`（`type: "bazi"`）、`knowledge_search`、`knowledge_read`（在不同宿主/运行时下可能显示为无前缀名、`divination__bazi_chart` 或 `mcp__divination__bazi_chart`）。
 > - **盘面渲染按当前可用工具分支**：
 >   1. **对话宿主提供 `show_html` 或 `show_widget`（如 Eta 桌面/Web 会话）且返回含 `widgetHtml`**：本会话首次使用时先静默调用一次 `visualize_read_me({ modules: ["interactive"] })`，再调用 `show_html`（或同签名的 `show_widget`）原样渲染 `result.widgetHtml`（`< 30KB` 四柱大运流月交互盘），严禁手改或截断 HTML。
->   2. **当前会话无 `show_html` / `show_widget`（如独立 CLI DSH 或纯文本 IM 渠道）**：直接展示代码块包裹的 `plainTextBoard`（独立 DSH 可在 MCP `env` 中设 `DIVINATION_INCLUDE_WIDGET=false` 或传 `includeWidget: false` 省去 HTML 上下文），**切勿调用当前会话未注册的工具**。
+>   2. **当前会话无 `show_html` / `show_widget`（如独立 CLI DSH 或纯文本 IM 渠道）**：调用排盘工具时主动传 `includeWidget: false`（或在 DSH MCP `env` 中设 `DIVINATION_INCLUDE_WIDGET=false`）省去 HTML 字段，直接展示代码块包裹的 `plainTextBoard`，**切勿调用当前会话未注册的工具**。
 >   3. **定时自动化会话（工具列表含 `publish_artifact` / `report` / `handoff`，即 Eta Routines）**：传入基于当前工作目录解析的绝对路径 `artifactHtmlPath`（如 `path.resolve("chart-bazi/index.html")`），调用 `publish_artifact` 发布独立交互盘，再用 `report` 输出解读、`handoff` 留存交接笔记；独立 DSH 无上述工具时直接输出或保存 Markdown。
 > - **参数与数据隔离**：默认经度、真太阳时、早晚子时 `split` 由宿主 MCP 配置注入；流年以**立春**为界。档案与历史仅保存在本机 `${PLUGIN_DATA}`（Eta 默认为 `~/.eta/plugins/data/divination`，独立 DSH 通常为 `~/.dsh/data/divination`）。
 > - **知识源边界**：唯一八字知识源是 `bazi_chart` 确定性输出 + 本技能 + `references/classics.md` + `references/library.md`（配合 `knowledge_search` / `knowledge_read` 检索随插件分发的 `knowledge/`）。

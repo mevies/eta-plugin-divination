@@ -38,7 +38,7 @@ description: "专业六爻京房纳甲断卦规程（《周易》《黄金策》
    - 若当前宿主会话提供 `show_widget`（部分新版 Eta 宿主命名为同签名的 `show_html`）工具：
      1. 若本会话尚未调用过 `visualize_read_me`，先静默调用一次 `visualize_read_me({ modules: ["interactive"] })`（不要在回复中提及该准备步骤）。
      2. 调用 `show_widget({ i_have_seen_read_me: true, title: "<本卦名> -> <变卦名> · 六爻纳甲盘", widget_code: result.widgetHtml })`（若工具名为 `show_html` 则调用 `show_html`，入参完全一致），直接传入 `liuyao_cast` 返回的 `widgetHtml`（已严格控制在 `< 30KB` 且适配 Eta 直角深浅色主题），**严禁手写篡改或截断 `widgetHtml`**。
-   - 若当前会话未注册 `show_widget` / `show_html`（如独立 CLI DeepSeek Harness / DSH，或微信 / Telegram / Discord 等纯文本渠道），直接附上代码块包裹的 `result.plainTextBoard`，切勿调用未注册的工具。
+   - 若当前会话未注册 `show_widget` / `show_html`（如独立 CLI DeepSeek Harness / DSH，或微信 / Telegram / Discord 等纯文本渠道），排盘时传 `includeWidget: false` 省去 HTML 上下文，直接附上代码块包裹的 `result.plainTextBoard`，切勿调用未注册的工具。
 3. **历史复盘与应验反馈**：
    - 当用户反馈某次占卜的实际结果时，先用 `divination_history({ action: "list", type: "liuyao", query: "..." })` 定位 `recordId`，再调用 `divination_history({ action: "record_feedback", recordId, feedback: "...", outcome: "accurate" | "partial" | "inaccurate" | "pending" })` 原子写入应验记录。
 
