@@ -7,7 +7,7 @@ const ROOT = resolve(import.meta.dir, "..");
 const KB = join(ROOT, "knowledge");
 
 describe("bundled three-library knowledge corpus", () => {
-  test("all 254 catalog entries are extracted and present in the repo", () => {
+  test("all 265 catalog entries are extracted and present in the repo", () => {
     const catalogPath = join(KB, "catalog.json");
     expect(existsSync(catalogPath)).toBe(true);
     const catalog = JSON.parse(readFileSync(catalogPath, "utf8")) as {
@@ -16,12 +16,36 @@ describe("bundled three-library knowledge corpus", () => {
       extracted_file: string;
       pages?: number;
     }[];
-    expect(catalog.length).toBe(254);
+    expect(catalog.length).toBe(265);
     expect(catalog.filter((r) => r.status === "catalog-only").length).toBe(0);
     for (const row of catalog) {
       expect(row.extracted_file.length).toBeGreaterThan(0);
       expect(existsSync(join(KB, row.extracted_file))).toBe(true);
     }
+  });
+
+  test("《巾箱秘术》11 volumes are searchable and the 辰月/申月 诀言 read back", () => {
+    const chen = searchKnowledge(
+      { query: "金重亢龙财富足", system: "bazi", book: "jinxiang_wu", limit: 5 },
+      ROOT,
+    );
+    expect(chen.count).toBeGreaterThan(0);
+    const chenHit = chen.results.find((r) => r.page != null);
+    expect(chenHit).toBeDefined();
+    expect(chenHit!.file).toBe("extracted/bazi/jinxiang_wu.txt");
+    const chenPage = readKnowledge(
+      { file: "extracted/bazi/jinxiang_wu.txt", page: chenHit!.page!, maxChars: 8000 },
+      ROOT,
+    );
+    expect(chenPage.text).toContain("金重亢龙财富足");
+    expect(chenPage.text).toContain("仕途玄武青龙出");
+
+    const shen = searchKnowledge(
+      { query: "水猿遇戊福源真", system: "bazi", book: "jinxiang_wu", limit: 5 },
+      ROOT,
+    );
+    expect(shen.count).toBeGreaterThan(0);
+    expect(shen.results.some((r) => r.page != null)).toBe(true);
   });
 
   test("knowledge_search finds a BaZi passage and knowledge_read returns that page", () => {

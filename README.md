@@ -4,7 +4,7 @@
 
 `eta-plugin-divination`（插件标识：`divination`）是专为 **Eta**（兼容 Agent Plugin Spec `1.0.0`、Claude Code / Cursor 插件规范）构建的独立排盘与命理自动化插件。
 
-> **双宿主原生兼容说明（Eta & DeepSeek Harness / DSH）**：本仓库单主干同时面向 **Eta**（支持一键在线安装、四套 `< 30KB` 交互盘面 Widget 与定时 Routine Artifact）与 **独立 DeepSeek Harness（DSH）**（标准 Node stdio MCP + 技能规程自适应；独立 CLI DSH 可设置环境变量 `DIVINATION_INCLUDE_WIDGET=false` 自动省略 HTML 字段以节省上下文 token）。
+> **双宿主原生兼容说明（Eta & DeepSeek Harness / DSH；2026-12-28 巾箱总纲 0.4.0）**：本仓库单主干同时面向 **Eta**（支持一键在线安装、四套 `< 30KB` 交互盘面 Widget 与定时 Routine Artifact）与 **独立 DeepSeek Harness（DSH）**（标准 Node stdio MCP + 技能规程自适应；独立 CLI DSH 可设置环境变量 `DIVINATION_INCLUDE_WIDGET=false` 自动省略 HTML 字段以节省上下文 token）。**2026-12-28 起增补《巾箱秘术》11 册并立为八字总纲：先字碰字，后子平血肉。**
 
 本插件将传统历法与术数中最易产生大模型心算幻觉的环节——**真太阳时校正（均时差 Equation of Time + 地理经度时差 + 早晚子时切分）、精确节气四柱、京房纳甲六十四卦装卦（世应/六亲/六神/伏神/旬空/月破/暗动/进退神/回头生克）以及紫微斗数十二宫安星与本命/大限/流年/流月/流日/流时四化叠宫**——全部交由纯本地确定性引擎计算，离线可运行，所有生辰与历史卦例仅保存在本机 `${PLUGIN_DATA}`。
 
@@ -192,9 +192,12 @@ bun run build
 
 > 项目已改用 `esbuild` 打包（`src/server.ts` → `dist/server.mjs`，Node 20 目标）；如本机有 Bun，也可继续用 `bun test` 跑单元测试。
 
-### 内置三书库知识库（`knowledge/`，随仓库分发）
+### 内置三书库 + 巾箱总纲知识库（`knowledge/`，随仓库分发）
 
-本仓库自带 `knowledge/`：三书库 **254 件 / 约 5.9 GB 藏书**的全文/OCR（合计 39,051 页 PDF；其中 OCR 约 36,306 页，另有文本层抽取与 13 件 Word 文本），加 11 篇校读笔记与 254 行总目录。任何人 clone 本仓库后，都可通过 MCP 工具 **`knowledge_search`** / **`knowledge_read`** 调用，无需本机安装 Python 或原始 PDF。
+本仓库自带 `knowledge/`：三书库 **254 件 / 约 5.9 GB 藏书** + **《巾箱秘术》11 册（十部按日干 + 李君《卜易神断》；1,863 页、约 140.8 万字符）**，共 **265 件 / 40,914 页 PDF**（OCR 201 件 / 38,010 页；文本层 47 件；Word/文本 17 件；约 2,349.4 万字符），加 **12 篇校读笔记**与 265 行总目录。任何人 clone 本仓库后，都可通过 MCP 工具 **`knowledge_search`** / **`knowledge_read`** 调用，无需本机安装 Python 或原始 PDF。
+
+- **八字总纲（2026-12-28）**：`knowledge/curated/bazi/jinxiang_zonggang.md` —— 《巾箱秘术》以「日柱×月令诀言 → 年柱时柱字碰字 → 六亲对应字 → 岁运加字」为总纲；其他书（滴天髓/子平真诠/穷通宝鉴/神峰通考/三命通会/渊海子平）为血肉与校验。巾箱全书 0 次「做功」，明说「无需分析日元旺衰」；关键诀已对原页。
+- **ASCII 路径（2026-12-28）**：全书 `extracted_file` 统一为纯 ASCII（`bazi_001.txt`…、`jinxiang_jia/yi/bing/ding/wu/ji/geng/xin/ren/gui/lijun.txt`），兼容 Windows `tar.exe` 解包与跨宿主；旧的「编号+中文名」路径仍可通过 `knowledge_read` 自动回退读取。
 
 - 总入口：`knowledge/README.md`；总目录：`knowledge/catalog.md`；分系统校读索引：`knowledge/curated/{daliuren,ziwei,bazi}/README.md`。
 - **OCR 质量**：现代横排书可读；繁体竖排、古刻本、手稿的 raw OCR 错字/串行较多，**只作检索线索，逐字引用前回看原书页或校读笔记**。详见 `knowledge/README.md`。

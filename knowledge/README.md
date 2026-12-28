@@ -1,6 +1,6 @@
-# 山医命相卜 · 三书库知识底座（2026-12-27 全量补全）
+# 山医命相卜 · 三书库 + 巾箱总纲知识底座（2026-12-27 全量补全；2026-12-28 巾箱总纲）
 
-本目录把三套藏书（`E:/BaiduNetdiskDownload/{大六壬书籍,紫微斗数书籍,四柱八字书籍}`）全部 OCR / 抽取、校读，变成**可检索、可回源、可校勘**的知识库；随 `eta-plugin-divination` 插件仓库分发，任何人 clone 仓库后可用 `knowledge_search` / `knowledge_read` 直接调用。
+本目录把三套藏书（`E:/BaiduNetdiskDownload/{大六壬书籍,紫微斗数书籍,四柱八字书籍}`）与《巾箱秘术》11 册（`E:/BaiduNetdiskDownload/巾箱秘术文本/`）全部 OCR / 抽取、校读，变成**可检索、可回源、可校勘**的知识库；随 `eta-plugin-divination` 插件仓库分发，任何人 clone 仓库后可用 `knowledge_search` / `knowledge_read` 直接调用。**四柱八字以《巾箱秘术》为总纲（脊梁），三书库 36 件为血肉与校验。**
 
 ## 1. 一眼看规模
 
@@ -8,10 +8,10 @@
 |---|---:|---:|---:|---|---:|
 | 大六壬 | 125 件 / 2.27 GB | 125 件（15,785 PDF 页） | ≈813.8 万 | 新收 113 件：100 OCR + 5 文本层 + 8 Word | 4 篇 |
 | 紫微斗数 | 93 件 / 1.45 GB | 93 件（11,077 PDF 页） | ≈703.7 万 | 新收 61 件：55 OCR + 1 文本层 + 5 Word | 3 篇 |
-| 四柱八字 | 36 件 / 2.07 GB | 36 件（12,189 PDF 页） | ≈691.2 万 | 新收 25 件：25 OCR | 4 篇 |
-| **合计** | **254 件 / 5,936.5 MB** | **254 件（39,051 PDF 页）** | **≈2,208.6 万** | **OCR 191 件/36,306 页；文本层 46 件；Word/文本 17 件** | **11 个 md** |
+| 四柱八字 | 47 件 / 2.15 GB | 47 件（14,052 PDF 页） | ≈831.9 万 | 三书库 36 件 + **巾箱总纲 11 册**（10 部按日干 + 李君《卜易神断》）；新收 25 件三书库 OCR | 5 篇 |
+| **合计** | **265 件 / 6,019.3 MB** | **265 件（40,914 PDF 页）** | **≈2,349.4 万** | **OCR 201 件/38,010 页；文本层 47 件；Word/文本 17 件** | **12 个 md** |
 
-> **254/254 已抽取**，`catalog-only` 为 0。口径：PDF 页数来自源文件；OCR 191 件含原有 11 件 + 新 OCR 180 件（共 36,306 页）；46 件走 PDF 文本层（原有 40 + 新 6）；17 件为纯文本/Word 文本（原有 4 + 新 13）。
+> **265/265 已抽取**，`catalog-only` 为 0。口径：PDF 页数来自源文件；OCR 201 件含三书库 OCR 191 件（36,306 页）+ 巾箱 OCR 10 件（1,704 页，共 38,010 页）；47 件走 PDF 文本层（三书库 46 件 + 巾箱丁部 159 页）；17 件为纯文本/Word 文本。**《巾箱秘术》11 册（1,863 页，约 140.8 万字符）是八字总纲；`rem部.pdf` 文件名有误，内容实为壬部。**
 >
 > **OCR 质量必须分层看**：现代横排书（多数白话/图解/注释本）OCR 可读；**繁体竖排、古刻本、手稿、彩印本的 raw OCR 错字、串行、漏字较多，只作检索线索**。逐字引用前回看原书影印页或 `curated/` 校读笔记；详见 `NOTICE.md` 与各系统 README。**OCR 不能替代原书，也不代表已经逐字点校。**
 
@@ -21,15 +21,15 @@
 knowledge/
   README.md                 ← 本文件：总说明、引用纪律、检索、质量分层
   NOTICE.md                 ← 来源、版权与 OCR 质量说明
-  catalog.md / catalog.json ← 254 件书的总目录（系统/类别/书名/格式/页数/状态/抽取文件）
+  catalog.md / catalog.json ← 265 件书的总目录（系统/类别/书名/格式/页数/状态/抽取文件）
   curated/                  ← 经校读的笔记（优先读这里）
     daliuren/  README.md · rngui_core.md · cuiyan_jiuzongmen_bianfei.md · bifafu_100.md
     ziwei/     README.md · geju_conditions_and_critique.md · ziyun_xingqing_index.md
-    bazi/      README.md · ditiansui_chanwei_notes.md · ziping_zhenquan_notes.md · qiongtong_baojian_verification.md
+    bazi/      README.md · **jinxiang_zonggang.md（巾箱总纲，先读）** · ditiansui_chanwei_notes.md · ziping_zhenquan_notes.md · qiongtong_baojian_verification.md
   extracted/                ← 全文/OCR（按系统；PDF 页标记 `=== PDF p.N ===`）
     daliuren/  ... 125 txt
     ziwei/     ... 93 txt
-    bazi/      ... 36 txt
+    bazi/      ... 47 txt（含 jinxiang_jia…jinxiang_gui + jinxiang_lijun 11 册）
 ```
 
 - **查书优先用 MCP 工具**：`knowledge_search`（关键词/正则，返回文件、PDF 页、行号、片段）与 `knowledge_read`（按文件+页码读原文/读笔记）。
@@ -64,6 +64,7 @@ knowledge/
   - 《滴天髓》「寒暖燥湿」原文纠错：旧「天道有寒暖，地道有燥湿，人道有动静」→「天道有寒暖，发育万物，人道行之，不可过也。地道有燥湿，生成品汇，人道得之，不可偏也。」（《滴天髓阐微》p.177/179；`bazi_chart` 已同步）
   - 取用四法 → **五法**（扶抑、病药、调候、专旺、通关）；补《子平真诠》成败救应、相神；补《滴天髓阐微》衰旺/中和/月令/生时/源流/通关等任注原文。
   - 《穷通宝鉴》调候表**抽查四条**一致；全表 120 条仍未逐条点校，继续标“速查参考”。
+  - **《巾箱秘术》11 册入总纲（2026-12-28）**：以「日柱×月令诀言 → 年时字碰字 → 六亲对应字 → 岁运加字」为八字主骨架；巾箱明说「无需分析日元旺衰」「字碰字」，全书 0 次「做功」；戊部辰月诀「金重亢龙财富足 / 仕途玄武青龙出 / 辰戌往来不义人 / 口无遮拦言不真」、申月诀「水猿遇戊福源真 / 参毕庚辛不宜多 / 名利翼轸柳星见 / 刑伤血光必见凶」已对原页（PDF p.38、p.44）。总纲笔记 `curated/bazi/jinxiang_zonggang.md`。
 
 ## 5. 怎么检索
 
@@ -74,6 +75,8 @@ knowledge_search({ query: "三传递生", system: "daliuren", limit: 8 })
 knowledge_search({ query: "紫府同宫", system: "ziwei", limit: 8 })
 knowledge_search({ query: "戊土生于三月", system: "bazi", limit: 8 })
 knowledge_read({ file: "extracted/bazi/ditiansui_chanwei_ocr.txt", page: 116 })
+knowledge_search({ query: "金重亢龙财富足", system: "bazi", book: "jinxiang_wu" })
+knowledge_read({ file: "extracted/bazi/jinxiang_wu.txt", page: 38 })
 ```
 
 **本地脚本（工作区根目录）**：
@@ -102,7 +105,8 @@ $kb = 'E:\AI项目文件\山医命相卜\scripts\kb_search.py'
 | `scripts/kb_doc_extract.mjs` | 旧版 `.doc/.docx` 文本抽取（word-extractor） |
 | `scripts/kb_extract_embedded.py` | 原有 55 篇中的文本层抽取（历史脚本） |
 | `scripts/kb_catalog.py` | 重建 `knowledge/catalog.json` / `catalog.md` |
-| `scripts/kb_validate_full.py` | 全量验收：254 件、页标记、缺失/页数不符/低覆盖清单 |
+| `scripts/kb_jinxiang_extract.py` | 《巾箱秘术》11 册抽取（丁部文本层，其余 OCR）；输出 `extracted/bazi/jinxiang_*.txt` |
+| `scripts/kb_validate_full.py` | 全量验收：265 件、页标记、缺失/页数不符/低覆盖清单 |
 | `scripts/kb_search.py` / `kb_page.py` | 本地全文检索/读页（无外部依赖） |
 | `scripts/ocr_pages.ps1` | Windows.Media.Ocr（zh-Hans-CN）封装 |
 | `scripts/keep_awake.ps1` | 长 OCR 期间阻止系统休眠 |
@@ -111,7 +115,8 @@ $kb = 'E:\AI项目文件\山医命相卜\scripts\kb_search.py'
 
 ## 7. 覆盖与质量分层（实话实说）
 
-- **覆盖**：254/254 件均已抽取；PDF 总 39,051 页，其中 OCR 36,306 页（191 件）、文本层 46 件、Word/文本 17 件。所有 254 件都能在目录中定位到源文件与抽取文件。
+- **覆盖**：265/265 件均已抽取；PDF 总 40,914 页，其中 OCR 38,010 页（201 件）、文本层 47 件、Word/文本 17 件。所有 265 件都能在目录中定位到源文件与抽取文件。
+- **巾箱专项**：11 册（10 部 + 李君）1,863 页、约 140.8 万字符；丁部为内嵌文本层（159 页），其余 10 册为两页跨页扫描 OCR；关键诀与关键例已对原页（戊部 p.38/p.44/p.14/p.69/p.24/p.22），其余只作检索线索、未逐字点校。**巾箱不论旺衰、不用「做功」；引用带部+PDF 页，重语转译。**
 - **质量 A：文本层/Word**：原有 40 件 + 新 6 件 PDF 文本层，内容来自出版/电子版可复制文本；13 件 Word（含《紫微斗数精成》Word 全本）为原文文本；质量最高，但仍可能有转换错字。
 - **质量 B：现代横排 OCR（可读）**：多数白话/图解/注释本（如《图解六壬大全》《大六壬指南》2013、《滴天髓征义》《协纪辨方书》《紫微斗数精成》网络版、紫云系列等）。可检索、可读，但仍须核对原书页。
 - **质量 C：繁体竖排/古本/手稿 raw OCR（仅线索）**：如《六壬粹言》古籍本、《大六壬集应钤》古本（60 卷）、《大六壬断案新编》、《六壬大全》古籍本、《紫微斗数全书》旧版、方外人手稿、紫微斗数秘仪抄本、紫云手稿、部分八字古籍影印。Windows OCR 对竖排和手写常串行/错字，**不能当逐字原文引用**；要用请回看影印页或改用同书的现代排印本/校读笔记。

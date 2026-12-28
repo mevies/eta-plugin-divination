@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "divination",
-  "version": "0.3.0",
-  "description": "确定性四柱八字、京房纳甲六爻、紫微斗数与大六壬排盘插件，内置三书库知识库全文检索，支持真太阳时、中气换将、多人物档案、交互式方盘与每日运势自动化。",
+  "version": "0.4.0",
+  "description": "确定性四柱八字、京房纳甲六爻、紫微斗数与大六壬排盘插件，内置三书库 + 《巾箱秘术》总纲知识库全文检索；八字以巾箱字碰字为总纲、子平诸家为血肉；支持真太阳时、中气换将、多人物档案、交互式方盘与每日运势自动化。",
   "author": {
     "name": "mevies",
     "email": "2802178365@qq.com",

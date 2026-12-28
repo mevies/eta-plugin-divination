@@ -1,5 +1,5 @@
-# 三书库总目录（自动生成）
-> 源目录：`E:/BaiduNetdiskDownload/{大六壬书籍,紫微斗数书籍,四柱八字书籍}`。2026-12-27 全量补全后 254 件均已抽取。状态：`embedded-full`=PDF 内嵌文本层全文；`ocr`=扫描本 OCR 全文；`txt`=原文本/Word 文本；`catalog-only`=已登记但未抽取正文（全量后应为 0）。
+# 三书库 + 巾箱总纲总目录（自动生成）
+> 源目录：`E:/BaiduNetdiskDownload/{大六壬书籍,紫微斗数书籍,四柱八字书籍}` 与 `E:/BaiduNetdiskDownload/巾箱秘术文本`。2026-12-27 三书库全量补全；**2026-12-28 新增《巾箱秘术》11 册（八字总纲）**；共 **265 件**，全部已抽取。状态：`embedded-full`=PDF 内嵌文本层全文；`ocr`=扫描本 OCR 全文；`txt`=原文本/Word 文本；`catalog-only`=已登记但未抽取正文（应为 0）。
 > 重新生成：`python scripts/kb_catalog.py`。
 
 ## 大六壬（125 件，2324.2 MB）
@@ -238,7 +238,7 @@
 - **[ocr]** 方外人-飞星紫微斗数授课秘诀（pdf，485页，97.08MB）— `3、深造阶段\5、开馆人紫微斗数系列全集-方外人\方外人-飞星紫微斗数授课秘诀.pdf` → `extracted/ziwei/ziwei_060.txt`
 - **[ocr]** 紫微斗数开馆的第一本书（pdf，112页，4.85MB）— `3、深造阶段\5、开馆人紫微斗数系列全集-方外人\紫微斗数开馆的第一本书.pdf` → `extracted/ziwei/ziwei_061.txt`
 
-## 四柱八字（36 件，2123.2 MB）
+## 四柱八字（47 件，2205.9 MB）
 
 ### (根目录)（4 件）
 - **[ocr]** 周易与预测学 第9版(1)（pdf，438页，17.44MB）— `周易与预测学 第9版(1).pdf` → `extracted/bazi/bazi_001.txt`
@@ -285,3 +285,16 @@
 - **[ocr]** 《兰台妙选评注》增订版 繁体竖版 增订四库术数类古籍稀见版会刊 (明)万民英撰 丁鑫华校 星易图书出版2014（pdf，368页，110.35MB）— `4、高级阶段\《兰台妙选评注》增订版 繁体竖版 增订四库术数类古籍稀见版会刊 (明)万民英撰 丁鑫华校 星易图书出版2014.pdf` → `extracted/bazi/bazi_025.txt`
 - **[ocr]** 《穷通宝鉴》 下 白话评注 文白对照 足本全译 余春台著 徐乐吾评注 方成竹释 世界知识出版社2010 （pdf，461页，94.45MB）— `4、高级阶段\《穷通宝鉴》上下 白话评注 文白对照 足本全译 余春台著 徐乐吾评注 方成竹释 世界知识出版社2010\《穷通宝鉴》 下 白话评注 文白对照 足本全译 余春台著 徐乐吾评注 方成竹释 世界知识出版社2010 .pdf` → `extracted/bazi/qiongtong_baojian_xia_ocr.txt`
 - **[ocr]** 《穷通宝鉴》上 白话评注 文白对照 足本全译 余春台著 徐乐吾评注 方成竹释 世界知识出版社2010 （pdf，920页，179.66MB）— `4、高级阶段\《穷通宝鉴》上下 白话评注 文白对照 足本全译 余春台著 徐乐吾评注 方成竹释 世界知识出版社2010\《穷通宝鉴》上 白话评注 文白对照 足本全译 余春台著 徐乐吾评注 方成竹释 世界知识出版社2010 .pdf` → `extracted/bazi/qiongtong_baojian_shang_ocr.txt`
+
+### 巾箱秘术（总纲）（11 件）
+- **[embedded-full]** 巾箱秘术·丁部（pdf，159页，0.83MB）— `巾箱秘术文本\丁部.pdf` → `extracted/bazi/jinxiang_ding.txt`
+- **[ocr]** 巾箱秘术·丙部（pdf，110页，6.32MB）— `巾箱秘术文本\丙部.pdf` → `extracted/bazi/jinxiang_bing.txt`
+- **[ocr]** 巾箱秘术·乙部（pdf，88页，4.86MB）— `巾箱秘术文本\乙部.pdf` → `extracted/bazi/jinxiang_yi.txt`
+- **[ocr]** 巾箱秘术·任部（pdf，190页，7.91MB）— `巾箱秘术文本\任部.pdf` → `extracted/bazi/jinxiang_ren.txt`
+- **[ocr]** 巾箱秘术·己部（pdf，236页，10.18MB）— `巾箱秘术文本\己部.pdf` → `extracted/bazi/jinxiang_ji.txt`
+- **[ocr]** 巾箱秘术·庚部（pdf，213页，8.91MB）— `巾箱秘术文本\庚部.pdf` → `extracted/bazi/jinxiang_geng.txt`
+- **[ocr]** 巾箱秘术·戊部（pdf，92页，6.0MB）— `巾箱秘术文本\戊部.pdf` → `extracted/bazi/jinxiang_wu.txt`
+- **[ocr]** 巾箱秘术·李君-卜易神断(上下卷)（pdf，201页，12.23MB）— `巾箱秘术文本\李君-卜易神断(上下卷).pdf` → `extracted/bazi/jinxiang_lijun.txt`
+- **[ocr]** 巾箱秘术·甲部（pdf，115页，5.82MB）— `巾箱秘术文本\甲部.pdf` → `extracted/bazi/jinxiang_jia.txt`
+- **[ocr]** 巾箱秘术·癸部（pdf，227页，9.27MB）— `巾箱秘术文本\癸部.pdf` → `extracted/bazi/jinxiang_gui.txt`
+- **[ocr]** 巾箱秘术·辛部（pdf，232页，10.44MB）— `巾箱秘术文本\辛部.pdf` → `extracted/bazi/jinxiang_xin.txt`
