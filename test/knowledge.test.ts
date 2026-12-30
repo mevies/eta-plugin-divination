@@ -48,6 +48,18 @@ describe("bundled three-library knowledge corpus", () => {
     expect(shen.results.some((r) => r.page != null)).toBe(true);
   });
 
+  test("curated method notes and practical notes are readable and searchable", () => {
+    const note = readKnowledge({ file: "curated/bazi/bazi_method_hierarchy.md" }, ROOT);
+    expect(note.text).toContain("拦江网");
+    expect(note.text).toContain("分歧账本");
+    const practical = readKnowledge({ file: "curated/bazi/bazi_shizhan_yaodian.md" }, ROOT);
+    expect(practical.text).toContain("字碰字");
+    expect(practical.text).toContain("做功");
+    const found = searchKnowledge({ query: "字碰字", system: "bazi", book: "bifa", limit: 20 }, ROOT);
+    expect(found.count).toBeGreaterThan(0);
+    expect(found.results.some((r) => r.file.startsWith("extracted/bazi/bifa/"))).toBe(true);
+  });
+
   test("knowledge_search finds a BaZi passage and knowledge_read returns that page", () => {
     const found = searchKnowledge(
       { query: "能知衰旺之真机", system: "bazi", book: "ditiansui_chanwei", limit: 20 },

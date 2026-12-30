@@ -498,7 +498,7 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
     name: "knowledge_search",
     title: "三书库知识库全文检索",
     description:
-      "在随插件分发的三书库知识库（knowledge/，含大六壬、紫微斗数、四柱八字 254 件书的 OCR/全文与校读笔记）中按关键词或正则检索。返回文件、PDF 页、行号与上下文片段；用于引用原书原文、查找课例/格局/命例。OCR 为原始识别，逐字引用前用 knowledge_read 查看上下文或回看校读笔记。",
+      "在随插件分发的知识库（knowledge/，含三书库 254 件与《巾箱秘术》11 册，共 265 件书的 OCR/全文、15 篇校读笔记与盲派实战纪要）中按关键词或正则检索。返回文件、PDF 页、行号与上下文片段；用于引用原书原文、查找课例/格局/命例。OCR 为原始识别，逐字引用前用 knowledge_read 查看上下文或回看校读笔记。",
     inputSchema: {
       type: "object",
       properties: {
@@ -1009,7 +1009,7 @@ export function createDivinationMcpServer(
   const server = new Server(
     {
       name: "divination",
-    version: "0.4.0",
+    version: "0.5.0",
     },
     {
       capabilities: {

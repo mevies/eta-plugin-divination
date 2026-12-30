@@ -1,6 +1,6 @@
 {
   "name": "eta-plugin-divination",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Deterministic BaZi, LiuYao (Jingfang Najia), ZiWei DouShu & Da Liu Ren MCP plugin with a bundled three-library knowledge corpus plus the Jinxiang Mizhu (巾箱秘术) BaZi zonggang for Eta / DSH",
   "type": "module",
   "private": true,
