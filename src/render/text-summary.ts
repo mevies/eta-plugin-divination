@@ -4,6 +4,8 @@ import type {
   EarthlyBranch,
   LiuyaoChartResult,
   LiuyaoLineDetail,
+  MeihuaChartResult,
+  MeihuaRelationItem,
   ZiweiChartResult,
   ZiweiPalaceInfo,
 } from "../types";
@@ -119,6 +121,99 @@ export function renderLiuyaoPlainText(chart: LiuyaoChartResult): string {
     linesOut.push("--------------------------------------------------------------------------------");
   }
   return linesOut.join("\n");
+}
+
+function formatMeihuaRelation(item: MeihuaRelationItem): string {
+  return `${item.label}：${item.relationLabel}（${item.level}）— ${item.detail}`;
+}
+
+/**
+ * Render a compact plain-text MeiHua body/use board for LLM consumption and IM channels.
+ */
+export function renderMeihuaPlainText(chart: MeihuaChartResult): string {
+  const fp = chart.fourPillars;
+  const p = chart.primaryHexagram;
+  const m = chart.mutualHexagram;
+  const c = chart.changedHexagram;
+  const bu = chart.bodyUse;
+  const out: string[] = [];
+
+  out.push(`【梅花体用排盘】占事：${chart.question}`);
+  out.push(
+    `时间：${fp.solarDateText}${chart.solarTime?.useTrueSolarTime ? `（真太阳时 ${chart.solarTime.trueSolarTime}）` : ""} | 农历：${fp.lunarDateText}`,
+  );
+  out.push(
+    `四柱：${fp.year}年  ${fp.month}月(月建:${fp.monthBranch})  ${fp.day}日(日辰:${fp.dayBranch})  ${fp.hour}时 | 旬空：${fp.xunKong.join("")}`,
+  );
+  out.push(`起卦：${chart.methodLabel}`);
+  out.push(`起卦明细：${chart.castDetail}`);
+  out.push(
+    `本卦：${p.fullName}（上${p.upperTrigram}${trigramElementText(p.upperTrigram)}·下${p.lowerTrigram}${trigramElementText(p.lowerTrigram)}）`,
+  );
+  out.push(
+    `互卦：${m.fullName}（上${m.upperTrigram}${trigramElementText(m.upperTrigram)}·下${m.lowerTrigram}${trigramElementText(m.lowerTrigram)}）`,
+  );
+  out.push(
+    c
+      ? `变卦：${c.fullName}（上${c.upperTrigram}${trigramElementText(c.upperTrigram)}·下${c.lowerTrigram}${trigramElementText(c.lowerTrigram)}）`
+      : "变卦：无（六爻安静）",
+  );
+  out.push(`动爻：${chart.movingPositions.length > 0 ? chart.movingPositions.map((p) => `第${p}爻`).join("、") : "无"}`);
+
+  out.push("--------------------------------------------------------------------------------");
+  out.push(`【体用】${bu.statusLabel}`);
+  if (bu.status === "defined" && bu.body && bu.use && bu.primaryRelation) {
+    out.push(`体卦：${bu.body.positionLabel} ${bu.body.trigram}${bu.body.element}（先天数 ${bu.body.xiantianNumber}）`);
+    out.push(`用卦：${bu.use.positionLabel} ${bu.use.trigram}${bu.use.element}（先天数 ${bu.use.xiantianNumber}）`);
+    out.push(`本卦体用：${formatMeihuaRelation(bu.primaryRelation)}`);
+    if (bu.bodyStrength) {
+      const bs = bu.bodyStrength;
+      out.push(`体卦月令：${bs.basis}`);
+    }
+    for (const item of bu.mutualRelations) out.push(`互卦：${formatMeihuaRelation(item)}`);
+    for (const item of bu.changedRelations) out.push(`变卦：${formatMeihuaRelation(item)}`);
+  } else {
+    for (const item of bu.mutualRelations) out.push(`互卦：${formatMeihuaRelation(item)}`);
+    for (const item of bu.changedRelations) out.push(`变卦：${formatMeihuaRelation(item)}`);
+  }
+  for (const note of bu.notes) out.push(`· ${note}`);
+
+  out.push("--------------------------------------------------------------------------------");
+  out.push("【《周易》参考层】（卦辞/大象/动爻辞/变卦辞；《皇极观物心易》先天例不取爻辞、后天例兼取，故单列）");
+  for (const note of chart.zhouyiNotes) {
+    out.push(`- ${note.source}（${note.trigger}）：「${note.quote}」`);
+  }
+  out.push("--------------------------------------------------------------------------------");
+  out.push("【《皇极观物心易》体用/十应/三要原文索引】（现代整理本；只引原文，不据此宣称策数/轨数已实现）");
+  for (const r of chart.bookReferences) {
+    out.push(`- ${r.topic}｜${r.source}｜PDF p.${r.page}${r.pageEnd ? `–${r.pageEnd}` : ""}：「${r.quote}」`);
+    out.push(`  用：${r.use}`);
+  }
+  out.push("--------------------------------------------------------------------------------");
+  out.push("【断法次序】");
+  chart.readingOrder.forEach((s, i) => out.push(`${i + 1}. ${s}`));
+  out.push(`【范围声明】${chart.scopeNotice}`);
+  return out.join("\n");
+}
+
+function trigramElementText(trigram: string): string {
+  switch (trigram) {
+    case "乾":
+    case "兑":
+      return "金";
+    case "离":
+      return "火";
+    case "震":
+    case "巽":
+      return "木";
+    case "坎":
+      return "水";
+    case "艮":
+    case "坤":
+      return "土";
+    default:
+      return "";
+  }
 }
 
 function formatPalaceLine(p: ZiweiPalaceInfo): string {

@@ -339,6 +339,139 @@ export interface LiuyaoChartResult {
 }
 
 // ============================================================================
+// 2b. MeiHua YiShu Contracts (src/engines/meihua/*)
+// ============================================================================
+
+export type MeihuaCastMethod = "time" | "numbers" | "manual";
+export type MeihuaTrigramPosition = "upper" | "lower";
+export type MeihuaBodyUseStatus = "defined" | "no-moving" | "moving-in-both";
+export type MeihuaRelationKind = "生体" | "体生" | "克体" | "体克" | "比和";
+export type MeihuaRelationLevel = "吉" | "偏吉" | "平" | "耗" | "凶";
+
+export interface MeihuaTrigramRef {
+  position: MeihuaTrigramPosition;
+  positionLabel: "上卦" | "下卦";
+  trigram: TrigramName;
+  element: FiveElement;
+  /** 先天八卦数：乾1 兑2 离3 震4 巽5 坎6 艮7 坤8 */
+  xiantianNumber: number;
+  role?: "体" | "用";
+}
+
+export interface MeihuaRelationItem {
+  scope: "本卦体用" | "互卦" | "变卦";
+  /** Human-readable item label, e.g. "互卦上卦·乾金" */
+  label: string;
+  counterpart: string;
+  relation: MeihuaRelationKind;
+  /** Primary uses 用生体/体生用/用克体/体克用/比和; mutual/changed use 生体/体生/克体/体克/比和 */
+  relationLabel: string;
+  level: MeihuaRelationLevel;
+  detail: string;
+}
+
+export interface MeihuaBodyStrength {
+  monthBranch: EarthlyBranch;
+  season: "春" | "夏" | "秋" | "冬" | "四季土";
+  element: FiveElement;
+  strength: "旺" | "相" | "休" | "囚" | "死";
+  isProsperous: boolean;
+  basis: string;
+}
+
+export interface MeihuaBodyUseInfo {
+  status: MeihuaBodyUseStatus;
+  statusLabel: string;
+  body?: MeihuaTrigramRef;
+  use?: MeihuaTrigramRef;
+  primaryRelation?: MeihuaRelationItem;
+  mutualRelations: MeihuaRelationItem[];
+  changedRelations: MeihuaRelationItem[];
+  bodyStrength?: MeihuaBodyStrength;
+  notes: string[];
+}
+
+export interface MeihuaLineDetail {
+  position: 1 | 2 | 3 | 4 | 5 | 6;
+  positionLabel: string;
+  /** 爻位题名：初九 / 六二 / 九三 / ... */
+  yaoLabel: string;
+  yinYang: "阳" | "阴";
+  isMoving: boolean;
+  changedYinYang?: "阳" | "阴";
+  trigramPosition: MeihuaTrigramPosition;
+  trigram: TrigramName;
+  element: FiveElement;
+  role?: "体" | "用";
+  yaoCi: string;
+  source: string;
+}
+
+export interface MeihuaClassicalNote {
+  source: string;
+  quote: string;
+  trigger: string;
+  layer: "周易" | "皇极观物心易";
+  page?: number;
+}
+
+export interface MeihuaBookReference {
+  topic: string;
+  source: string;
+  page: number;
+  /** Optional inclusive end page when the quoted sentence spans a PDF page break. */
+  pageEnd?: number;
+  quote: string;
+  use: string;
+}
+
+export interface MeihuaCastInput {
+  question: string;
+  /** default "time" */
+  method?: MeihuaCastMethod;
+  /** ISO 8601 or "YYYY-MM-DD HH:MM[:SS]"; defaults to current system time */
+  castTime?: string;
+  /** method === "numbers": 2 or 3 positive integers (a%8 upper, b%8 lower, moving (a+b)%6 or c%6) */
+  numbers?: number[];
+  /** method === "manual": upper trigram name */
+  upperTrigram?: TrigramName;
+  /** method === "manual": lower trigram name */
+  lowerTrigram?: TrigramName;
+  /** method === "manual": 1-based moving line positions; omit or [] for a static hexagram */
+  movingPositions?: number[];
+  longitude?: number;
+  useTrueSolarTime?: boolean;
+  ziHourMode?: ZiHourMode;
+}
+
+export interface MeihuaChartResult {
+  question: string;
+  method: MeihuaCastMethod;
+  methodLabel: string;
+  castTimeIso: string;
+  solarTime?: TrueSolarTimeResult;
+  castDetail: string;
+  fourPillars: FourPillarsInfo;
+  primaryHexagram: HexagramMeta;
+  mutualHexagram: HexagramMeta;
+  changedHexagram?: HexagramMeta;
+  movingPositions: number[];
+  lines: MeihuaLineDetail[];
+  bodyUse: MeihuaBodyUseInfo;
+  zhouyiNotes: MeihuaClassicalNote[];
+  bookReferences: MeihuaBookReference[];
+  readingOrder: string[];
+  scopeNotice: string;
+}
+
+export interface MeihuaToolOutput extends MeihuaChartResult {
+  recordId?: string;
+  plainTextBoard: string;
+  widgetHtml?: string;
+  artifactWrittenTo?: string;
+}
+
+// ============================================================================
 // 3. ZiWei DouShu & Transit Focus Contracts (src/engines/ziwei/*)
 // ============================================================================
 
@@ -857,9 +990,10 @@ export interface DaliurenChartResult {
 // 5. Persistence & MCP Tool Output Contracts
 // ============================================================================
 
-export type DivinationRecordType = "liuyao" | "ziwei" | "daliuren" | "bazi";
+export type DivinationRecordType = "liuyao" | "meihua" | "ziwei" | "daliuren" | "bazi";
 export type DivinationRecordPayload =
   | LiuyaoChartResult
+  | MeihuaChartResult
   | ZiweiChartResult
   | DaliurenChartResult
   | BaziChartResult;

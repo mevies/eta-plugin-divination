@@ -1,5 +1,5 @@
-# 三书库 + 巾箱总纲 + 六爻心源/王虎应总目录（自动生成）
-> 源目录：`E:/BaiduNetdiskDownload/{大六壬书籍,紫微斗数书籍,四柱八字书籍}`、`E:/BaiduNetdiskDownload/巾箱秘术文本` 与 `E:/BaiduNetdiskDownload/六爻`。2026-12-27 三书库全量补全；**2026-12-28 新增《巾箱秘术》11 册（八字总纲）**；**2026-12-31 新增六爻 48 件（《六爻心源》1 + 王虎应资料 47）**；共 **313 件**，全部已抽取。状态：`embedded-full`=PDF 内嵌文本层全文；`ocr`=扫描本 OCR 全文；`txt`=原文本/Word 文本；`catalog-only`=已登记但未抽取正文（应为 0）。
+# 三书库 + 巾箱总纲 + 六爻心源/王虎应 + 梅花主参考总目录（自动生成）
+> 源目录：`E:/BaiduNetdiskDownload/{大六壬书籍,紫微斗数书籍,四柱八字书籍}`、`E:/BaiduNetdiskDownload/巾箱秘术文本`、`E:/BaiduNetdiskDownload/六爻` 与 `E:/BaiduNetdiskDownload/皇极观物心易.pdf`。2026-12-27 三书库全量补全；**2026-12-28 新增《巾箱秘术》11 册（八字总纲）**；**2026-12-31 新增六爻 48 件（《六爻心源》1 + 王虎应资料 47）**；**2026-12-31 新增《皇极观物心易》1 件（梅花主参考；现代整理本）**；共 **314 件**，全部已抽取。状态：`embedded-full`=PDF 内嵌文本层全文；`ocr`=扫描本 OCR 全文；`txt`=原文本/Word 文本；`catalog-only`=已登记但未抽取正文（应为 0）。
 > 重新生成：`python scripts/kb_catalog.py`。
 
 ## 大六壬（125 件，2324.2 MB）
@@ -352,3 +352,8 @@
 - **[txt]** 王虎应老师问答录（doc，页数未测，0.3MB）— `【2】王虎应六爻资料全集（48个）\王虎应老师问答录.doc` → `extracted/liuyao/liuyao_046.txt`
 - **[txt]** 王虎应讲课记录整理版之墓库作用篇（doc，页数未测，0.12MB）— `【2】王虎应六爻资料全集（48个）\王虎应讲课记录整理版之墓库作用篇.doc` → `extracted/liuyao/liuyao_047.txt`
 - **[txt]** 王虎应－六爻卦例说真（整理）（doc，页数未测，0.24MB）— `【2】王虎应六爻资料全集（48个）\王虎应－六爻卦例说真（整理）.doc` → `extracted/liuyao/liuyao_048.txt`
+
+## 梅花（1 件，4.3 MB）
+
+### 梅花主参考（皇极观物心易）（1 件）
+- **[embedded-full]** 皇极观物心易（pdf，193页，4.26MB）— `皇极观物心易.pdf` → `extracted/meihua/meihua_001.txt`

@@ -14,13 +14,16 @@ import { readKnowledge, searchKnowledge } from "./knowledge";
 import { castBaziChart } from "./engines/bazi";
 import { castDaliurenChart } from "./engines/daliuren";
 import { castLiuyaoChart } from "./engines/liuyao";
+import { castMeihuaChart } from "./engines/meihua";
 import { buildZiweiChart } from "./engines/ziwei";
 import { renderBaziArtifactHtml, renderBaziWidgetHtml } from "./render/bazi-html";
 import { renderDaliurenArtifactHtml, renderDaliurenWidgetHtml } from "./render/daliuren-html";
 import { renderLiuyaoArtifactHtml, renderLiuyaoWidgetHtml } from "./render/liuyao-html";
+import { renderMeihuaArtifactHtml, renderMeihuaWidgetHtml } from "./render/meihua-html";
 import {
   renderDaliurenPlainText,
   renderLiuyaoPlainText,
+  renderMeihuaPlainText,
   renderZiweiPlainText,
 } from "./render/text-summary";
 import { renderZiweiArtifactHtml, renderZiweiWidgetHtml } from "./render/ziwei-html";
@@ -43,6 +46,7 @@ import type {
   DaliurenToolOutput,
   DivinationPluginConfig,
   LiuyaoToolOutput,
+  MeihuaToolOutput,
   ZiweiBirthInput,
   ZiweiToolOutput,
 } from "./types";
@@ -55,6 +59,20 @@ const LiuyaoCastArgsSchema = z.object({
   lines: z.array(z.number().int().min(6).max(9)).length(6).optional(),
   numbers: z.array(z.number().int().positive()).min(2).max(3).optional(),
   castTime: z.string().optional(),
+  longitude: z.number().min(-180).max(180).optional(),
+  saveHistory: z.boolean().default(true),
+  includeWidget: z.boolean().optional(),
+  artifactHtmlPath: z.string().optional(),
+});
+
+const MeihuaCastArgsSchema = z.object({
+  question: z.string().min(1, "question 不能为空"),
+  method: z.enum(["time", "numbers", "manual"]).default("time"),
+  castTime: z.string().optional(),
+  numbers: z.array(z.number().int().positive()).min(2).max(3).optional(),
+  upperTrigram: z.enum(["乾", "兑", "离", "震", "巽", "坎", "艮", "坤"]).optional(),
+  lowerTrigram: z.enum(["乾", "兑", "离", "震", "巽", "坎", "艮", "坤"]).optional(),
+  movingPositions: z.array(z.number().int().min(1).max(6)).max(6).optional(),
   longitude: z.number().min(-180).max(180).optional(),
   saveHistory: z.boolean().default(true),
   includeWidget: z.boolean().optional(),
@@ -151,7 +169,7 @@ const BaziChartArgsSchema = z.object({
 const DivinationHistoryArgsSchema = z.object({
   action: z.enum(["list", "get", "record_feedback"]),
   recordId: z.string().optional(),
-  type: z.enum(["liuyao", "ziwei", "daliuren", "bazi"]).optional(),
+  type: z.enum(["liuyao", "meihua", "ziwei", "daliuren", "bazi"]).optional(),
   profileId: z.string().optional(),
   query: z.string().optional(),
   startDate: z.string().optional(),
@@ -164,7 +182,7 @@ const DivinationHistoryArgsSchema = z.object({
 
 const KnowledgeSearchArgsSchema = z.object({
   query: z.string().min(1, "query 不能为空"),
-  system: z.enum(["all", "daliuren", "ziwei", "bazi"]).default("all"),
+  system: z.enum(["all", "daliuren", "ziwei", "bazi", "liuyao", "meihua"]).default("all"),
   book: z.string().optional(),
   limit: z.number().int().min(1).max(20).default(8),
   context: z.number().int().min(20).max(600).default(140),
@@ -229,6 +247,71 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
         artifactHtmlPath: {
           type: "string",
           description: "可选路径（如 './artifact/index.html'）：直接把独立无外链交互式 HTML 写入该路径供 publish_artifact 发布",
+        },
+      },
+      required: ["question"],
+    },
+  },
+  {
+    name: "meihua_cast",
+    title: "梅花体用排盘（主参考《皇极观物心易》）",
+    description:
+      "100% 确定性梅花体用排盘工具（支持时间 time、数字 numbers、手动 manual 三种起卦）。返回本卦、互卦、变卦，体卦/用卦与本卦体用生克、体卦月令旺衰、互变生克、动爻、《周易》卦辞/大象/爻辞，并附《皇极观物心易》体用总诀、十应总诀、三要、观物存诚等原文索引（现代整理本 PDF 页码）与范围声明。主参考为《皇极观物心易》（明李学诗纂，现代整理本），但工具只实现通行梅花体用层；该书独有的先天策数、后天轨数、元会运世、测字与外应自动采集未实现，不可把本工具输出当作策数/轨数断。返回 plainTextBoard 与 <30KB HTML，可直写 artifactHtmlPath。",
+    inputSchema: {
+      type: "object",
+      properties: {
+        question: { type: "string", description: "所测事项（一事一占；写清对象与时间范围）" },
+        method: {
+          type: "string",
+          enum: ["time", "numbers", "manual"],
+          default: "time",
+          description: "起卦方式：time=农历年支数+月+日取上卦，加时支数取下卦与动爻；numbers=报数；manual=手动指定上下卦与动爻",
+        },
+        castTime: {
+          type: "string",
+          description: "起卦时间（ISO 8601 或 YYYY-MM-DD HH:MM[:SS]，默认当前系统时间；用于时间起卦、四柱月令与记录）",
+        },
+        numbers: {
+          type: "array",
+          items: { type: "integer", minimum: 1 },
+          minItems: 2,
+          maxItems: 3,
+          description: "method='numbers' 时必填：2 个正整数 [a,b] → 上=a%8、下=b%8、动=(a+b)%6；3 个 [a,b,c] → 动=c%6",
+        },
+        upperTrigram: {
+          type: "string",
+          enum: ["乾", "兑", "离", "震", "巽", "坎", "艮", "坤"],
+          description: "method='manual' 时必填：上卦",
+        },
+        lowerTrigram: {
+          type: "string",
+          enum: ["乾", "兑", "离", "震", "巽", "坎", "艮", "坤"],
+          description: "method='manual' 时必填：下卦",
+        },
+        movingPositions: {
+          type: "array",
+          items: { type: "integer", minimum: 1, maximum: 6 },
+          maxItems: 6,
+          description: "method='manual' 时的动爻位（1=初爻…6=上爻）；省略或空数组为六爻安静。上下卦皆有动爻时体用不纯，工具会如实标注",
+        },
+        longitude: {
+          type: "number",
+          minimum: -180,
+          maximum: 180,
+          description: "可选起卦地经度（东经为正；不传则使用插件默认经度）",
+        },
+        saveHistory: {
+          type: "boolean",
+          default: true,
+          description: "是否写入 PLUGIN_DATA/history.jsonl（默认 true；记录前缀 mh_）",
+        },
+        includeWidget: {
+          type: "boolean",
+          description: "是否在返回 JSON 中附带 <30KB widgetHtml；CLI 宿主可传 false 节省上下文",
+        },
+        artifactHtmlPath: {
+          type: "string",
+          description: "可选路径（如 './chart-meihua/index.html'）：写出独立无外链 HTML",
         },
       },
       required: ["question"],
@@ -475,13 +558,13 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
     name: "divination_history",
     title: "历史卦例查询与应验反馈",
     description:
-      "查询 PLUGIN_DATA/history.jsonl 中的历史六爻卦例、紫微推运、大六壬课例与八字命盘记录，或对指定 recordId 记录事后实际应验结果（record_feedback）。",
+      "查询 PLUGIN_DATA/history.jsonl 中的历史六爻、梅花、紫微推运、大六壬课例与八字命盘记录，或对指定 recordId 记录事后实际应验结果（record_feedback）。",
     inputSchema: {
       type: "object",
       properties: {
         action: { type: "string", enum: ["list", "get", "record_feedback"], description: "操作类型" },
         recordId: { type: "string", description: "get 或 record_feedback 时的目标记录 ID" },
-        type: { type: "string", enum: ["liuyao", "ziwei", "daliuren", "bazi"] },
+        type: { type: "string", enum: ["liuyao", "meihua", "ziwei", "daliuren", "bazi"] },
         profileId: { type: "string" },
         query: { type: "string", description: "关键词检索（匹配占问、卦名摘要或应验反馈）" },
         startDate: { type: "string", description: "起始日期 YYYY-MM-DD" },
@@ -498,12 +581,12 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
     name: "knowledge_search",
     title: "命理知识库全文检索",
     description:
-      "在随插件分发的知识库（knowledge/，含三书库 254 件、《巾箱秘术》11 册与六爻 48 件〔《六爻心源》+王虎应资料〕，共 313 件书的 OCR/全文、校读/案例笔记、实战纪要）中按关键词或正则检索。返回文件、PDF 页、行号与上下文片段；用于引用原书原文、查找课例/卦例/格局/命例。OCR 为原始识别，逐字引用前用 knowledge_read 查看上下文或回看校读笔记。六爻以《六爻心源》为核心、王虎应资料为现代实战辅助。",
+      "在随插件分发的知识库（knowledge/，含三书库 254 件、《巾箱秘术》11 册、六爻 48 件〔《六爻心源》+王虎应资料〕与《皇极观物心易》1 件，共 314 件书的 OCR/全文、校读/案例笔记、实战纪要）中按关键词或正则检索。返回文件、PDF 页、行号与上下文片段；用于引用原书原文、查找课例/卦例/格局/命例。OCR 为原始识别，逐字引用前用 knowledge_read 查看上下文或回看校读笔记。六爻以《六爻心源》为核心、王虎应资料为现代实战辅助；梅花以《皇极观物心易》为主参考（现代整理本；其策数/轨数未入引擎）。",
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "检索关键词；regex=true 时为 JavaScript 正则" },
-        system: { type: "string", enum: ["all", "daliuren", "ziwei", "bazi", "liuyao"], default: "all" },
+        system: { type: "string", enum: ["all", "daliuren", "ziwei", "bazi", "liuyao", "meihua"], default: "all" },
         book: { type: "string", description: "可选书名/文件名过滤（子串匹配）" },
         limit: { type: "integer", minimum: 1, maximum: 20, default: 8 },
         context: { type: "integer", minimum: 20, maximum: 600, default: 140, description: "命中前后保留的上下文字符数" },
@@ -516,7 +599,7 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
     name: "knowledge_read",
     title: "读取知识库页面或笔记",
     description:
-      "读取 knowledge/ 下某个文件的内容。传 page 时只返回该 PDF 页的 OCR/原文（页标记 === PDF p.N ===）；不传则返回文件开头，最多 maxChars 字符。file 必须是 knowledge/ 下相对路径（如 extracted/liuyao/liuyao_001.txt 或 curated/liuyao/liuyaoxinuan_core.md）。",
+      "读取 knowledge/ 下某个文件的内容。传 page 时只返回该 PDF 页的 OCR/原文（页标记 === PDF p.N ===）；不传则返回文件开头，最多 maxChars 字符。file 必须是 knowledge/ 下相对路径（如 extracted/meihua/meihua_001.txt、extracted/liuyao/liuyao_001.txt 或 curated/meihua/meihua_method_hierarchy.md）。",
     inputSchema: {
       type: "object",
       properties: {
@@ -615,6 +698,55 @@ export async function dispatchDivinationToolCall(
       }
 
       const output: LiuyaoToolOutput = {
+        ...(recordId ? { recordId } : {}),
+        ...chart,
+        plainTextBoard,
+        ...(widgetHtml !== undefined ? { widgetHtml } : {}),
+        ...(artifactWrittenTo ? { artifactWrittenTo } : {}),
+      };
+      return jsonResult(output);
+    }
+
+    case "meihua_cast": {
+      const args = MeihuaCastArgsSchema.parse(rawArgs ?? {});
+      const chart = castMeihuaChart({
+        question: args.question,
+        method: args.method,
+        castTime: args.castTime,
+        numbers: args.numbers,
+        upperTrigram: args.upperTrigram,
+        lowerTrigram: args.lowerTrigram,
+        movingPositions: args.movingPositions,
+        longitude: args.longitude ?? cfg.defaultLongitude,
+        useTrueSolarTime: cfg.useTrueSolarTime,
+        ziHourMode: cfg.ziHourMode,
+      });
+
+      const shouldIncludeWidget = args.includeWidget ?? cfg.includeWidget ?? true;
+      const plainTextBoard = renderMeihuaPlainText(chart);
+      const widgetHtml = shouldIncludeWidget ? renderMeihuaWidgetHtml(chart) : undefined;
+      const artifactWrittenTo = args.artifactHtmlPath
+        ? writeArtifactHtmlIfRequested(args.artifactHtmlPath, renderMeihuaArtifactHtml(chart))
+        : undefined;
+
+      let recordId: string | undefined;
+      if (args.saveHistory !== false) {
+        const summary = chart.changedHexagram
+          ? `${chart.primaryHexagram.fullName} 之 ${chart.changedHexagram.fullName}（动爻:${chart.movingPositions.join(",")}；体用:${chart.bodyUse.statusLabel}）`
+          : `${chart.primaryHexagram.fullName}（六爻安静）`;
+        const rec = appendHistoryRecord(
+          {
+            type: "meihua",
+            question: chart.question,
+            summary,
+            payload: chart,
+          },
+          { dataDir: cfg.pluginDataDir },
+        );
+        recordId = rec.recordId;
+      }
+
+      const output: MeihuaToolOutput = {
         ...(recordId ? { recordId } : {}),
         ...chart,
         plainTextBoard,
@@ -1001,7 +1133,7 @@ export async function dispatchDivinationToolCall(
 }
 
 /**
- * Create a configured MCP server instance registering the 8 MCP tools.
+ * Create a configured MCP server instance registering the 9 MCP tools.
  */
 export function createDivinationMcpServer(
   envOverride?: Record<string, string | undefined>,
@@ -1009,7 +1141,7 @@ export function createDivinationMcpServer(
   const server = new Server(
     {
       name: "divination",
-version: "0.6.0",
+version: "0.7.0",
     },
     {
       capabilities: {

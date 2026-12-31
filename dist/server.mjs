@@ -52508,8 +52508,8 @@ function titleFor(text, fallback) {
 function systemFor(rel, text) {
   const parts = rel.split("/");
   const candidate = parts[0] === "curated" || parts[0] === "extracted" ? parts[1] : parts[0];
-  if (candidate === "daliuren" || candidate === "ziwei" || candidate === "bazi" || candidate === "liuyao") return candidate;
-  const m = text.slice(0, 500).match(/^#\s*system:\s*(daliuren|ziwei|bazi|liuyao)\b/m);
+  if (candidate === "daliuren" || candidate === "ziwei" || candidate === "bazi" || candidate === "liuyao" || candidate === "meihua") return candidate;
+  const m = text.slice(0, 500).match(/^#\s*system:\s*(daliuren|ziwei|bazi|liuyao|meihua)\b/m);
   return m?.[1] ?? "general";
 }
 function collectFiles(knowledgeDir, system) {
@@ -52543,7 +52543,7 @@ function searchKnowledge(args, pluginRoot) {
     throw new Error(`query \u6B63\u5219\u65E0\u6548\uFF1A${e instanceof Error ? e.message : String(e)}`);
   }
   const book = args.book?.trim().toLowerCase();
-  const bookNumPrefix = book?.match(/((?:bazi|daliuren|ziwei|liuyao)_\d{3})_/)?.[1];
+  const bookNumPrefix = book?.match(/((?:bazi|daliuren|ziwei|liuyao|meihua)_\d{3})_/)?.[1];
   const bookZiyunKey = book?.match(/ziyun_xingqing_([^./\\]+)/)?.[1];
   const bookZiyunAlt = bookZiyunKey ? LEGACY_ZIYUN_ALIAS[bookZiyunKey] ?? REVERSE_ZIYUN_ALIAS[bookZiyunKey] : void 0;
   const results = [];
@@ -52620,12 +52620,12 @@ var REVERSE_ZIYUN_ALIAS = Object.fromEntries(
 );
 function resolveLegacyKnowledgeRel(rel, knowledgeDir) {
   if (existsSync(resolve2(knowledgeDir, rel))) return rel;
-  const numMatch = rel.match(/^(extracted\/(?:bazi|daliuren|ziwei|liuyao)\/(?:bazi|daliuren|ziwei|liuyao)_\d{3})_.+\.txt$/);
+  const numMatch = rel.match(/^(extracted\/(?:bazi|daliuren|ziwei|liuyao|meihua)\/(?:bazi|daliuren|ziwei|liuyao|meihua)_\d{3})_.+\.txt$/);
   if (numMatch) {
     const candidate = `${numMatch[1]}.txt`;
     if (existsSync(resolve2(knowledgeDir, candidate))) return candidate;
   }
-  const asciiNumMatch = rel.match(/^extracted\/(bazi|daliuren|ziwei|liuyao)\/((?:bazi|daliuren|ziwei|liuyao)_\d{3})\.txt$/);
+  const asciiNumMatch = rel.match(/^extracted\/(bazi|daliuren|ziwei|liuyao|meihua)\/((?:bazi|daliuren|ziwei|liuyao|meihua)_\d{3})\.txt$/);
   if (asciiNumMatch) {
     const sysDir = resolve2(knowledgeDir, "extracted", asciiNumMatch[1]);
     const prefix = `${asciiNumMatch[2]}_`;
@@ -57516,6 +57516,528 @@ function castLiuyaoChart(input) {
   };
 }
 
+// src/engines/meihua/index.ts
+var POSITION_LABELS2 = ["\u521D\u723B", "\u4E8C\u723B", "\u4E09\u723B", "\u56DB\u723B", "\u4E94\u723B", "\u4E0A\u723B"];
+var POSITION_NUMERALS = ["", "\u4E8C", "\u4E09", "\u56DB", "\u4E94", ""];
+var TRIGRAM_NAMES = ["\u4E7E", "\u5151", "\u79BB", "\u9707", "\u5DFD", "\u574E", "\u826E", "\u5764"];
+var YAO_NUMBER = {
+  \u4E7E: 1,
+  \u5151: 2,
+  \u79BB: 3,
+  \u9707: 4,
+  \u5DFD: 5,
+  \u574E: 6,
+  \u826E: 7,
+  \u5764: 8
+};
+var METHOD_LABELS = {
+  time: "\u65F6\u95F4\u8D77\u5366\uFF08\u519C\u5386\u5E74\u652F\u6570+\u6708+\u65E5\u53D6\u4E0A\u5366\uFF0C\u52A0\u65F6\u652F\u6570\u53D6\u4E0B\u5366\u4E0E\u52A8\u723B\uFF09",
+  numbers: "\u6570\u5B57\u8D77\u5366\uFF08\u5148\u5929\u6570\uFF1A\u4E0A\u5366 a%8\u3001\u4E0B\u5366 b%8\u3001\u52A8\u723B (a+b)%6 \u6216 c%6\uFF09",
+  manual: "\u624B\u52A8\u6307\u5B9A\u8D77\u5366\uFF08\u4E0A\u5366\u3001\u4E0B\u5366\u4E0E\u52A8\u723B\uFF09"
+};
+var SEASON_BY_BRANCH = {
+  \u5BC5: { season: "\u6625", states: { \u6728: "\u65FA", \u706B: "\u76F8", \u6C34: "\u4F11", \u91D1: "\u56DA", \u571F: "\u6B7B" }, basis: "\u6625\uFF08\u5BC5\u536F\u6708\uFF09\uFF1A\u6728\u65FA\u3001\u706B\u76F8\u3001\u6C34\u4F11\u3001\u91D1\u56DA\u3001\u571F\u6B7B" },
+  \u536F: { season: "\u6625", states: { \u6728: "\u65FA", \u706B: "\u76F8", \u6C34: "\u4F11", \u91D1: "\u56DA", \u571F: "\u6B7B" }, basis: "\u6625\uFF08\u5BC5\u536F\u6708\uFF09\uFF1A\u6728\u65FA\u3001\u706B\u76F8\u3001\u6C34\u4F11\u3001\u91D1\u56DA\u3001\u571F\u6B7B" },
+  \u5DF3: { season: "\u590F", states: { \u706B: "\u65FA", \u571F: "\u76F8", \u6728: "\u4F11", \u6C34: "\u56DA", \u91D1: "\u6B7B" }, basis: "\u590F\uFF08\u5DF3\u5348\u6708\uFF09\uFF1A\u706B\u65FA\u3001\u571F\u76F8\u3001\u6728\u4F11\u3001\u6C34\u56DA\u3001\u91D1\u6B7B" },
+  \u5348: { season: "\u590F", states: { \u706B: "\u65FA", \u571F: "\u76F8", \u6728: "\u4F11", \u6C34: "\u56DA", \u91D1: "\u6B7B" }, basis: "\u590F\uFF08\u5DF3\u5348\u6708\uFF09\uFF1A\u706B\u65FA\u3001\u571F\u76F8\u3001\u6728\u4F11\u3001\u6C34\u56DA\u3001\u91D1\u6B7B" },
+  \u7533: { season: "\u79CB", states: { \u91D1: "\u65FA", \u6C34: "\u76F8", \u571F: "\u4F11", \u706B: "\u56DA", \u6728: "\u6B7B" }, basis: "\u79CB\uFF08\u7533\u9149\u6708\uFF09\uFF1A\u91D1\u65FA\u3001\u6C34\u76F8\u3001\u571F\u4F11\u3001\u706B\u56DA\u3001\u6728\u6B7B" },
+  \u9149: { season: "\u79CB", states: { \u91D1: "\u65FA", \u6C34: "\u76F8", \u571F: "\u4F11", \u706B: "\u56DA", \u6728: "\u6B7B" }, basis: "\u79CB\uFF08\u7533\u9149\u6708\uFF09\uFF1A\u91D1\u65FA\u3001\u6C34\u76F8\u3001\u571F\u4F11\u3001\u706B\u56DA\u3001\u6728\u6B7B" },
+  \u4EA5: { season: "\u51AC", states: { \u6C34: "\u65FA", \u6728: "\u76F8", \u91D1: "\u4F11", \u571F: "\u56DA", \u706B: "\u6B7B" }, basis: "\u51AC\uFF08\u4EA5\u5B50\u6708\uFF09\uFF1A\u6C34\u65FA\u3001\u6728\u76F8\u3001\u91D1\u4F11\u3001\u571F\u56DA\u3001\u706B\u6B7B" },
+  \u5B50: { season: "\u51AC", states: { \u6C34: "\u65FA", \u6728: "\u76F8", \u91D1: "\u4F11", \u571F: "\u56DA", \u706B: "\u6B7B" }, basis: "\u51AC\uFF08\u4EA5\u5B50\u6708\uFF09\uFF1A\u6C34\u65FA\u3001\u6728\u76F8\u3001\u91D1\u4F11\u3001\u571F\u56DA\u3001\u706B\u6B7B" },
+  \u8FB0: { season: "\u56DB\u5B63\u571F", states: { \u571F: "\u65FA", \u91D1: "\u76F8", \u706B: "\u4F11", \u6728: "\u56DA", \u6C34: "\u6B7B" }, basis: "\u56DB\u5B63\u6708\uFF08\u8FB0\u620C\u4E11\u672A\uFF09\uFF1A\u571F\u65FA\u3001\u91D1\u76F8\u3001\u706B\u4F11\u3001\u6728\u56DA\u3001\u6C34\u6B7B" },
+  \u620C: { season: "\u56DB\u5B63\u571F", states: { \u571F: "\u65FA", \u91D1: "\u76F8", \u706B: "\u4F11", \u6728: "\u56DA", \u6C34: "\u6B7B" }, basis: "\u56DB\u5B63\u6708\uFF08\u8FB0\u620C\u4E11\u672A\uFF09\uFF1A\u571F\u65FA\u3001\u91D1\u76F8\u3001\u706B\u4F11\u3001\u6728\u56DA\u3001\u6C34\u6B7B" },
+  \u4E11: { season: "\u56DB\u5B63\u571F", states: { \u571F: "\u65FA", \u91D1: "\u76F8", \u706B: "\u4F11", \u6728: "\u56DA", \u6C34: "\u6B7B" }, basis: "\u56DB\u5B63\u6708\uFF08\u8FB0\u620C\u4E11\u672A\uFF09\uFF1A\u571F\u65FA\u3001\u91D1\u76F8\u3001\u706B\u4F11\u3001\u6728\u56DA\u3001\u6C34\u6B7B" },
+  \u672A: { season: "\u56DB\u5B63\u571F", states: { \u571F: "\u65FA", \u91D1: "\u76F8", \u706B: "\u4F11", \u6728: "\u56DA", \u6C34: "\u6B7B" }, basis: "\u56DB\u5B63\u6708\uFF08\u8FB0\u620C\u4E11\u672A\uFF09\uFF1A\u571F\u65FA\u3001\u91D1\u76F8\u3001\u706B\u4F11\u3001\u6728\u56DA\u3001\u6C34\u6B7B" }
+};
+var SCOPE_NOTICE = "\u672C\u5DE5\u5177\u662F\u300C\u901A\u884C\u6885\u82B1\u4F53\u7528\u6392\u76D8\u5C42\u300D\uFF1A\u65F6\u95F4/\u6570\u5B57/\u624B\u52A8\u8D77\u5366\u2192\u672C\u5366\u3001\u4E92\u5366\u3001\u53D8\u5366\u3001\u4F53\u7528\u751F\u514B\u3001\u6708\u4EE4\u65FA\u8870\u4E0E\u300A\u5468\u6613\u300B\u5366\u723B\u8F9E\uFF0C\u5E76\u9644\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u4F53\u7528\u3001\u5341\u5E94\u3001\u4E09\u8981\u539F\u6587\u7D22\u5F15\u3002\u672A\u5B9E\u73B0\u8BE5\u4E66\u72EC\u6709\u7684\u5148\u5929\u7B56\u6570\u3001\u540E\u5929\u8F68\u6570\u3001\u5143\u4F1A\u8FD0\u4E16\u3001\u6D4B\u5B57\u3001\u5916\u5E94\u81EA\u52A8\u91C7\u96C6\uFF1B\u7B56\u6570/\u8F68\u6570\u8868 OCR \u6709\u6B8B\u8BEF\u4E14\u672A\u7ECF\u9010\u6761\u6821\u9A8C\uFF0C\u6545\u4E0D\u5199\u5165\u5F15\u64CE\u3002";
+var READING_ORDER = [
+  "\u5148\u5B9A\u95EE\uFF1A\u4E00\u4E8B\u4E00\u5360\uFF0C\u660E\u786E\u5BF9\u8C61\u4E0E\u65F6\u95F4\u8303\u56F4\uFF1B\u975E\u7591\u4E0D\u5360\u3001\u975E\u4E49\u4E0D\u5360\uFF08\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300Bp84\u300C\u89C2\u7269\u5B58\u8BDA\u300D\uFF09\u3002",
+  "\u770B\u4F53\u7528\uFF1A\u4EE5\u9759\u5366\u4E3A\u4F53\u3001\u52A8\u5366\u4E3A\u7528\uFF1B\u4F53\u4E3A\u5DF1\u8EAB/\u6240\u95EE\u4E3B\u4F53\uFF0C\u7528\u4E3A\u5E94\u4E8B\u4E4B\u7AEF\u3002\u5148\u770B\u672C\u5366\u4F53\u7528\u751F\u514B\u4E0E\u4F53\u5366\u6708\u4EE4\u65FA\u8870\uFF08\u4F53\u5B9C\u65FA\u3001\u5B9C\u53D7\u751F\uFF09\u3002",
+  "\u770B\u4E92\u53D8\uFF1A\u4E92\u5366\u4E3A\u4E8B\u4E4B\u4E2D\u95F4\uFF0C\u53D8\u5366\u4E3A\u4E8B\u4E4B\u7EC8\u9A8C\uFF1B\u4E92\u53D8\u751F\u4F53\u4E3A\u52A9\uFF0C\u514B\u4F53\u4E3A\u963B\uFF0C\u4F53\u751F\u4E3A\u6CC4\u8017\uFF0C\u4F53\u514B\u4E3A\u8D39\u529B\u800C\u5236\u3002",
+  "\u53C2\u5366\u8C61\u4E0E\u5366\u8F9E\uFF1A\u5366\u540D\u3001\u5366\u8C61\u3001\u52A8\u723B\u723B\u8F9E\u4E0E\u6240\u95EE\u662F\u5426\u76F8\u5E94\uFF1B\u300E\u5366\u8F9E\u534F\u535C\u300F\u4E0E\u300E\u5366\u65AD\u62FE\u9057\u300F\u5141\u8BB8\u7406\u76DB\u5904\u4E0D\u62D8\u4F53\u7528\u3002",
+  "\u53C2\u5341\u5E94\u4E09\u8981\uFF1A\u8D77\u5366\u5F53\u4E0B\u7684\u65F6\u95F4\u3001\u65B9\u4F4D\u3001\u4EBA\u7269\u3001\u52A8\u9759\u3001\u8A00\u8BED\u3001\u58F0\u97F3\u3001\u989C\u8272\u7B49\u5916\u5E94\uFF0C\u4E0E\u4F53\u5366\u751F\u514B\uFF1B\u4F53\u7528\u4E3A\u9AA8\u67B6\uFF0C\u5341\u5E94\u4E09\u8981\u624D\u6210\u5168\u672F\u3002",
+  "\u5B9A\u5E94\u671F\u4E0E\u884C\u52A8\uFF1A\u5E94\u671F\u4ECE\u4F53\u7528\u751F\u514B\u3001\u65FA\u8870\u3001\u5366\u6570\u3001\u52A8\u9759\u8FDF\u901F\u4E0E\u5F53\u4E0B\u5916\u5E94\u7EFC\u5408\uFF1B\u4E0D\u673A\u68B0\u5957\u516C\u5F0F\uFF0C\u7ED9\u51FA\u6761\u4EF6\u5F0F\u5224\u65AD\u4E0E\u89C2\u5BDF\u7A97\u53E3\u3002"
+];
+function isTrigramName(v) {
+  return typeof v === "string" && TRIGRAM_NAMES.includes(v);
+}
+function trigramRef(position, trigram) {
+  return {
+    position,
+    positionLabel: position === "upper" ? "\u4E0A\u5366" : "\u4E0B\u5366",
+    trigram,
+    element: TRIGRAM_ELEMENT[trigram],
+    xiantianNumber: YAO_NUMBER[trigram]
+  };
+}
+function relationKind(bodyEl, otherEl) {
+  if (otherEl === bodyEl) return "\u6BD4\u548C";
+  if (elementProduces(otherEl, bodyEl)) return "\u751F\u4F53";
+  if (elementProduces(bodyEl, otherEl)) return "\u4F53\u751F";
+  if (elementOvercomes(otherEl, bodyEl)) return "\u514B\u4F53";
+  return "\u4F53\u514B";
+}
+var RELATION_LEVEL = {
+  \u751F\u4F53: "\u5409",
+  \u6BD4\u548C: "\u5409",
+  \u4F53\u514B: "\u504F\u5409",
+  \u4F53\u751F: "\u8017",
+  \u514B\u4F53: "\u51F6"
+};
+function relationLabel(kind, scope) {
+  if (scope === "\u672C\u5366\u4F53\u7528") {
+    switch (kind) {
+      case "\u751F\u4F53":
+        return "\u7528\u751F\u4F53";
+      case "\u4F53\u751F":
+        return "\u4F53\u751F\u7528";
+      case "\u514B\u4F53":
+        return "\u7528\u514B\u4F53";
+      case "\u4F53\u514B":
+        return "\u4F53\u514B\u7528";
+      case "\u6BD4\u548C":
+        return "\u6BD4\u548C";
+    }
+  }
+  if (scope === "\u4E92\u5366") {
+    switch (kind) {
+      case "\u751F\u4F53":
+        return "\u4E92\u751F\u4F53";
+      case "\u4F53\u751F":
+        return "\u4F53\u751F\u4E92";
+      case "\u514B\u4F53":
+        return "\u4E92\u514B\u4F53";
+      case "\u4F53\u514B":
+        return "\u4F53\u514B\u4E92";
+      case "\u6BD4\u548C":
+        return "\u4E92\u6BD4\u548C";
+    }
+  }
+  switch (kind) {
+    case "\u751F\u4F53":
+      return "\u53D8\u751F\u4F53";
+    case "\u4F53\u751F":
+      return "\u4F53\u751F\u53D8";
+    case "\u514B\u4F53":
+      return "\u53D8\u514B\u4F53";
+    case "\u4F53\u514B":
+      return "\u4F53\u514B\u53D8";
+    case "\u6BD4\u548C":
+      return "\u53D8\u6BD4\u548C";
+  }
+}
+function relationDetail(kind, bodyEl, otherEl) {
+  switch (kind) {
+    case "\u751F\u4F53":
+      return `${otherEl}\u751F${bodyEl}\uFF0C\u751F\u5165\u4F53\u5366\uFF08\u5F97\u52A9\uFF09`;
+    case "\u4F53\u751F":
+      return `\u4F53${bodyEl}\u751F${otherEl}\uFF0C\u6CC4\u6C14\u4E8E\u5916\uFF08\u8017\uFF09`;
+    case "\u514B\u4F53":
+      return `${otherEl}\u514B${bodyEl}\uFF0C\u514B\u5165\u4F53\u5366\uFF08\u53D7\u5236\uFF09`;
+    case "\u4F53\u514B":
+      return `\u4F53${bodyEl}\u514B${otherEl}\uFF0C\u514B\u51FA\uFF08\u5236\u5F7C\u800C\u8D39\u529B\uFF09`;
+    case "\u6BD4\u548C":
+      return `\u540C\u5C5E${bodyEl}\uFF0C\u6BD4\u548C\uFF08\u540C\u6C14\uFF09`;
+  }
+}
+function makeRelation(scope, label, counterpart, bodyEl, otherEl) {
+  const relation = relationKind(bodyEl, otherEl);
+  return {
+    scope,
+    label,
+    counterpart,
+    relation,
+    relationLabel: relationLabel(relation, scope),
+    level: RELATION_LEVEL[relation],
+    detail: relationDetail(relation, bodyEl, otherEl)
+  };
+}
+function bodyStrengthFor(monthBranch, bodyEl) {
+  const season = SEASON_BY_BRANCH[monthBranch];
+  const strength = season.states[bodyEl];
+  return {
+    monthBranch,
+    season: season.season,
+    element: bodyEl,
+    strength,
+    isProsperous: strength === "\u65FA" || strength === "\u76F8",
+    basis: `\u6708\u5EFA${monthBranch}\uFF08${season.season}\uFF09\uFF1A${bodyEl}${strength}\u3002${season.basis}\u3002\u65FA\u76F8\u4E3A\u5F97\u4EE4\uFF0C\u4F11\u56DA\u6B7B\u4E3A\u5931\u4EE4\uFF1B\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300Bp89 \u4EE5\u6625\u9707\u5DFD\u3001\u79CB\u4E7E\u5151\u3001\u590F\u79BB\u3001\u51AC\u574E\u3001\u56DB\u5B63\u5764\u826E\u4E3A\u76DB\u3002`
+  };
+}
+function yaoLabel(position, yinYang) {
+  const yao = yinYang === "\u9633" ? "\u4E5D" : "\u516D";
+  if (position === 1) return `\u521D${yao}`;
+  if (position === 6) return `\u4E0A${yao}`;
+  return `${yao}${POSITION_NUMERALS[position - 1]}`;
+}
+function manualRaw(upperTrigram, lowerTrigram, movingPositions) {
+  const bits = `${TRIGRAM_NAME_TO_BITS[lowerTrigram]}${TRIGRAM_NAME_TO_BITS[upperTrigram]}`.split("").map((c) => Number(c));
+  const lines = bits.map((bit, idx) => {
+    const moving = movingPositions.includes(idx + 1);
+    if (moving) return bit === 1 ? 9 : 6;
+    return bit === 1 ? 7 : 8;
+  });
+  return {
+    method: "manual_lines",
+    lines,
+    movingPositions: [...movingPositions],
+    castDetail: `\u624B\u52A8\u6307\u5B9A\uFF1A\u4E0A\u5366${upperTrigram}\uFF08\u5148\u5929\u6570${YAO_NUMBER[upperTrigram]}\uFF09\u3001\u4E0B\u5366${lowerTrigram}\uFF08\u5148\u5929\u6570${YAO_NUMBER[lowerTrigram]}\uFF09\uFF0C\u52A8\u723B\uFF1A${movingPositions.length > 0 ? movingPositions.join("\u3001") : "\u65E0\uFF08\u516D\u723B\u5B89\u9759\uFF09"}`
+  };
+}
+function normalizeMovingPositions(raw) {
+  const cleaned = [];
+  for (const n of raw) {
+    if (!Number.isInteger(n) || n < 1 || n > 6) {
+      throw new Error(`movementPositions \u5FC5\u987B\u662F 1..6 \u7684\u6574\u6570\uFF0C\u6536\u5230 ${String(n)}`);
+    }
+    if (cleaned.includes(n)) {
+      throw new Error(`movementPositions \u4E0D\u80FD\u91CD\u590D\uFF0C\u6536\u5230 ${n}`);
+    }
+    cleaned.push(n);
+  }
+  return cleaned.sort((a, b) => a - b);
+}
+function mutualBits(primaryBits) {
+  return [
+    primaryBits[1],
+    primaryBits[2],
+    primaryBits[3],
+    primaryBits[2],
+    primaryBits[3],
+    primaryBits[4]
+  ];
+}
+function buildBodyUse(params) {
+  const { primary, mutual, changed, movingPositions, monthBranch } = params;
+  const lowerMoves = movingPositions.filter((p) => p <= 3);
+  const upperMoves = movingPositions.filter((p) => p >= 4);
+  if (movingPositions.length === 0) {
+    return {
+      status: "no-moving",
+      statusLabel: "\u516D\u723B\u5B89\u9759\uFF0C\u4F53\u7528\u672A\u5206",
+      mutualRelations: [
+        trigramRelationItem(mutual, "lower", "\u4E92\u5366"),
+        trigramRelationItem(mutual, "upper", "\u4E92\u5366")
+      ],
+      changedRelations: [],
+      notes: [
+        "\u516D\u723B\u5B89\u9759\uFF0C\u65E0\u52A8\u723B\u3002\u6309\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u300C\u52A8\u8005\u4E3A\u7528\uFF0C\u9759\u8005\u4E3A\u4F53\u300D\uFF08p88\u3001p90\uFF09\uFF0C\u672C\u5366\u4E0D\u5B9C\u5F3A\u5206\u4F53\u7528\uFF1B\u4EE5\u672C\u5366\u5366\u8C61\u3001\u5366\u8F9E\u3001\u4E92\u5366\u4E0E\u8D77\u5366\u5F53\u4E0B\u7684\u5916\u5E94\u53C2\u770B\u3002",
+        "\u82E5\u6240\u95EE\u5FC5\u987B\u843D\u5230\u4F53\u7528\u751F\u514B\uFF0C\u53EF\u6539\u7528\u624B\u52A8\u6307\u5B9A\u52A8\u723B\uFF0C\u6216\u7528\u65F6\u95F4/\u6570\u5B57\u8D77\u5366\uFF1B\u4E0D\u8981\u4E3A\u4E86\u51D1\u4F53\u7528\u800C\u865A\u6784\u52A8\u723B\u3002"
+      ]
+    };
+  }
+  if (lowerMoves.length > 0 && upperMoves.length > 0) {
+    return {
+      status: "moving-in-both",
+      statusLabel: "\u4E0A\u4E0B\u5366\u7686\u6709\u52A8\u723B\uFF0C\u4F53\u7528\u4E0D\u7EAF",
+      mutualRelations: [
+        trigramRelationItem(mutual, "lower", "\u4E92\u5366"),
+        trigramRelationItem(mutual, "upper", "\u4E92\u5366")
+      ],
+      changedRelations: changed ? [
+        trigramRelationItem(changed, "lower", "\u53D8\u5366", "\u53D8\u5366\u4E0B\u5366"),
+        trigramRelationItem(changed, "upper", "\u53D8\u5366", "\u53D8\u5366\u4E0A\u5366")
+      ] : [],
+      notes: [
+        `\u672C\u5366\u52A8\u723B\u5728\u7B2C${movingPositions.join("\u3001")}\u723B\uFF0C\u4E0A\u4E0B\u4E24\u5366\u7686\u6709\u52A8\u3002\u6309\u300C\u52A8\u8005\u4E3A\u7528\uFF0C\u9759\u8005\u4E3A\u4F53\u300D\uFF0C\u6B64\u65F6\u6CA1\u6709\u7EAF\u9759\u7684\u4F53\u5366\uFF0C\u4E0D\u5F3A\u884C\u6307\u5B9A\u4F53\u7528\u3002`,
+        "\u5904\u7406\uFF1A\u4EE5\u52A8\u723B\u6240\u5728\u5366\u4F4D\u5206\u522B\u89C2\u5BDF\uFF0C\u53C2\u672C\u5366\u3001\u4E92\u5366\u3001\u53D8\u5366\u7684\u4E0A\u4E0B\u5366\u4E94\u884C\u4E0E\u5366\u8C61\uFF1B\u4E0D\u8981\u751F\u9020\u300C\u4F53\u5366\u300D\u6765\u5957\u751F\u514B\u3002\u591A\u52A8\u4E3B\u53D8\uFF0C\u52A8\u723B\u8F9E\u4E0E\u5366\u8F9E\u6743\u91CD\u4E0A\u5347\u3002"
+      ]
+    };
+  }
+  const usePosition = lowerMoves.length > 0 ? "lower" : "upper";
+  const bodyPosition = usePosition === "lower" ? "upper" : "lower";
+  const body = trigramRef(
+    bodyPosition,
+    bodyPosition === "lower" ? primary.lowerTrigram : primary.upperTrigram
+  );
+  const use = trigramRef(
+    usePosition,
+    usePosition === "lower" ? primary.lowerTrigram : primary.upperTrigram
+  );
+  body.role = "\u4F53";
+  use.role = "\u7528";
+  const primaryRelation = makeRelation(
+    "\u672C\u5366\u4F53\u7528",
+    `${body.positionLabel}${body.trigram}${body.element}\uFF08\u4F53\uFF09 \xD7 ${use.positionLabel}${use.trigram}${use.element}\uFF08\u7528\uFF09`,
+    `${use.trigram}${use.element}`,
+    body.element,
+    use.element
+  );
+  primaryRelation.detail = `${use.trigram}${use.element}\uFF08\u7528\uFF09\u4E0E${body.trigram}${body.element}\uFF08\u4F53\uFF09\uFF1A${primaryRelation.detail}`;
+  const mutualRelations = [
+    trigramRelationItem(mutual, "lower", "\u4E92\u5366", "\u4E92\u5366\u4E0B\u5366", body.element),
+    trigramRelationItem(mutual, "upper", "\u4E92\u5366", "\u4E92\u5366\u4E0A\u5366", body.element)
+  ];
+  const changedRelations = [];
+  if (changed) {
+    changedRelations.push(
+      trigramRelationItem(
+        changed,
+        usePosition,
+        "\u53D8\u5366",
+        `\u53D8\u5366\u7528\u4F4D\uFF08${usePosition === "lower" ? "\u4E0B\u5366" : "\u4E0A\u5366"}\uFF09`,
+        body.element
+      )
+    );
+  }
+  const notes = [
+    `\u4F53\u7528\u6309\u300C\u52A8\u8005\u4E3A\u7528\uFF0C\u9759\u8005\u4E3A\u4F53\u300D\uFF1A\u672C\u5366\u7B2C${movingPositions.join("\u3001")}\u723B\u52A8\uFF0C\u52A8\u5728${usePosition === "lower" ? "\u4E0B\u5366" : "\u4E0A\u5366"}\uFF0C\u6545${body.positionLabel}${body.trigram}${body.element}\u4E3A\u4F53\uFF0C${use.positionLabel}${use.trigram}${use.element}\u4E3A\u7528\u3002`
+  ];
+  if (movingPositions.length > 1) {
+    notes.push(
+      `\u672C\u5366\u6709 ${movingPositions.length} \u4E2A\u52A8\u723B\uFF0C\u5747\u5728\u540C\u4E00\u7ECF\u5366\uFF1B\u4F53\u7528\u4ECD\u6309\u52A8\u9759\u5206\uFF0C\u4F46\u591A\u52A8\u4E3B\u53D8\uFF0C\u987B\u4EE5\u53D8\u5366\u3001\u52A8\u723B\u8F9E\u4E0E\u5E94\u671F\u5408\u53C2\u3002`
+    );
+  }
+  notes.push(
+    "\u4F53\u7528\u751F\u514B\u7ED9\u51FA\u7684\u662F\u7ED3\u6784\u4FE1\u53F7\uFF1A\u4F53\u5B9C\u65FA\u3001\u5B9C\u53D7\u751F\uFF1B\u7528\u514B\u4F53\u4E0E\u4F53\u751F\u7528\u4E0D\u5229\uFF0C\u4F53\u514B\u7528\u4E0E\u6BD4\u548C\u4E3A\u5409\uFF0C\u4F46\u987B\u5408\u65FA\u8870\u3001\u4E92\u53D8\u3001\u5366\u8C61\u3001\u5366\u8F9E\u4E0E\u5916\u5E94\uFF0C\u4E0D\u53EF\u53EA\u51ED\u4E00\u53E5\u751F\u514B\u5B9A\u5409\u51F6\u3002"
+  );
+  return {
+    status: "defined",
+    statusLabel: "\u4F53\u7528\u5DF2\u5206",
+    body,
+    use,
+    primaryRelation,
+    mutualRelations,
+    changedRelations,
+    bodyStrength: bodyStrengthFor(monthBranch, body.element),
+    notes
+  };
+}
+function trigramRelationItem(hexagram, position, scope, labelPrefix, bodyEl) {
+  const isLower = position === "lower";
+  const trigram = isLower ? hexagram.lowerTrigram : hexagram.upperTrigram;
+  const element = TRIGRAM_ELEMENT[trigram];
+  const label = labelPrefix ? `${labelPrefix}\xB7${trigram}${element}` : `${scope}${isLower ? "\u4E0B\u5366" : "\u4E0A\u5366"}\xB7${trigram}${element}`;
+  if (bodyEl) {
+    return makeRelation(scope, label, `${trigram}${element}`, bodyEl, element);
+  }
+  return {
+    scope,
+    label,
+    counterpart: `${trigram}${element}`,
+    relation: "\u6BD4\u548C",
+    relationLabel: "\u2014",
+    level: "\u5E73",
+    detail: `\u672A\u5B9A\u4F53\u5366\uFF0C\u4EC5\u5217${scope}\u8BE5\u4F4D\u4E94\u884C\uFF0C\u4F9B\u6574\u4F53\u53C2\u770B\u3002`
+  };
+}
+function buildLines(primary, primaryBits, movingPositions, usePosition, bodyPosition) {
+  const lines = [];
+  for (let i = 0; i < 6; i++) {
+    const position = i + 1;
+    const bit = primaryBits[i];
+    const yinYang = bit === 1 ? "\u9633" : "\u9634";
+    const isMoving = movingPositions.includes(position);
+    const trigramPosition = i < 3 ? "lower" : "upper";
+    const trigram = trigramPosition === "lower" ? primary.lowerTrigram : primary.upperTrigram;
+    let role;
+    if (bodyPosition && trigramPosition === bodyPosition) role = "\u4F53";
+    if (usePosition && trigramPosition === usePosition) role = "\u7528";
+    const label = yaoLabel(position, yinYang);
+    const source = `\u300A\u5468\u6613\xB7${primary.name}\u5366\xB7${label}\u300B`;
+    lines.push({
+      position,
+      positionLabel: POSITION_LABELS2[i],
+      yaoLabel: label,
+      yinYang,
+      isMoving,
+      ...isMoving ? { changedYinYang: yinYang === "\u9633" ? "\u9634" : "\u9633" } : {},
+      trigramPosition,
+      trigram,
+      element: TRIGRAM_ELEMENT[trigram],
+      ...role ? { role } : {},
+      yaoCi: getZhouyiYaoCi(primary.kingWenNumber, position),
+      source
+    });
+  }
+  return lines;
+}
+function buildZhouyiNotes(primary, changed, lines) {
+  const notes = [
+    {
+      source: `\u300A\u5468\u6613\xB7${primary.name}\u5366\xB7\u5366\u8F9E\u300B`,
+      quote: primary.judgment,
+      trigger: `\u672C\u5366\u4E3A${primary.fullName}`,
+      layer: "\u5468\u6613"
+    },
+    {
+      source: `\u300A\u5468\u6613\xB7${primary.name}\u5366\xB7\u5927\u8C61\u4F20\u300B`,
+      quote: primary.greatImage,
+      trigger: `\u672C\u5366\u4E3A${primary.fullName}`,
+      layer: "\u5468\u6613"
+    }
+  ];
+  for (const line of lines) {
+    if (!line.isMoving) continue;
+    notes.push({
+      source: `\u300A\u5468\u6613\xB7${primary.name}\u5366\xB7${line.yaoLabel}\u300B`,
+      quote: line.yaoCi,
+      trigger: `\u7B2C${line.position}\u723B\u52A8`,
+      layer: "\u5468\u6613"
+    });
+  }
+  if (changed) {
+    notes.push({
+      source: `\u300A\u5468\u6613\xB7${changed.name}\u5366\xB7\u5366\u8F9E\u300B`,
+      quote: changed.judgment,
+      trigger: `\u53D8\u5366\u4E3A${changed.fullName}`,
+      layer: "\u5468\u6613"
+    });
+  }
+  return notes;
+}
+function bookReferences() {
+  return [
+    {
+      topic: "\u7248\u672C\u4E0E\u4E09\u5377\u7ED3\u6784",
+      source: "\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u6574\u7406\u672C\xB7\u5E8F\u8BBA\uFF08\u5170\u9675\u7B11\u7B11\u751F\u4E59\u5DF3\u5E74\u5E8F\uFF09",
+      page: 14,
+      quote: "\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u7CFB\u660E\u4E07\u5386\u95F4\u674E\u5B66\u8BD7\u6240\u7E82\uFF0C\u51E1\u4E0A\u3001\u4E2D\u3001\u4E0B\u4E09\u5377\u3002\u4E0A\u5377\u8F91\u5148\u5929\u7B56\u6570\u4E4B\u6CD5\uFF0C\u4E2D\u5377\u6DB5\u5FC3\u6613\u4F53\u7528\u3001\u5185\u5916\u5366\u53CA\u6D4B\u5B57\u8BF8\u672F\uFF0C\u4E0B\u5377\u5219\u4EE5\u540E\u5929\u8F68\u6570\u4E3A\u4E3B\u3002",
+      use: "\u5B9A\u4F4D\uFF1A\u672C\u4E66\u662F\u660E\u4EE3\u674E\u5B66\u8BD7\u7E82\u3001\u73B0\u4EE3\u6574\u7406\u672C\uFF1B\u4E0A\u5377\u7B56\u6570\u3001\u4E0B\u5377\u8F68\u6570\u662F\u672C\u4E66\u7279\u6709\u5C42\uFF0C\u4E0D\u7B49\u4E8E\u901A\u884C\u6885\u82B1\u4F53\u7528\u3002"
+    },
+    {
+      topic: "\u4E0E\u901A\u884C\u300A\u6885\u82B1\u6613\u6570\u300B\u7684\u5DEE\u5F02",
+      source: "\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u6574\u7406\u672C\xB7\u5E8F\u8BBA",
+      page: 14,
+      quote: "\u7136\u6B64\u4E66\u6240\u8F7D\u5176\u65AD\u6CD5\uFF0C\u72EC\u5177\u673A\u677C\uFF0C\u4E0E\u300A\u6885\u82B1\u6613\u6570\u300B\u601D\u8DEF\u8FE5\u5F02\u3002",
+      use: "\u4E0D\u80FD\u628A\u672C\u4E66\u5F53\u4F5C\u901A\u884C\u300A\u6885\u82B1\u6613\u6570\u300B\u7684\u590D\u523B\uFF1B\u672C\u5DE5\u5177\u53EA\u627F\u63A5\u5176\u4F53\u7528\u3001\u5341\u5E94\u3001\u4E09\u8981\u7B49\u4E0E\u901A\u884C\u6885\u82B1\u76F8\u901A\u7684\u90E8\u5206\u3002"
+    },
+    {
+      topic: "\u5148\u5929/\u540E\u5929\u7528\u4E0D\u7528\u723B\u8F9E",
+      source: "\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u4E0A\u5377\xB7\u5148\u540E\u5929\u8FA8",
+      page: 42,
+      quote: "\u7136\u5148\u5929\u4E13\u4EE5\u5BBE\u4E3B\uFF0C\u800C\u4E0D\u7528\u723B\u8F9E\uFF1B\u540E\u5929\u4EE5\u723B\u8F9E\uFF0C\u800C\u53C8\u517C\u5BBE\u4E3B\u65AD\u8005\uFF0C\u4F55\u4E5F\uFF1F",
+      use: "\u672C\u4E66\u81EA\u8EAB\u5206\u5148\u5929\u3001\u540E\u5929\u4E24\u6CD5\uFF1A\u5148\u5929\u91CD\u4F53\u7528\u5BBE\u4E3B\uFF0C\u540E\u5929\u517C\u7528\u300A\u5468\u6613\u300B\u723B\u8F9E\u3002\u672C\u5DE5\u5177\u5C06\u300A\u5468\u6613\u300B\u8F9E\u53E5\u5355\u5217\u4E3A\u53C2\u8003\u5C42\uFF0C\u4E0D\u4E0E\u4F53\u7528\u5C42\u6DF7\u6210\u4E00\u6761\u89C4\u5219\u3002"
+    },
+    {
+      topic: "\u4F53\u7528\u603B\u8BC0",
+      source: "\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u4E0A\u5377\xB7\u4F53\u7528\u603B\u8BC0",
+      page: 88,
+      pageEnd: 89,
+      quote: "\u5927\u62B5\u4F53\u7528\u4E4B\u8BF4\uFF0C\u4F53\u5366\u4E3A\u4E3B\uFF0C\u7528\u5366\u4E3A\u4E8B\uFF0C\u4E92\u5366\u4E3A\u4E8B\u4E4B\u4E2D\u95F4\uFF0C\u514B\u5E94\u53D8\u4E3A\u4E8B\u4E4B\u7EC8\u9A8C\u3002\u4F53\u4E4B\u5366\u6C14\uFF0C\u5B9C\u76DB\u4E0D\u5B9C\u8870\u3002",
+      use: "\u4F53\u7528\u5206\u5DE5\u4E0E\u4E92\u53D8\u65F6\u5E8F\u7684\u603B\u7EB2\uFF1A\u4F53\u4E3B\u3001\u7528\u4E8B\u3001\u4E92\u4E2D\u95F4\u3001\u53D8\u7EC8\u9A8C\uFF1B\u4F53\u5B9C\u65FA\u3002"
+    },
+    {
+      topic: "\u4F53\u7528\u559C\u5FCC",
+      source: "\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u4E0A\u5377\xB7\u4F53\u7528\u603B\u8BC0",
+      page: 89,
+      quote: "\u4F53\u5B9C\u53D7\u7528\u5366\u4E4B\u751F\uFF0C\u7528\u5B9C\u89C1\u4F53\u5366\u4E4B\u514B\u3002\u4F53\u76DB\u5219\u5409\uFF0C\u8870\u5219\u51F6\u3002\u7528\u514B\u4F53\uFF0C\u56FA\u4E0D\u5B9C\uFF1B\u4F53\u751F\u7528\uFF0C\u4EA6\u4E0D\u5229\u3002",
+      use: "\u751F\u514B\u559C\u5FCC\u7684\u539F\u6587\u4F9D\u636E\uFF1B\u540C\u65F6\u63D0\u9192\u300C\u4F53\u76DB\u5219\u5409\uFF0C\u8870\u5219\u51F6\u300D\uFF0C\u4E0D\u662F\u770B\u5230\u5409\u5173\u7CFB\u5C31\u5FFD\u7565\u65FA\u8870\u3002"
+    },
+    {
+      topic: "\u4E0D\u53EF\u62D8\u6267\u4F53\u7528",
+      source: "\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u4E0A\u5377\xB7\u5366\u65AD\u62FE\u9057",
+      page: 91,
+      quote: "\u76D6\u5FC3\u6613\u65AD\u5366\uFF0C\u5F53\u4E8E\u7406\u76DB\u5904\u9A8C\u4E4B\uFF0C\u4E0D\u53EF\u62D8\u6267\u3002",
+      use: "\u4F53\u7528\u662F\u9AA8\u67B6\uFF0C\u4E0D\u662F\u552F\u4E00\u5224\u51C6\uFF1B\u5366\u8C61\u3001\u5366\u8F9E\u3001\u5916\u5E94\u4E4B\u7406\u66F4\u76DB\u65F6\uFF0C\u53EF\u7834\u4F53\u7528\u3002"
+    },
+    {
+      topic: "\u4F53\u7528\u672A\u8DB3\uFF0C\u987B\u5341\u5E94\u4E09\u8981",
+      source: "\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u4E2D\u5377\xB7\u5FC3\u6613\u5BD3\u7269\u6570\u8BBA",
+      page: 94,
+      quote: "\u8981\u5728\u4F53\u7528\uFF0C\u5F97\u4F53\u7528\u8005\uFF0C\u53EF\u4EE5\u5360\u535C\uFF0C\u800C\u672A\u4E3A\u5168\u672F\u4E5F\u3002\u590D\u6709\u5341\u5E94\u4E09\u8981\uFF0C\u5907\u4E4B\u603B\u8BC0\uFF0C\u53C2\u8BE6\u51B3\u65AD\uFF0C\u65B9\u4E3A\u5168\u672F\u800C\u5999\u4E5F\u3002",
+      use: "\u53EA\u7B97\u4F53\u7528\u751F\u514B\u4E0D\u591F\uFF1B\u5FC5\u987B\u5408\u5341\u5E94\u3001\u4E09\u8981\uFF0C\u624D\u7B26\u5408\u672C\u4E66\u300C\u5168\u672F\u300D\u7684\u8981\u6C42\u3002"
+    },
+    {
+      topic: "\u5341\u5E94\u603B\u8BC0",
+      source: "\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u4E2D\u5377\xB7\u5341\u5E94\u603B\u8BC0",
+      page: 94,
+      quote: "\u5341\u5E94\u5E76\u4EE5\u4F53\u5366\u4E3A\u4E3B\uFF0C\u5E94\u5366\u4E3A\u7528\uFF0C\u800C\u4EE5\u5185\u5916\u5366\u53C2\u770B\u3002\u5185\u5366\u4E0D\u5409\u800C\u5916\u5366\u5409\uFF0C\u53EF\u89E3\u5176\u51F6\uFF1B\u5185\u5366\u5409\u800C\u5916\u5366\u4E0D\u5409\uFF0C\u6709\u7834\u5176\u5409\uFF0C\u5FC5\u5185\u5916\u5168\u800C\u5409\u51F6\u4E0D\u5931\u77E3\u3002",
+      use: "\u5916\u5E94\u4E0D\u662F\u70B9\u7F00\uFF1A\u5185\u5366\u4E0E\u5916\u5366\u53EF\u4E92\u89E3\u3001\u4E92\u7834\uFF0C\u5FC5\u987B\u5185\u5916\u5408\u770B\u3002"
+    },
+    {
+      topic: "\u4E09\u8981",
+      source: "\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u4E2D\u5377\xB7\u4E09\u8981\u7384\u673A\u8BBA",
+      page: 102,
+      quote: "\u4E09\u8981\u8005\uFF0C\u8033\u3001\u76EE\u3001\u5FC3\u4E5F\uFF0C\u7384\u673A\u8005\u7075\u5999\u800C\u5E94\u9A8C\u4E5F\u3002",
+      use: "\u8033\u542C\u3001\u76EE\u89C6\u3001\u5FC3\u601D\u662F\u300C\u4E09\u8981\u300D\uFF1B\u4E09\u8981\u7075\u5E94\u8D4B p105 \u53C8\u603B\u5F52\u4E3A\u300C\u4E8B\u4E8B\u76F8\u5173\uFF0C\u7269\u7269\u76F8\u5E94\u300D\u3002"
+    },
+    {
+      topic: "\u5360\u6212",
+      source: "\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u4E2D\u5377\xB7\u89C2\u7269\u5FC3\u6613\u8BBA",
+      page: 84,
+      quote: "\u662F\u4EE5\u541B\u5B50\u975E\u4E49\u4E0D\u5360\uFF0C\u975E\u7591\u4E0D\u5360\u3002\u975E\u7591\u800C\u5360\uFF0C\u8C13\u4E4B\u4FAE\uFF1B\u975E\u4E49\u800C\u5360\uFF0C\u8C13\u4E4B\u6B3A\u3002\u4FAE\u4E0E\u6B3A\uFF0C\u7686\u4E0D\u5E94\u77E3\u3002",
+      use: "\u4E0D\u662F\u6709\u7591\u4E0D\u95EE\u3001\u4E0D\u662F\u4E49\u6240\u5F53\u95EE\uFF0C\u4E0D\u5FC5\u8D77\u5366\uFF1B\u53CD\u590D\u8BD5\u63A2\u3001\u62FF\u5366\u66FF\u4EE3\u51B3\u7B56\uFF0C\u90FD\u4E0D\u5408\u672C\u4E66\u300C\u5B58\u8BDA\u300D\u4E4B\u6212\u3002"
+    }
+  ];
+}
+function castMeihuaChart(input) {
+  const question = input.question?.trim() || "\u672A\u547D\u540D\u5360\u95EE";
+  const method = input.method ?? "time";
+  if (method !== "time" && method !== "numbers" && method !== "manual") {
+    throw new Error(`Unsupported Meihua cast method: ${String(method)}`);
+  }
+  const ziHourMode = input.ziHourMode ?? "split";
+  const parsedClock = parseFlexibleDateTime(input.castTime);
+  const useTrueSolarTime = input.useTrueSolarTime ?? input.longitude !== void 0;
+  const solarTime = resolveTrueSolarTime({
+    date: parsedClock.date,
+    time: parsedClock.time,
+    longitude: input.longitude ?? 120,
+    useTrueSolarTime,
+    ziHourMode
+  });
+  const dtComponents = solarTime.trueSolarComponents;
+  let castRaw;
+  if (method === "time") {
+    castRaw = castByDateTime({ ...dtComponents, ziHourMode });
+  } else if (method === "numbers") {
+    if (!input.numbers) {
+      throw new Error("method='numbers' \u65F6\u5FC5\u987B\u63D0\u4F9B numbers\uFF1A2 \u6216 3 \u4E2A\u6B63\u6574\u6570");
+    }
+    castRaw = castByNumbers(input.numbers);
+  } else {
+    if (!isTrigramName(input.upperTrigram) || !isTrigramName(input.lowerTrigram)) {
+      throw new Error("method='manual' \u65F6\u5FC5\u987B\u63D0\u4F9B\u5408\u6CD5\u7684 upperTrigram \u4E0E lowerTrigram\uFF08\u4E7E/\u5151/\u79BB/\u9707/\u5DFD/\u574E/\u826E/\u5764\uFF09");
+    }
+    const moving = normalizeMovingPositions(input.movingPositions ?? []);
+    castRaw = manualRaw(input.upperTrigram, input.lowerTrigram, moving);
+  }
+  const primaryBits = castRaw.lines.map((v) => v === 7 || v === 9 ? 1 : 0);
+  const primaryBinary = bitsToBinaryString(primaryBits);
+  const primary = getHexagramByBinary(primaryBinary);
+  const movingPositions = [...castRaw.movingPositions].sort((a, b) => a - b);
+  const changedBits = primaryBits.map(
+    (bit, idx) => movingPositions.includes(idx + 1) ? bit === 1 ? 0 : 1 : bit
+  );
+  const changed = movingPositions.length > 0 ? getHexagramByBinary(bitsToBinaryString(changedBits)) : void 0;
+  const mutual = getHexagramByBinary(bitsToBinaryString(mutualBits(primaryBits)));
+  const fourPillars = buildFourPillars({
+    ...dtComponents,
+    ziHourMode
+  });
+  const bodyUse = buildBodyUse({
+    primary,
+    mutual,
+    changed,
+    movingPositions,
+    monthBranch: fourPillars.monthBranch
+  });
+  const usePosition = bodyUse.use?.position;
+  const bodyPosition = bodyUse.body?.position;
+  const lines = buildLines(primary, primaryBits, movingPositions, usePosition, bodyPosition);
+  const zhouyiNotes = buildZhouyiNotes(primary, changed, lines);
+  return {
+    question,
+    method,
+    methodLabel: METHOD_LABELS[method],
+    castTimeIso: parsedClock.normalizedIso,
+    solarTime,
+    castDetail: castRaw.castDetail,
+    fourPillars,
+    primaryHexagram: primary,
+    mutualHexagram: mutual,
+    ...changed ? { changedHexagram: changed } : {},
+    movingPositions,
+    lines,
+    bodyUse,
+    zhouyiNotes,
+    bookReferences: bookReferences(),
+    readingOrder: [...READING_ORDER],
+    scopeNotice: SCOPE_NOTICE
+  };
+}
+
 // src/engines/ziwei/index.ts
 var import_iztro = __toESM(require_lib3(), 1);
 var import_lunar_javascript6 = __toESM(require_lunar_javascript(), 1);
@@ -59491,6 +60013,191 @@ function hashCode2(s) {
   return h;
 }
 
+// src/render/meihua-html.ts
+var MEIHUA_CSS = `
+${BASE_DIVINATION_CSS}
+.mh-card{border:1px solid var(--dv-border);background:var(--dv-bg)}
+.mh-head{padding:10px 12px;border-bottom:1px solid var(--dv-border);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;background:var(--dv-surface)}
+.mh-title{font-size:13px;line-height:18px;font-weight:600}
+.mh-meta{font-size:11px;color:var(--dv-muted);font-family:var(--dv-mono)}
+.mh-strip{padding:7px 12px;border-bottom:1px solid var(--dv-border);display:flex;flex-wrap:wrap;gap:6px;font-size:11px}
+.mh-pill{font-family:var(--dv-mono);padding:1px 6px;border:1px solid var(--dv-border);background:var(--dv-surface)}
+.mh-pill strong{font-weight:600}
+.mh-scope{padding:8px 12px;border-bottom:1px solid var(--dv-border);font-size:11px;line-height:16px;color:var(--dv-muted);background:var(--dv-surface)}
+.mh-scope b{color:var(--dv-warn-fg)}
+.mh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--dv-border)}
+.mh-col{padding:8px 10px;min-width:0}
+.mh-col+.mh-col{border-left:1px solid var(--dv-border)}
+.mh-col-head{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:11px;color:var(--dv-muted);margin-bottom:4px}
+.mh-hex-name{font-size:13px;font-weight:600;margin-bottom:2px}
+.mh-trigrams{font-size:10px;color:var(--dv-muted);line-height:15px;margin-bottom:5px}
+.mh-lines{display:grid;gap:2px}
+.mh-line{display:grid;grid-template-columns:30px 1fr 22px;align-items:center;gap:4px;height:14px;font-family:var(--dv-mono);font-size:10px;color:var(--dv-muted)}
+.mh-bar{display:flex;align-items:center;height:8px}
+.mh-yang{width:100%;height:4px;background:var(--dv-fg)}
+.mh-yin{display:flex;justify-content:space-between;width:100%;height:4px}
+.mh-yin span{width:42%;height:4px;background:var(--dv-fg)}
+.mh-line.is-moving .mh-yang,.mh-line.is-moving .mh-yin span{background:var(--dv-warn-fg)}
+.mh-move{font-size:9px;color:var(--dv-warn-fg);text-align:right}
+.mh-judge{font-size:10px;line-height:15px;color:var(--dv-muted);margin-top:5px}
+.mh-bu{padding:10px 12px;border-bottom:1px solid var(--dv-border)}
+.mh-sec-title{font-size:11px;font-weight:600;letter-spacing:.02em;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.mh-bu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mh-bu-cell{border:1px solid var(--dv-border);background:var(--dv-surface);padding:6px 8px;min-width:0}
+.mh-cap{display:block;font-size:10px;color:var(--dv-muted);margin-bottom:2px}
+.mh-bu-cell strong{font-size:12px;font-weight:600}
+.mh-bu-cell small{display:block;font-size:10px;line-height:15px;color:var(--dv-muted);margin-top:2px}
+.mh-relations{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.mh-rel{display:inline-flex;align-items:center;gap:4px;font-size:10px;line-height:15px;border:1px solid var(--dv-border);padding:1px 5px;background:var(--dv-bg)}
+.mh-notes{margin:7px 0 0;padding-left:16px;font-size:10px;line-height:16px;color:var(--dv-muted)}
+.mh-notes li{margin:1px 0}
+.mh-details{border-bottom:1px solid var(--dv-border);padding:7px 12px;font-size:11px}
+.mh-details:last-child{border-bottom:none}
+.mh-details summary{cursor:pointer;color:var(--dv-muted);font-size:11px;font-weight:600;outline:none}
+.mh-detail-list{margin:7px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.mh-detail-list li{font-size:10px;line-height:16px;color:var(--dv-muted);border-left:2px solid var(--dv-border);padding-left:6px}
+.mh-detail-list b{color:var(--dv-fg);font-weight:600}
+.mh-detail-list .mh-q{color:var(--dv-fg)}
+.mh-reading{margin:0;padding-left:17px;font-size:10px;line-height:17px;color:var(--dv-muted)}
+@media (max-width:520px){.mh-grid{grid-template-columns:1fr}.mh-col+.mh-col{border-left:none;border-top:1px solid var(--dv-border)}.mh-bu-grid{grid-template-columns:1fr}}
+`.trim();
+function badgeClass(level) {
+  if (level === "\u5409" || level === "\u504F\u5409") return "eta-div-badge eta-div-badge--ok";
+  if (level === "\u51F6") return "eta-div-badge eta-div-badge--err";
+  if (level === "\u8017") return "eta-div-badge eta-div-badge--warn";
+  return "eta-div-badge";
+}
+function barHtml(yinYang) {
+  return yinYang === "\u9633" ? `<span class="mh-bar"><span class="mh-yang"></span></span>` : `<span class="mh-bar"><span class="mh-yin"><span></span><span></span></span></span>`;
+}
+function renderHexColumn(title, meta, options = {}) {
+  const bits = meta.binary.split("");
+  const rows = [];
+  for (let i = 5; i >= 0; i--) {
+    const yinYang = bits[i] === "1" ? "\u9633" : "\u9634";
+    const line = options.lines?.find((l) => l.position === i + 1);
+    const isMoving = Boolean(line?.isMoving);
+    const label = line?.yaoLabel ?? ["\u521D", "\u4E8C", "\u4E09", "\u56DB", "\u4E94", "\u4E0A"][i];
+    rows.push(
+      `<div class="mh-line${isMoving ? " is-moving" : ""}"><span>${escapeHtml(label)}</span>${barHtml(yinYang)}<span class="mh-move">${isMoving ? "\u52A8" : ""}</span></div>`
+    );
+  }
+  const roleUpper = options.roleUpper ? ` \xB7 ${options.roleUpper}` : "";
+  const roleLower = options.roleLower ? ` \xB7 ${options.roleLower}` : "";
+  return `<div class="mh-col">
+    <div class="mh-col-head"><span>${escapeHtml(title)}</span>${options.note ? `<span class="eta-div-badge">${escapeHtml(options.note)}</span>` : ""}</div>
+    <div class="mh-hex-name">${escapeHtml(meta.fullName)}</div>
+    <div class="mh-trigrams">\u4E0A\u5366 ${escapeHtml(meta.upperTrigram)}${roleUpper} \xB7 \u4E0B\u5366 ${escapeHtml(meta.lowerTrigram)}${roleLower}</div>
+    <div class="mh-lines">${rows.join("")}</div>
+    <div class="mh-judge">\u5366\u8F9E\uFF1A${escapeHtml(meta.judgment)}</div>
+  </div>`;
+}
+function relationChip(item) {
+  return `<span class="mh-rel"><span>${escapeHtml(item.label)}</span><span class="${badgeClass(item.level)}">${escapeHtml(item.relationLabel)}</span><span>${escapeHtml(item.detail)}</span></span>`;
+}
+function renderBodyUse(chart) {
+  const bu = chart.bodyUse;
+  const head = `<div class="mh-sec-title">\u4F53\u7528 \xB7 ${escapeHtml(bu.statusLabel)}</div>`;
+  if (bu.status !== "defined" || !bu.body || !bu.use) {
+    return `<section class="mh-bu">${head}<ul class="mh-notes">${bu.notes.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}</ul></section>`;
+  }
+  const pr = bu.primaryRelation;
+  const bs = bu.bodyStrength;
+  const strengthText = bs ? `\u6708\u5EFA${bs.monthBranch} \xB7 ${bs.season} \xB7 ${bs.element}${bs.strength}${bs.isProsperous ? "\uFF08\u5F97\u4EE4\uFF09" : "\uFF08\u5931\u4EE4\uFF09"}` : "";
+  const strengthCell = bs ? `<div class="mh-bu-cell"><span class="mh-cap">\u4F53\u5366\u6708\u4EE4\u65FA\u8870</span><strong>${escapeHtml(bs.strength)}${bs.isProsperous ? " \xB7 \u5F97\u4EE4" : " \xB7 \u5931\u4EE4"}</strong><small>${escapeHtml(strengthText)}</small></div>` : "";
+  return `<section class="mh-bu">
+    ${head}
+    <div class="mh-bu-grid">
+      <div class="mh-bu-cell"><span class="mh-cap">\u4F53\u5366\uFF08\u9759\uFF09</span><strong>${escapeHtml(bu.body.positionLabel)} ${escapeHtml(bu.body.trigram)}${escapeHtml(bu.body.element)}</strong><small>\u5148\u5929\u6570 ${bu.body.xiantianNumber} \xB7 \u4E3B\u4F53 / \u5DF1\u8EAB</small></div>
+      <div class="mh-bu-cell"><span class="mh-cap">\u7528\u5366\uFF08\u52A8\uFF09</span><strong>${escapeHtml(bu.use.positionLabel)} ${escapeHtml(bu.use.trigram)}${escapeHtml(bu.use.element)}</strong><small>\u5148\u5929\u6570 ${bu.use.xiantianNumber} \xB7 \u5E94\u4E8B</small></div>
+      ${strengthCell}
+    </div>
+    <div class="mh-relations">
+      <span class="mh-rel"><b>\u672C\u5366\u4F53\u7528</b><span class="${badgeClass(pr.level)}">${escapeHtml(pr.relationLabel)}</span><span>${escapeHtml(pr.detail)}</span></span>
+      ${bu.mutualRelations.map(relationChip).join("")}
+      ${bu.changedRelations.map(relationChip).join("")}
+    </div>
+    <ul class="mh-notes">${bu.notes.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}</ul>
+  </section>`;
+}
+function renderMeihuaWidgetHtml(chart) {
+  const fp = chart.fourPillars;
+  const p = chart.primaryHexagram;
+  const m = chart.mutualHexagram;
+  const c = chart.changedHexagram;
+  const bu = chart.bodyUse;
+  const bodyLower = bu.body?.position === "lower";
+  const useLower = bu.use?.position === "lower";
+  const primaryLines = renderHexColumn("\u672C\u5366", p, {
+    lines: chart.lines,
+    roleUpper: bu.status === "defined" ? bodyLower ? "\u7528" : "\u4F53" : void 0,
+    roleLower: bu.status === "defined" ? useLower ? "\u7528" : "\u4F53" : void 0
+  });
+  const mutualLines = renderHexColumn("\u4E92\u5366\uFF08\u4E8B\u4E4B\u4E2D\u95F4\uFF09", m, {
+    note: "\u52A8\u524D\u4E4B\u8C61"
+  });
+  const changedLines = c ? renderHexColumn("\u53D8\u5366\uFF08\u4E8B\u4E4B\u7EC8\u9A8C\uFF09", c, {
+    note: `\u52A8\u723B ${chart.movingPositions.join("\u3001")}`
+  }) : `<div class="mh-col"><div class="mh-col-head"><span>\u53D8\u5366</span></div><div class="mh-hex-name">\u516D\u723B\u5B89\u9759</div><div class="mh-judge">\u65E0\u52A8\u723B\u5219\u65E0\u53D8\u5366\uFF1B\u4EE5\u672C\u5366\u3001\u4E92\u5366\u4E0E\u5F53\u4E0B\u5916\u5E94\u53C2\u770B\u3002</div></div>`;
+  const zhouyiItems = chart.zhouyiNotes.map(
+    (n) => `<li><b>${escapeHtml(n.source)}</b>\u300C<span class="mh-q">${escapeHtml(n.quote)}</span>\u300D<span>\uFF08${escapeHtml(n.trigger)}\uFF09</span></li>`
+  ).join("");
+  const bookItems = chart.bookReferences.map(
+    (r) => `<li><b>${escapeHtml(r.topic)}</b> \xB7 ${escapeHtml(r.source)} \xB7 PDF p.${r.page}${r.pageEnd ? `\u2013${r.pageEnd}` : ""}<br><span class="mh-q">\u300C${escapeHtml(r.quote)}\u300D</span><br>${escapeHtml(r.use)}</li>`
+  ).join("");
+  const readingItems = chart.readingOrder.map((s) => `<li>${escapeHtml(s)}</li>`).join("");
+  const rootId = `eta-mh-${Math.abs(hashCode3(chart.castTimeIso + chart.question))}`;
+  return `<style>${MEIHUA_CSS}</style>
+<div class="eta-div-root mh-card" id="${rootId}">
+  <div class="mh-head">
+    <div class="mh-title">\u6885\u82B1\u4F53\u7528\u76D8 \xB7 ${escapeHtml(chart.question)}</div>
+    <div class="mh-meta">${escapeHtml(fp.solarDateText)} \xB7 ${escapeHtml(fp.lunarDateText)}</div>
+  </div>
+  <div class="mh-strip">
+    <span class="mh-pill">\u5E74 <strong>${escapeHtml(fp.year)}</strong></span>
+    <span class="mh-pill">\u6708\u5EFA <strong>${escapeHtml(fp.month)}</strong></span>
+    <span class="mh-pill">\u65E5 <strong>${escapeHtml(fp.day)}</strong></span>
+    <span class="mh-pill">\u65F6 <strong>${escapeHtml(fp.hour)}</strong></span>
+    <span class="mh-pill">\u8D77\u5366 <strong>${escapeHtml(chart.methodLabel.split("\uFF08")[0])}</strong></span>
+  </div>
+  <div class="mh-scope"><b>\u8303\u56F4\u58F0\u660E\uFF1A</b>${escapeHtml(chart.scopeNotice)}</div>
+  <div class="mh-grid">
+    ${primaryLines}
+    ${mutualLines}
+    ${changedLines}
+  </div>
+  ${renderBodyUse(chart)}
+  <details class="mh-details" open>
+    <summary>\u300A\u5468\u6613\u300B\u5366\u8F9E \xB7 \u5927\u8C61 \xB7 \u52A8\u723B\u8F9E\uFF08\u53C2\u8003\u5C42\uFF0C${chart.zhouyiNotes.length} \u6761\uFF09</summary>
+    <ul class="mh-detail-list">${zhouyiItems}</ul>
+  </details>
+  <details class="mh-details">
+    <summary>\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u4F53\u7528 / \u5341\u5E94 / \u4E09\u8981\u539F\u6587\u7D22\u5F15\uFF08${chart.bookReferences.length} \u6761\uFF1B\u73B0\u4EE3\u6574\u7406\u672C\uFF09</summary>
+    <ul class="mh-detail-list">${bookItems}</ul>
+  </details>
+  <details class="mh-details">
+    <summary>\u65AD\u6CD5\u6B21\u5E8F\uFF08\u5148\u4F53\u7528\uFF0C\u518D\u4E92\u53D8\uFF0C\u518D\u5366\u8F9E\u5341\u5E94\uFF1B\u4E0D\u53EF\u62D8\u6267\uFF09</summary>
+    <ol class="mh-reading">${readingItems}</ol>
+  </details>
+</div>`;
+}
+function renderMeihuaArtifactHtml(chart) {
+  const fragmentHtml = renderMeihuaWidgetHtml(chart);
+  const title = `\u6885\u82B1\u6392\u76D8 \xB7 ${chart.primaryHexagram.fullName}${chart.changedHexagram ? ` \u4E4B ${chart.changedHexagram.fullName}` : ""} \xB7 ${chart.question}`;
+  return wrapStandaloneArtifactHtml({
+    title,
+    fragmentHtml,
+    extraPayloadJson: safeInlineJson(chart)
+  });
+}
+function hashCode3(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) {
+    h = Math.imul(31, h) + s.charCodeAt(i) | 0;
+  }
+  return h;
+}
+
 // src/render/text-summary.ts
 function padRightDisplay(text, targetWidth) {
   let width = 0;
@@ -59583,6 +60290,88 @@ function renderLiuyaoPlainText(chart) {
     linesOut.push("--------------------------------------------------------------------------------");
   }
   return linesOut.join("\n");
+}
+function formatMeihuaRelation(item) {
+  return `${item.label}\uFF1A${item.relationLabel}\uFF08${item.level}\uFF09\u2014 ${item.detail}`;
+}
+function renderMeihuaPlainText(chart) {
+  const fp = chart.fourPillars;
+  const p = chart.primaryHexagram;
+  const m = chart.mutualHexagram;
+  const c = chart.changedHexagram;
+  const bu = chart.bodyUse;
+  const out = [];
+  out.push(`\u3010\u6885\u82B1\u4F53\u7528\u6392\u76D8\u3011\u5360\u4E8B\uFF1A${chart.question}`);
+  out.push(
+    `\u65F6\u95F4\uFF1A${fp.solarDateText}${chart.solarTime?.useTrueSolarTime ? `\uFF08\u771F\u592A\u9633\u65F6 ${chart.solarTime.trueSolarTime}\uFF09` : ""} | \u519C\u5386\uFF1A${fp.lunarDateText}`
+  );
+  out.push(
+    `\u56DB\u67F1\uFF1A${fp.year}\u5E74  ${fp.month}\u6708(\u6708\u5EFA:${fp.monthBranch})  ${fp.day}\u65E5(\u65E5\u8FB0:${fp.dayBranch})  ${fp.hour}\u65F6 | \u65EC\u7A7A\uFF1A${fp.xunKong.join("")}`
+  );
+  out.push(`\u8D77\u5366\uFF1A${chart.methodLabel}`);
+  out.push(`\u8D77\u5366\u660E\u7EC6\uFF1A${chart.castDetail}`);
+  out.push(
+    `\u672C\u5366\uFF1A${p.fullName}\uFF08\u4E0A${p.upperTrigram}${trigramElementText(p.upperTrigram)}\xB7\u4E0B${p.lowerTrigram}${trigramElementText(p.lowerTrigram)}\uFF09`
+  );
+  out.push(
+    `\u4E92\u5366\uFF1A${m.fullName}\uFF08\u4E0A${m.upperTrigram}${trigramElementText(m.upperTrigram)}\xB7\u4E0B${m.lowerTrigram}${trigramElementText(m.lowerTrigram)}\uFF09`
+  );
+  out.push(
+    c ? `\u53D8\u5366\uFF1A${c.fullName}\uFF08\u4E0A${c.upperTrigram}${trigramElementText(c.upperTrigram)}\xB7\u4E0B${c.lowerTrigram}${trigramElementText(c.lowerTrigram)}\uFF09` : "\u53D8\u5366\uFF1A\u65E0\uFF08\u516D\u723B\u5B89\u9759\uFF09"
+  );
+  out.push(`\u52A8\u723B\uFF1A${chart.movingPositions.length > 0 ? chart.movingPositions.map((p2) => `\u7B2C${p2}\u723B`).join("\u3001") : "\u65E0"}`);
+  out.push("--------------------------------------------------------------------------------");
+  out.push(`\u3010\u4F53\u7528\u3011${bu.statusLabel}`);
+  if (bu.status === "defined" && bu.body && bu.use && bu.primaryRelation) {
+    out.push(`\u4F53\u5366\uFF1A${bu.body.positionLabel} ${bu.body.trigram}${bu.body.element}\uFF08\u5148\u5929\u6570 ${bu.body.xiantianNumber}\uFF09`);
+    out.push(`\u7528\u5366\uFF1A${bu.use.positionLabel} ${bu.use.trigram}${bu.use.element}\uFF08\u5148\u5929\u6570 ${bu.use.xiantianNumber}\uFF09`);
+    out.push(`\u672C\u5366\u4F53\u7528\uFF1A${formatMeihuaRelation(bu.primaryRelation)}`);
+    if (bu.bodyStrength) {
+      const bs = bu.bodyStrength;
+      out.push(`\u4F53\u5366\u6708\u4EE4\uFF1A${bs.basis}`);
+    }
+    for (const item of bu.mutualRelations) out.push(`\u4E92\u5366\uFF1A${formatMeihuaRelation(item)}`);
+    for (const item of bu.changedRelations) out.push(`\u53D8\u5366\uFF1A${formatMeihuaRelation(item)}`);
+  } else {
+    for (const item of bu.mutualRelations) out.push(`\u4E92\u5366\uFF1A${formatMeihuaRelation(item)}`);
+    for (const item of bu.changedRelations) out.push(`\u53D8\u5366\uFF1A${formatMeihuaRelation(item)}`);
+  }
+  for (const note of bu.notes) out.push(`\xB7 ${note}`);
+  out.push("--------------------------------------------------------------------------------");
+  out.push("\u3010\u300A\u5468\u6613\u300B\u53C2\u8003\u5C42\u3011\uFF08\u5366\u8F9E/\u5927\u8C61/\u52A8\u723B\u8F9E/\u53D8\u5366\u8F9E\uFF1B\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u5148\u5929\u4F8B\u4E0D\u53D6\u723B\u8F9E\u3001\u540E\u5929\u4F8B\u517C\u53D6\uFF0C\u6545\u5355\u5217\uFF09");
+  for (const note of chart.zhouyiNotes) {
+    out.push(`- ${note.source}\uFF08${note.trigger}\uFF09\uFF1A\u300C${note.quote}\u300D`);
+  }
+  out.push("--------------------------------------------------------------------------------");
+  out.push("\u3010\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u4F53\u7528/\u5341\u5E94/\u4E09\u8981\u539F\u6587\u7D22\u5F15\u3011\uFF08\u73B0\u4EE3\u6574\u7406\u672C\uFF1B\u53EA\u5F15\u539F\u6587\uFF0C\u4E0D\u636E\u6B64\u5BA3\u79F0\u7B56\u6570/\u8F68\u6570\u5DF2\u5B9E\u73B0\uFF09");
+  for (const r of chart.bookReferences) {
+    out.push(`- ${r.topic}\uFF5C${r.source}\uFF5CPDF p.${r.page}${r.pageEnd ? `\u2013${r.pageEnd}` : ""}\uFF1A\u300C${r.quote}\u300D`);
+    out.push(`  \u7528\uFF1A${r.use}`);
+  }
+  out.push("--------------------------------------------------------------------------------");
+  out.push("\u3010\u65AD\u6CD5\u6B21\u5E8F\u3011");
+  chart.readingOrder.forEach((s, i) => out.push(`${i + 1}. ${s}`));
+  out.push(`\u3010\u8303\u56F4\u58F0\u660E\u3011${chart.scopeNotice}`);
+  return out.join("\n");
+}
+function trigramElementText(trigram) {
+  switch (trigram) {
+    case "\u4E7E":
+    case "\u5151":
+      return "\u91D1";
+    case "\u79BB":
+      return "\u706B";
+    case "\u9707":
+    case "\u5DFD":
+      return "\u6728";
+    case "\u574E":
+      return "\u6C34";
+    case "\u826E":
+    case "\u5764":
+      return "\u571F";
+    default:
+      return "";
+  }
 }
 function formatPalaceLine(p) {
   const majors = p.majorStars.length > 0 ? p.majorStars.map(
@@ -59885,7 +60674,7 @@ function renderZiweiWidgetHtml(chart) {
     chart.palaces.findIndex((p) => p.name.startsWith("\u547D"))
   );
   const init = resolveInitialLayer(chart);
-  const rootId = `eta-zw-${Math.abs(hashCode3(meta.chineseFourPillars + tr.targetSolarDate + meta.name))}`;
+  const rootId = `eta-zw-${Math.abs(hashCode4(meta.chineseFourPillars + tr.targetSolarDate + meta.name))}`;
   const cellsHtml = chart.palaces.map((p) => renderPalaceCell(p, chart)).join("");
   const soulCoords = PALACE_GRID_POS.map((c) => [c[2], c[3]]);
   const layerSouls = {
@@ -60043,7 +60832,7 @@ function renderZiweiArtifactHtml(chart) {
     extraPayloadJson: safeInlineJson(chart)
   });
 }
-function hashCode3(s) {
+function hashCode4(s) {
   let h = 0;
   for (let i = 0; i < s.length; i++) {
     h = Math.imul(31, h) + s.charCodeAt(i) | 0;
@@ -60122,7 +60911,7 @@ function resolveHistoryPath(options) {
 function generateHistoryRecordId(type, now = /* @__PURE__ */ new Date()) {
   const compactDate = now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
   const rand = randomBytes2(3).toString("hex");
-  const prefix = type === "liuyao" ? "ly" : type === "ziwei" ? "zw" : type === "bazi" ? "bz" : "lr";
+  const prefix = type === "liuyao" ? "ly" : type === "meihua" ? "mh" : type === "ziwei" ? "zw" : type === "bazi" ? "bz" : "lr";
   return `${prefix}_${compactDate}_${rand}`;
 }
 function readAllHistoryRecords(filePath) {
@@ -60412,6 +61201,19 @@ var LiuyaoCastArgsSchema = external_exports.object({
   includeWidget: external_exports.boolean().optional(),
   artifactHtmlPath: external_exports.string().optional()
 });
+var MeihuaCastArgsSchema = external_exports.object({
+  question: external_exports.string().min(1, "question \u4E0D\u80FD\u4E3A\u7A7A"),
+  method: external_exports.enum(["time", "numbers", "manual"]).default("time"),
+  castTime: external_exports.string().optional(),
+  numbers: external_exports.array(external_exports.number().int().positive()).min(2).max(3).optional(),
+  upperTrigram: external_exports.enum(["\u4E7E", "\u5151", "\u79BB", "\u9707", "\u5DFD", "\u574E", "\u826E", "\u5764"]).optional(),
+  lowerTrigram: external_exports.enum(["\u4E7E", "\u5151", "\u79BB", "\u9707", "\u5DFD", "\u574E", "\u826E", "\u5764"]).optional(),
+  movingPositions: external_exports.array(external_exports.number().int().min(1).max(6)).max(6).optional(),
+  longitude: external_exports.number().min(-180).max(180).optional(),
+  saveHistory: external_exports.boolean().default(true),
+  includeWidget: external_exports.boolean().optional(),
+  artifactHtmlPath: external_exports.string().optional()
+});
 var ZiweiBirthArgsSchema = external_exports.object({
   name: external_exports.string().optional(),
   calendarType: external_exports.enum(["solar", "lunar"]).optional(),
@@ -60495,7 +61297,7 @@ var BaziChartArgsSchema = external_exports.object({
 var DivinationHistoryArgsSchema = external_exports.object({
   action: external_exports.enum(["list", "get", "record_feedback"]),
   recordId: external_exports.string().optional(),
-  type: external_exports.enum(["liuyao", "ziwei", "daliuren", "bazi"]).optional(),
+  type: external_exports.enum(["liuyao", "meihua", "ziwei", "daliuren", "bazi"]).optional(),
   profileId: external_exports.string().optional(),
   query: external_exports.string().optional(),
   startDate: external_exports.string().optional(),
@@ -60507,7 +61309,7 @@ var DivinationHistoryArgsSchema = external_exports.object({
 });
 var KnowledgeSearchArgsSchema = external_exports.object({
   query: external_exports.string().min(1, "query \u4E0D\u80FD\u4E3A\u7A7A"),
-  system: external_exports.enum(["all", "daliuren", "ziwei", "bazi"]).default("all"),
+  system: external_exports.enum(["all", "daliuren", "ziwei", "bazi", "liuyao", "meihua"]).default("all"),
   book: external_exports.string().optional(),
   limit: external_exports.number().int().min(1).max(20).default(8),
   context: external_exports.number().int().min(20).max(600).default(140),
@@ -60569,6 +61371,70 @@ var DIVINATION_TOOLS = [
         artifactHtmlPath: {
           type: "string",
           description: "\u53EF\u9009\u8DEF\u5F84\uFF08\u5982 './artifact/index.html'\uFF09\uFF1A\u76F4\u63A5\u628A\u72EC\u7ACB\u65E0\u5916\u94FE\u4EA4\u4E92\u5F0F HTML \u5199\u5165\u8BE5\u8DEF\u5F84\u4F9B publish_artifact \u53D1\u5E03"
+        }
+      },
+      required: ["question"]
+    }
+  },
+  {
+    name: "meihua_cast",
+    title: "\u6885\u82B1\u4F53\u7528\u6392\u76D8\uFF08\u4E3B\u53C2\u8003\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\uFF09",
+    description: "100% \u786E\u5B9A\u6027\u6885\u82B1\u4F53\u7528\u6392\u76D8\u5DE5\u5177\uFF08\u652F\u6301\u65F6\u95F4 time\u3001\u6570\u5B57 numbers\u3001\u624B\u52A8 manual \u4E09\u79CD\u8D77\u5366\uFF09\u3002\u8FD4\u56DE\u672C\u5366\u3001\u4E92\u5366\u3001\u53D8\u5366\uFF0C\u4F53\u5366/\u7528\u5366\u4E0E\u672C\u5366\u4F53\u7528\u751F\u514B\u3001\u4F53\u5366\u6708\u4EE4\u65FA\u8870\u3001\u4E92\u53D8\u751F\u514B\u3001\u52A8\u723B\u3001\u300A\u5468\u6613\u300B\u5366\u8F9E/\u5927\u8C61/\u723B\u8F9E\uFF0C\u5E76\u9644\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u4F53\u7528\u603B\u8BC0\u3001\u5341\u5E94\u603B\u8BC0\u3001\u4E09\u8981\u3001\u89C2\u7269\u5B58\u8BDA\u7B49\u539F\u6587\u7D22\u5F15\uFF08\u73B0\u4EE3\u6574\u7406\u672C PDF \u9875\u7801\uFF09\u4E0E\u8303\u56F4\u58F0\u660E\u3002\u4E3B\u53C2\u8003\u4E3A\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\uFF08\u660E\u674E\u5B66\u8BD7\u7E82\uFF0C\u73B0\u4EE3\u6574\u7406\u672C\uFF09\uFF0C\u4F46\u5DE5\u5177\u53EA\u5B9E\u73B0\u901A\u884C\u6885\u82B1\u4F53\u7528\u5C42\uFF1B\u8BE5\u4E66\u72EC\u6709\u7684\u5148\u5929\u7B56\u6570\u3001\u540E\u5929\u8F68\u6570\u3001\u5143\u4F1A\u8FD0\u4E16\u3001\u6D4B\u5B57\u4E0E\u5916\u5E94\u81EA\u52A8\u91C7\u96C6\u672A\u5B9E\u73B0\uFF0C\u4E0D\u53EF\u628A\u672C\u5DE5\u5177\u8F93\u51FA\u5F53\u4F5C\u7B56\u6570/\u8F68\u6570\u65AD\u3002\u8FD4\u56DE plainTextBoard \u4E0E <30KB HTML\uFF0C\u53EF\u76F4\u5199 artifactHtmlPath\u3002",
+    inputSchema: {
+      type: "object",
+      properties: {
+        question: { type: "string", description: "\u6240\u6D4B\u4E8B\u9879\uFF08\u4E00\u4E8B\u4E00\u5360\uFF1B\u5199\u6E05\u5BF9\u8C61\u4E0E\u65F6\u95F4\u8303\u56F4\uFF09" },
+        method: {
+          type: "string",
+          enum: ["time", "numbers", "manual"],
+          default: "time",
+          description: "\u8D77\u5366\u65B9\u5F0F\uFF1Atime=\u519C\u5386\u5E74\u652F\u6570+\u6708+\u65E5\u53D6\u4E0A\u5366\uFF0C\u52A0\u65F6\u652F\u6570\u53D6\u4E0B\u5366\u4E0E\u52A8\u723B\uFF1Bnumbers=\u62A5\u6570\uFF1Bmanual=\u624B\u52A8\u6307\u5B9A\u4E0A\u4E0B\u5366\u4E0E\u52A8\u723B"
+        },
+        castTime: {
+          type: "string",
+          description: "\u8D77\u5366\u65F6\u95F4\uFF08ISO 8601 \u6216 YYYY-MM-DD HH:MM[:SS]\uFF0C\u9ED8\u8BA4\u5F53\u524D\u7CFB\u7EDF\u65F6\u95F4\uFF1B\u7528\u4E8E\u65F6\u95F4\u8D77\u5366\u3001\u56DB\u67F1\u6708\u4EE4\u4E0E\u8BB0\u5F55\uFF09"
+        },
+        numbers: {
+          type: "array",
+          items: { type: "integer", minimum: 1 },
+          minItems: 2,
+          maxItems: 3,
+          description: "method='numbers' \u65F6\u5FC5\u586B\uFF1A2 \u4E2A\u6B63\u6574\u6570 [a,b] \u2192 \u4E0A=a%8\u3001\u4E0B=b%8\u3001\u52A8=(a+b)%6\uFF1B3 \u4E2A [a,b,c] \u2192 \u52A8=c%6"
+        },
+        upperTrigram: {
+          type: "string",
+          enum: ["\u4E7E", "\u5151", "\u79BB", "\u9707", "\u5DFD", "\u574E", "\u826E", "\u5764"],
+          description: "method='manual' \u65F6\u5FC5\u586B\uFF1A\u4E0A\u5366"
+        },
+        lowerTrigram: {
+          type: "string",
+          enum: ["\u4E7E", "\u5151", "\u79BB", "\u9707", "\u5DFD", "\u574E", "\u826E", "\u5764"],
+          description: "method='manual' \u65F6\u5FC5\u586B\uFF1A\u4E0B\u5366"
+        },
+        movingPositions: {
+          type: "array",
+          items: { type: "integer", minimum: 1, maximum: 6 },
+          maxItems: 6,
+          description: "method='manual' \u65F6\u7684\u52A8\u723B\u4F4D\uFF081=\u521D\u723B\u20266=\u4E0A\u723B\uFF09\uFF1B\u7701\u7565\u6216\u7A7A\u6570\u7EC4\u4E3A\u516D\u723B\u5B89\u9759\u3002\u4E0A\u4E0B\u5366\u7686\u6709\u52A8\u723B\u65F6\u4F53\u7528\u4E0D\u7EAF\uFF0C\u5DE5\u5177\u4F1A\u5982\u5B9E\u6807\u6CE8"
+        },
+        longitude: {
+          type: "number",
+          minimum: -180,
+          maximum: 180,
+          description: "\u53EF\u9009\u8D77\u5366\u5730\u7ECF\u5EA6\uFF08\u4E1C\u7ECF\u4E3A\u6B63\uFF1B\u4E0D\u4F20\u5219\u4F7F\u7528\u63D2\u4EF6\u9ED8\u8BA4\u7ECF\u5EA6\uFF09"
+        },
+        saveHistory: {
+          type: "boolean",
+          default: true,
+          description: "\u662F\u5426\u5199\u5165 PLUGIN_DATA/history.jsonl\uFF08\u9ED8\u8BA4 true\uFF1B\u8BB0\u5F55\u524D\u7F00 mh_\uFF09"
+        },
+        includeWidget: {
+          type: "boolean",
+          description: "\u662F\u5426\u5728\u8FD4\u56DE JSON \u4E2D\u9644\u5E26 <30KB widgetHtml\uFF1BCLI \u5BBF\u4E3B\u53EF\u4F20 false \u8282\u7701\u4E0A\u4E0B\u6587"
+        },
+        artifactHtmlPath: {
+          type: "string",
+          description: "\u53EF\u9009\u8DEF\u5F84\uFF08\u5982 './chart-meihua/index.html'\uFF09\uFF1A\u5199\u51FA\u72EC\u7ACB\u65E0\u5916\u94FE HTML"
         }
       },
       required: ["question"]
@@ -60810,13 +61676,13 @@ var DIVINATION_TOOLS = [
   {
     name: "divination_history",
     title: "\u5386\u53F2\u5366\u4F8B\u67E5\u8BE2\u4E0E\u5E94\u9A8C\u53CD\u9988",
-    description: "\u67E5\u8BE2 PLUGIN_DATA/history.jsonl \u4E2D\u7684\u5386\u53F2\u516D\u723B\u5366\u4F8B\u3001\u7D2B\u5FAE\u63A8\u8FD0\u3001\u5927\u516D\u58EC\u8BFE\u4F8B\u4E0E\u516B\u5B57\u547D\u76D8\u8BB0\u5F55\uFF0C\u6216\u5BF9\u6307\u5B9A recordId \u8BB0\u5F55\u4E8B\u540E\u5B9E\u9645\u5E94\u9A8C\u7ED3\u679C\uFF08record_feedback\uFF09\u3002",
+    description: "\u67E5\u8BE2 PLUGIN_DATA/history.jsonl \u4E2D\u7684\u5386\u53F2\u516D\u723B\u3001\u6885\u82B1\u3001\u7D2B\u5FAE\u63A8\u8FD0\u3001\u5927\u516D\u58EC\u8BFE\u4F8B\u4E0E\u516B\u5B57\u547D\u76D8\u8BB0\u5F55\uFF0C\u6216\u5BF9\u6307\u5B9A recordId \u8BB0\u5F55\u4E8B\u540E\u5B9E\u9645\u5E94\u9A8C\u7ED3\u679C\uFF08record_feedback\uFF09\u3002",
     inputSchema: {
       type: "object",
       properties: {
         action: { type: "string", enum: ["list", "get", "record_feedback"], description: "\u64CD\u4F5C\u7C7B\u578B" },
         recordId: { type: "string", description: "get \u6216 record_feedback \u65F6\u7684\u76EE\u6807\u8BB0\u5F55 ID" },
-        type: { type: "string", enum: ["liuyao", "ziwei", "daliuren", "bazi"] },
+        type: { type: "string", enum: ["liuyao", "meihua", "ziwei", "daliuren", "bazi"] },
         profileId: { type: "string" },
         query: { type: "string", description: "\u5173\u952E\u8BCD\u68C0\u7D22\uFF08\u5339\u914D\u5360\u95EE\u3001\u5366\u540D\u6458\u8981\u6216\u5E94\u9A8C\u53CD\u9988\uFF09" },
         startDate: { type: "string", description: "\u8D77\u59CB\u65E5\u671F YYYY-MM-DD" },
@@ -60832,12 +61698,12 @@ var DIVINATION_TOOLS = [
   {
     name: "knowledge_search",
     title: "\u547D\u7406\u77E5\u8BC6\u5E93\u5168\u6587\u68C0\u7D22",
-    description: "\u5728\u968F\u63D2\u4EF6\u5206\u53D1\u7684\u77E5\u8BC6\u5E93\uFF08knowledge/\uFF0C\u542B\u4E09\u4E66\u5E93 254 \u4EF6\u3001\u300A\u5DFE\u7BB1\u79D8\u672F\u300B11 \u518C\u4E0E\u516D\u723B 48 \u4EF6\u3014\u300A\u516D\u723B\u5FC3\u6E90\u300B+\u738B\u864E\u5E94\u8D44\u6599\u3015\uFF0C\u5171 313 \u4EF6\u4E66\u7684 OCR/\u5168\u6587\u3001\u6821\u8BFB/\u6848\u4F8B\u7B14\u8BB0\u3001\u5B9E\u6218\u7EAA\u8981\uFF09\u4E2D\u6309\u5173\u952E\u8BCD\u6216\u6B63\u5219\u68C0\u7D22\u3002\u8FD4\u56DE\u6587\u4EF6\u3001PDF \u9875\u3001\u884C\u53F7\u4E0E\u4E0A\u4E0B\u6587\u7247\u6BB5\uFF1B\u7528\u4E8E\u5F15\u7528\u539F\u4E66\u539F\u6587\u3001\u67E5\u627E\u8BFE\u4F8B/\u5366\u4F8B/\u683C\u5C40/\u547D\u4F8B\u3002OCR \u4E3A\u539F\u59CB\u8BC6\u522B\uFF0C\u9010\u5B57\u5F15\u7528\u524D\u7528 knowledge_read \u67E5\u770B\u4E0A\u4E0B\u6587\u6216\u56DE\u770B\u6821\u8BFB\u7B14\u8BB0\u3002\u516D\u723B\u4EE5\u300A\u516D\u723B\u5FC3\u6E90\u300B\u4E3A\u6838\u5FC3\u3001\u738B\u864E\u5E94\u8D44\u6599\u4E3A\u73B0\u4EE3\u5B9E\u6218\u8F85\u52A9\u3002",
+    description: "\u5728\u968F\u63D2\u4EF6\u5206\u53D1\u7684\u77E5\u8BC6\u5E93\uFF08knowledge/\uFF0C\u542B\u4E09\u4E66\u5E93 254 \u4EF6\u3001\u300A\u5DFE\u7BB1\u79D8\u672F\u300B11 \u518C\u3001\u516D\u723B 48 \u4EF6\u3014\u300A\u516D\u723B\u5FC3\u6E90\u300B+\u738B\u864E\u5E94\u8D44\u6599\u3015\u4E0E\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B1 \u4EF6\uFF0C\u5171 314 \u4EF6\u4E66\u7684 OCR/\u5168\u6587\u3001\u6821\u8BFB/\u6848\u4F8B\u7B14\u8BB0\u3001\u5B9E\u6218\u7EAA\u8981\uFF09\u4E2D\u6309\u5173\u952E\u8BCD\u6216\u6B63\u5219\u68C0\u7D22\u3002\u8FD4\u56DE\u6587\u4EF6\u3001PDF \u9875\u3001\u884C\u53F7\u4E0E\u4E0A\u4E0B\u6587\u7247\u6BB5\uFF1B\u7528\u4E8E\u5F15\u7528\u539F\u4E66\u539F\u6587\u3001\u67E5\u627E\u8BFE\u4F8B/\u5366\u4F8B/\u683C\u5C40/\u547D\u4F8B\u3002OCR \u4E3A\u539F\u59CB\u8BC6\u522B\uFF0C\u9010\u5B57\u5F15\u7528\u524D\u7528 knowledge_read \u67E5\u770B\u4E0A\u4E0B\u6587\u6216\u56DE\u770B\u6821\u8BFB\u7B14\u8BB0\u3002\u516D\u723B\u4EE5\u300A\u516D\u723B\u5FC3\u6E90\u300B\u4E3A\u6838\u5FC3\u3001\u738B\u864E\u5E94\u8D44\u6599\u4E3A\u73B0\u4EE3\u5B9E\u6218\u8F85\u52A9\uFF1B\u6885\u82B1\u4EE5\u300A\u7687\u6781\u89C2\u7269\u5FC3\u6613\u300B\u4E3A\u4E3B\u53C2\u8003\uFF08\u73B0\u4EE3\u6574\u7406\u672C\uFF1B\u5176\u7B56\u6570/\u8F68\u6570\u672A\u5165\u5F15\u64CE\uFF09\u3002",
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "\u68C0\u7D22\u5173\u952E\u8BCD\uFF1Bregex=true \u65F6\u4E3A JavaScript \u6B63\u5219" },
-        system: { type: "string", enum: ["all", "daliuren", "ziwei", "bazi", "liuyao"], default: "all" },
+        system: { type: "string", enum: ["all", "daliuren", "ziwei", "bazi", "liuyao", "meihua"], default: "all" },
         book: { type: "string", description: "\u53EF\u9009\u4E66\u540D/\u6587\u4EF6\u540D\u8FC7\u6EE4\uFF08\u5B50\u4E32\u5339\u914D\uFF09" },
         limit: { type: "integer", minimum: 1, maximum: 20, default: 8 },
         context: { type: "integer", minimum: 20, maximum: 600, default: 140, description: "\u547D\u4E2D\u524D\u540E\u4FDD\u7559\u7684\u4E0A\u4E0B\u6587\u5B57\u7B26\u6570" },
@@ -60849,7 +61715,7 @@ var DIVINATION_TOOLS = [
   {
     name: "knowledge_read",
     title: "\u8BFB\u53D6\u77E5\u8BC6\u5E93\u9875\u9762\u6216\u7B14\u8BB0",
-    description: "\u8BFB\u53D6 knowledge/ \u4E0B\u67D0\u4E2A\u6587\u4EF6\u7684\u5185\u5BB9\u3002\u4F20 page \u65F6\u53EA\u8FD4\u56DE\u8BE5 PDF \u9875\u7684 OCR/\u539F\u6587\uFF08\u9875\u6807\u8BB0 === PDF p.N ===\uFF09\uFF1B\u4E0D\u4F20\u5219\u8FD4\u56DE\u6587\u4EF6\u5F00\u5934\uFF0C\u6700\u591A maxChars \u5B57\u7B26\u3002file \u5FC5\u987B\u662F knowledge/ \u4E0B\u76F8\u5BF9\u8DEF\u5F84\uFF08\u5982 extracted/liuyao/liuyao_001.txt \u6216 curated/liuyao/liuyaoxinuan_core.md\uFF09\u3002",
+    description: "\u8BFB\u53D6 knowledge/ \u4E0B\u67D0\u4E2A\u6587\u4EF6\u7684\u5185\u5BB9\u3002\u4F20 page \u65F6\u53EA\u8FD4\u56DE\u8BE5 PDF \u9875\u7684 OCR/\u539F\u6587\uFF08\u9875\u6807\u8BB0 === PDF p.N ===\uFF09\uFF1B\u4E0D\u4F20\u5219\u8FD4\u56DE\u6587\u4EF6\u5F00\u5934\uFF0C\u6700\u591A maxChars \u5B57\u7B26\u3002file \u5FC5\u987B\u662F knowledge/ \u4E0B\u76F8\u5BF9\u8DEF\u5F84\uFF08\u5982 extracted/meihua/meihua_001.txt\u3001extracted/liuyao/liuyao_001.txt \u6216 curated/meihua/meihua_method_hierarchy.md\uFF09\u3002",
     inputSchema: {
       type: "object",
       properties: {
@@ -60921,6 +61787,47 @@ async function dispatchDivinationToolCall(toolName, rawArgs, cfg) {
         const rec = appendHistoryRecord(
           {
             type: "liuyao",
+            question: chart.question,
+            summary,
+            payload: chart
+          },
+          { dataDir: cfg.pluginDataDir }
+        );
+        recordId = rec.recordId;
+      }
+      const output = {
+        ...recordId ? { recordId } : {},
+        ...chart,
+        plainTextBoard,
+        ...widgetHtml !== void 0 ? { widgetHtml } : {},
+        ...artifactWrittenTo ? { artifactWrittenTo } : {}
+      };
+      return jsonResult(output);
+    }
+    case "meihua_cast": {
+      const args = MeihuaCastArgsSchema.parse(rawArgs ?? {});
+      const chart = castMeihuaChart({
+        question: args.question,
+        method: args.method,
+        castTime: args.castTime,
+        numbers: args.numbers,
+        upperTrigram: args.upperTrigram,
+        lowerTrigram: args.lowerTrigram,
+        movingPositions: args.movingPositions,
+        longitude: args.longitude ?? cfg.defaultLongitude,
+        useTrueSolarTime: cfg.useTrueSolarTime,
+        ziHourMode: cfg.ziHourMode
+      });
+      const shouldIncludeWidget = args.includeWidget ?? cfg.includeWidget ?? true;
+      const plainTextBoard = renderMeihuaPlainText(chart);
+      const widgetHtml = shouldIncludeWidget ? renderMeihuaWidgetHtml(chart) : void 0;
+      const artifactWrittenTo = args.artifactHtmlPath ? writeArtifactHtmlIfRequested(args.artifactHtmlPath, renderMeihuaArtifactHtml(chart)) : void 0;
+      let recordId;
+      if (args.saveHistory !== false) {
+        const summary = chart.changedHexagram ? `${chart.primaryHexagram.fullName} \u4E4B ${chart.changedHexagram.fullName}\uFF08\u52A8\u723B:${chart.movingPositions.join(",")}\uFF1B\u4F53\u7528:${chart.bodyUse.statusLabel}\uFF09` : `${chart.primaryHexagram.fullName}\uFF08\u516D\u723B\u5B89\u9759\uFF09`;
+        const rec = appendHistoryRecord(
+          {
+            type: "meihua",
             question: chart.question,
             summary,
             payload: chart
@@ -61274,7 +62181,7 @@ function createDivinationMcpServer(envOverride) {
   const server = new Server(
     {
       name: "divination",
-      version: "0.6.0"
+      version: "0.7.0"
     },
     {
       capabilities: {

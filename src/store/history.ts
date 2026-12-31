@@ -60,6 +60,7 @@ export function generateHistoryRecordId(type: DivinationRecordType, now = new Da
   const rand = randomBytes(3).toString("hex");
   const prefix =
     type === "liuyao" ? "ly" :
+    type === "meihua" ? "mh" :
     type === "ziwei" ? "zw" :
     type === "bazi" ? "bz" : "lr";
   return `${prefix}_${compactDate}_${rand}`;

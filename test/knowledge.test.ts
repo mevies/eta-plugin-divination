@@ -7,7 +7,7 @@ const ROOT = resolve(import.meta.dir, "..");
 const KB = join(ROOT, "knowledge");
 
 describe("bundled three-library knowledge corpus", () => {
-  test("all 313 catalog entries are extracted and present in the repo", () => {
+  test("all 314 catalog entries are extracted and present in the repo", () => {
     const catalogPath = join(KB, "catalog.json");
     expect(existsSync(catalogPath)).toBe(true);
     const catalog = JSON.parse(readFileSync(catalogPath, "utf8")) as {
@@ -16,7 +16,7 @@ describe("bundled three-library knowledge corpus", () => {
       extracted_file: string;
       pages?: number;
     }[];
-    expect(catalog.length).toBe(313);
+    expect(catalog.length).toBe(314);
     expect(catalog.filter((r) => r.status === "catalog-only").length).toBe(0);
     for (const row of catalog) {
       expect(row.extracted_file.length).toBeGreaterThan(0);
@@ -117,6 +117,45 @@ describe("bundled three-library knowledge corpus", () => {
     expect(hierarchy.text).toContain("先格局");
     const cross = readKnowledge({ file: "curated/liuyao/classics_crosscheck.md" }, ROOT);
     expect(cross.text).toContain("增删卜易");
+  });
+
+  test("MeiHua corpus: 皇极观物心易 is catalogued, searchable by page, and curated MeiHua notes are readable", () => {
+    const catalog = JSON.parse(readFileSync(join(KB, "catalog.json"), "utf8")) as {
+      system: string;
+      title: string;
+      extracted_file: string;
+      pages?: number;
+      status?: string;
+    }[];
+    expect(catalog.filter((r) => r.system === "meihua").length).toBe(1);
+    const row = catalog.find((r) => r.extracted_file === "extracted/meihua/meihua_001.txt");
+    expect(row).toBeDefined();
+    expect(row!.title).toContain("皇极观物心易");
+    expect(row!.pages).toBe(193);
+    expect(row!.status).toBe("embedded-full");
+
+    const found = searchKnowledge(
+      { query: "卦为主，用卦为事", system: "meihua", book: "meihua_001", limit: 10 },
+      ROOT,
+    );
+    expect(found.count).toBeGreaterThan(0);
+    const hit = found.results.find((r) => r.page != null);
+    expect(hit).toBeDefined();
+    const page = readKnowledge({ file: hit!.file, page: hit!.page!, maxChars: 5000 }, ROOT);
+    expect(page.system).toBe("meihua");
+    expect(page.text).toContain("卦为主，用卦为事");
+    expect(page.page).toBe(hit!.page);
+
+    const hierarchy = readKnowledge({ file: "curated/meihua/meihua_method_hierarchy.md" }, ROOT);
+    expect(hierarchy.system).toBe("meihua");
+    expect(hierarchy.text).toContain("心易主读");
+    expect(hierarchy.text).toContain("通行梅花");
+    const core = readKnowledge({ file: "curated/meihua/huangji_guanwu_xinyi_core.md" }, ROOT);
+    expect(core.text).toContain("与《梅花易数》思路迥异");
+    expect(core.text).toContain("先天策数");
+    const cases = searchKnowledge({ query: "CASE-MEIHUA", system: "meihua", limit: 20 }, ROOT);
+    expect(cases.count).toBeGreaterThan(0);
+    expect(cases.results.some((r) => r.file.startsWith("curated/meihua/cases/"))).toBe(true);
   });
 
   test("knowledge_read supports curated notes and rejects path traversal", () => {

@@ -153,6 +153,42 @@ describe("M3 deliverables: plugin manifest, skills, agent template, and README",
     }
   });
 
+  test("skills/meihua-reading/SKILL.md satisfies skill spec and covers 皇极观物心易 body/use, ten responses, three essentials and honest scope limits", () => {
+    const skillPath = join(ROOT, "skills", "meihua-reading", "SKILL.md");
+    expect(existsSync(skillPath)).toBe(true);
+
+    const { meta, body } = parseFrontmatter(readFileSync(skillPath, "utf8"));
+    expect(meta.name).toBe("meihua-reading");
+    const desc = meta.description ?? "";
+    expect(desc.length).toBeGreaterThan(20);
+    expect(desc.length).toBeLessThanOrEqual(1024);
+
+    const requiredKeywords = [
+      "meihua_cast",
+      "show_widget",
+      "artifactHtmlPath",
+      "publish_artifact",
+      "report",
+      "handoff",
+      "皇极观物心易",
+      "体用",
+      "十应",
+      "三要",
+      "卦辞",
+      "互卦",
+      "变卦",
+      "月令",
+      "先天策数",
+      "后天轨数",
+      "未实现",
+      "不预测寿元",
+      "严禁",
+    ];
+    for (const kw of requiredKeywords) {
+      expect(body).toContain(kw);
+    }
+  });
+
   test("skills/ziwei-reading/SKILL.md satisfies skill spec and covers patterns, natal/transit, SanFang-SiZheng, mutagens & routines", () => {
     const skillPath = join(ROOT, "skills", "ziwei-reading", "SKILL.md");
     expect(existsSync(skillPath)).toBe(true);

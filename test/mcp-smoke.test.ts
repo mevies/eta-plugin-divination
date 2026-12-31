@@ -121,7 +121,7 @@ class RawStdioJsonRpcClient {
 }
 
 describe("Standalone single-file dist/server.mjs MCP stdio JSON-RPC smoke test (zero node_modules)", () => {
-  test("node dist/server.mjs runs from isolated temp dir without node_modules and passes MCP handshake + all 8 tools + artifactHtmlPath writes", async () => {
+  test("node dist/server.mjs runs from isolated temp dir without node_modules and passes MCP handshake + all 9 tools + artifactHtmlPath writes", async () => {
     const repoRoot = resolve(import.meta.dir, "..");
     const bundleSrc = join(repoRoot, "dist", "server.mjs");
     expect(existsSync(bundleSrc)).toBe(true);
@@ -194,6 +194,7 @@ describe("Standalone single-file dist/server.mjs MCP stdio JSON-RPC smoke test (
       const toolNames = (listRes.result?.tools ?? []).map((t: { name: string }) => t.name);
       expect(toolNames).toEqual([
         "liuyao_cast",
+        "meihua_cast",
         "ziwei_chart",
         "divination_profiles",
         "daliuren_cast",
@@ -307,6 +308,57 @@ describe("Standalone single-file dist/server.mjs MCP stdio JSON-RPC smoke test (
       const lyArtifactHtml = readFileSync(lyArtifactPath, "utf8");
       expect(lyArtifactHtml).toContain("<!doctype html>");
       expect(lyArtifactHtml).not.toMatch(/localStorage|indexedDB|https?:\/\//i);
+
+      // 4a. Tool 2: meihua_cast (reproduces 牡丹占; saves mh_ history + writes standalone artifactHtmlPath)
+      const mhRes = await client.request("tools/call", {
+        name: "meihua_cast",
+        arguments: {
+          question: "牡丹占复现：此花亦有数乎？",
+          method: "numbers",
+          numbers: [25, 29, 29],
+          castTime: "2026-03-15 08:00:00",
+          longitude: 120,
+          saveHistory: true,
+          artifactHtmlPath: "./chart-meihua/index.html",
+        },
+      });
+      expect(mhRes.result?.isError).toBeUndefined();
+      const mhJson = JSON.parse(mhRes.result.content[0].text);
+      expect(mhJson.recordId).toMatch(/^mh_/);
+      expect(mhJson.primaryHexagram.fullName).toBe("天风姤");
+      expect(mhJson.mutualHexagram.fullName).toBe("乾为天");
+      expect(mhJson.changedHexagram.fullName).toBe("火风鼎");
+      expect(mhJson.movingPositions).toEqual([5]);
+      expect(mhJson.bodyUse.status).toBe("defined");
+      expect(mhJson.bodyUse.body.trigram).toBe("巽");
+      expect(mhJson.bodyUse.use.trigram).toBe("乾");
+      expect(mhJson.bodyUse.primaryRelation.relationLabel).toBe("用克体");
+      expect(mhJson.bodyUse.mutualRelations.map((r: { relationLabel: string }) => r.relationLabel)).toEqual([
+        "互克体",
+        "互克体",
+      ]);
+      expect(Array.isArray(mhJson.zhouyiNotes)).toBe(true);
+      expect(mhJson.zhouyiNotes.some((n: { quote: string }) => n.quote.includes("以杞包瓜"))).toBe(true);
+      expect(mhJson.bookReferences.some((r: { page: number; quote: string }) => r.page === 14 && r.quote.includes("与《梅花易数》思路迥异"))).toBe(true);
+      expect(mhJson.scopeNotice).toContain("先天策数");
+      expect(mhJson.scopeNotice).toContain("未实现");
+      expect(Buffer.byteLength(mhJson.widgetHtml, "utf8")).toBeLessThan(30 * 1024);
+      expect(mhJson.plainTextBoard).toContain("【梅花体用排盘】");
+      expect(mhJson.plainTextBoard).toContain("用克体");
+
+      const mhArtifactPath = join(workCwd, "chart-meihua", "index.html");
+      expect(existsSync(mhArtifactPath)).toBe(true);
+      const mhArtifactHtml = readFileSync(mhArtifactPath, "utf8");
+      expect(mhArtifactHtml).toContain("<!doctype html>");
+      expect(mhArtifactHtml).not.toMatch(/localStorage|indexedDB|https?:\/\//i);
+
+      const mhHistRes = await client.request("tools/call", {
+        name: "divination_history",
+        arguments: { action: "list", type: "meihua" },
+      });
+      const mhHistJson = JSON.parse(mhHistRes.result.content[0].text);
+      expect(mhHistJson.count).toBe(1);
+      expect(mhHistJson.records[0].recordId).toBe(mhJson.recordId);
 
       // 4b. Tool 5: daliuren_cast (reads saved "self" profile + writes standalone artifactHtmlPath + saves lr_ history)
       const lrRes = await client.request("tools/call", {

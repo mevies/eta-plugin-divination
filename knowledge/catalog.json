@@ -3710,6 +3710,20 @@
     "extracted_bytes": 465146
   },
   {
+    "system": "meihua",
+    "title": "皇极观物心易",
+    "category": "梅花主参考（皇极观物心易）",
+    "subcategory": "明·李学诗纂 · 现代整理本（兰陵笑笑生 2025）",
+    "rel": "皇极观物心易.pdf",
+    "format": "pdf",
+    "size_mb": 4.26,
+    "pages": 193,
+    "tier": "S·主参考",
+    "status": "embedded-full",
+    "extracted_file": "extracted/meihua/meihua_001.txt",
+    "extracted_bytes": 374205
+  },
+  {
     "system": "liuyao",
     "title": "六爻心源（云飛）",
     "category": "六爻心源（总纲）",
