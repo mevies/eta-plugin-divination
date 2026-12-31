@@ -60,6 +60,19 @@ describe("bundled three-library knowledge corpus", () => {
     expect(found.results.some((r) => r.file.startsWith("extracted/bazi/bifa/"))).toBe(true);
   });
 
+  test("validated case library is readable and searchable", () => {
+    const idx = readKnowledge({ file: "curated/bazi/cases/README.md" }, ROOT);
+    expect(idx.text).toContain("实战案例库");
+    const found = searchKnowledge({ query: "CASE-BAZI", system: "bazi", limit: 20 }, ROOT);
+    expect(found.count).toBeGreaterThan(0);
+    expect(found.results.some((r) => r.file.startsWith("curated/bazi/cases/"))).toBe(true);
+    const one = readKnowledge({ file: "curated/bazi/cases/CASE-BAZI-1996-0501.md" }, ROOT);
+    expect(one.text).toContain("乙未");
+    expect(one.text).toContain("2027");
+    const hepan = searchKnowledge({ query: "CASE-HEPAN", system: "bazi", limit: 10 }, ROOT);
+    expect(hepan.count).toBeGreaterThan(0);
+  });
+
   test("knowledge_search finds a BaZi passage and knowledge_read returns that page", () => {
     const found = searchKnowledge(
       { query: "能知衰旺之真机", system: "bazi", book: "ditiansui_chanwei", limit: 20 },

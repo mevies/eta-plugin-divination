@@ -1,6 +1,6 @@
 # 四柱八字扩展知识库（2026-12-28 v2.1：实战优先 · 盲派巾箱核心 + 滴天髓/拦江网辅助 + 从属）· 使用说明
 
-本插件仓库自带 `knowledge/`（随 GitHub 仓库分发），用 MCP 工具 **`knowledge_search`** / **`knowledge_read`** 调用；本地开发也可用工作区根目录的 `scripts/kb_search.py`。本技能除 `classics.md` 外，补充 **47 件书**（《巾箱秘术》11 册核心 + 三书库 36 件）+ 校读笔记（八字 8 篇含 README）+ 现代盲派实战纪要（`extracted/bazi/bifa/`；非古籍，要点整理见 `curated/bazi/bazi_shizhan_yaodian.md`）。
+本插件仓库自带 `knowledge/`（随 GitHub 仓库分发），用 MCP 工具 **`knowledge_search`** / **`knowledge_read`** 调用；本地开发也可用工作区根目录的 `scripts/kb_search.py`。本技能除 `classics.md` 外，补充 **47 件书**（《巾箱秘术》11 册核心 + 三书库 36 件）+ 校读与案例笔记（八字 14 篇含 README，其中案例库 6 篇）+ 现代盲派实战纪要（`extracted/bazi/bifa/`；非古籍，要点整理见 `curated/bazi/bazi_shizhan_yaodian.md`）。
 
 > **质量提醒**：全量 OCR 同时包含现代横排书与古籍竖排/刻本；Windows OCR 对现代横排书效果较好，对繁体竖排、手稿、古刻本会有较多错字和串行。检索到竖排/古本内容时只能作线索，逐字引用前回看原书页或校读笔记；《造化玄钥》已重做 OCR，但仍须以影印页为准。
 
@@ -34,6 +34,8 @@
 | `ziping_zhenquan_notes.md` | 《子平真诠评注》徐评：用神专求月令、取用五法（补病药）、成败救应、相神紧要 |
 | `qiongtong_baojian_verification.md` | 《穷通宝鉴》（拦江网题名系统）调候表抽查（甲寅/戊辰/庚酉/癸酉）原文对照；全表 120 条未逐条点校 |
 | `README.md` | 本系统知识库总说明与全部书目 |
+| `cases/README.md` | 实战案例库索引：3 个命例 + 1 组合盘 + 校验札记；授权/用法/入库模板 |
+| `cases/shizhan_jiaoyan.md` | 2026-12-31 批次实战校验札记：通则/边界/反例/待验 |
 
 OCR 全文：`knowledge/extracted/bazi/`（**巾箱 `jinxiang_jia.txt` … `jinxiang_gui.txt`、`jinxiang_lijun.txt` 11 件**；另有 `bifa/` 实战纪要（非古籍；按编号；与书互校使用）；原有 `ditiansui_chanwei_ocr.txt`、`ziping_zhenquan_pingzhu_ocr.txt`、`qiongtong_baojian_shang/xia_ocr.txt`、`sanming_tonghui_shang/zhong/xia_ocr.txt`、`yuanhai_ziping_ocr.txt`、`shenfeng_tongkao_ocr.txt`、`mingli_yueyan_ocr.txt`、`zaohua_xuanyao_ocr.txt`；新收《滴天髓征义》《滴天髓补注》《命谱》《千里命稿》《五行精纪》《协纪辨方书》三册、《玉照定真经》《兰台妙选评注》《渊海子平》多版本、邵伟华《四柱预测学》等 25 件）。
 
@@ -58,6 +60,7 @@ OCR 全文：`knowledge/extracted/bazi/`（**巾箱 `jinxiang_jia.txt` … `jinx
 - **第 3 步 拦江网校验（用神参考）**：`tiaoHou` 只作方向 → 读 `qiongtong_baojian_verification.md` 与现行《穷通宝鉴》原文 → 看日干×月令调候与透藏合冲 → 输出用神参考/调候方向/缺失/条件；**不自动否决主读**。
 - **第 4 步 从属参照**：子平真诠格局/相神/成败；神峰病药；三命/渊海十神/宫位/神煞；只回答具体问题，引文署名。
 - **第 5 步 冲突/分歧**：主读 vs 辅助、书 vs 实战纪要异说、诀 vs 例、原文 vs OCR、做功/引字/合化之气异读 → 记 `bazi_method_hierarchy.md` 分歧账本，降把握度；输出结论等级。
+- **案例校验**：解盘前查 `curated/bazi/cases/` 同类命造/同类反馈（已验/已修正/待验）；解盘后把反馈回填案例，可通则入 `shizhan_jiaoyan.md`，再回写总则/技能。
 - **实战校验**：先给判断/窗口 → 记录应验/未应/条件缺项（实践出真知）。
 - **第 6 步 岁运**：`bazi_chart.luck` 的 `jiaoYun`、`targetLiuNian` 为准；巾箱岁运加字；辅助书行运章可查 `ziping_zhenquan_pingzhu_ocr.txt` 等。
 
@@ -72,6 +75,8 @@ knowledge_search({ query: "金重亢龙财富足", system: "bazi", book: "jinxia
 knowledge_read({ file: "extracted/bazi/jinxiang_wu.txt", page: 38 })
 knowledge_search({ query: "枭神夺食", system: "bazi", book: "bifa", limit: 8 })
 knowledge_read({ file: "curated/bazi/bazi_shizhan_yaodian.md" })
+knowledge_search({ query: "CASE-BAZI", system: "bazi", limit: 8 })
+knowledge_read({ file: "curated/bazi/cases/CASE-BAZI-1996-0501.md" })
 ```
 
 本地脚本：`python scripts/kb_search.py --query "能知衰旺之真机" --system bazi`（工作区根目录）。

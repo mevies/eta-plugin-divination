@@ -28,6 +28,7 @@ description: "专业四柱八字解命规程（总则 v2.1）：实战优先；�
 ### 1. 核心：盲派八字（巾箱秘术）
 - **文本**：《巾箱秘术》11 册（甲～癸+李君；**李君 2005 年整理本**，甲部序 p.3–5、p.115；据家传抄本整理“古诀”为俗读文字并加命例；“有多种版本、分门派”）。**不得写成明代古法/古刻本**；引用以 PDF 页为准。
 - **实战纪要**：`knowledge/curated/bazi/bazi_shizhan_yaodian.md`（主题要点）+ `knowledge/extracted/bazi/bifa/`（纪要正文；现代盲派实战操作层，非古籍）；含字碰字、做功、月令/十二长生、引字、十神组合、六亲、应期、一字一太极；不证古法原貌；引用标 `[盲派实战层]`。
+- **实战案例库**：`knowledge/curated/bazi/cases/`（`README.md` 索引；3 个命例、1 组合盘、`shizhan_jiaoyan.md` 校验札记；经分享者同意）。解盘前先查同类命造/同类反馈的“已验/已修正/待验”；解盘后按用户反馈回填案例，可通则入札记，再回写总则/技能。案例是验证集，不是规则来源。
 - **断法五要**：①**实战优先**：先断事/六亲/应期，用案例反馈校验；②**字碰字+做功**：先看字与字相碰（合冲刑穿破暗合）与做功（生克/合到/引动/控制/得失）；③**月令为提纲**：日柱×月令定轴取诀；④**引字**：天干字引月令看十二长生状态（丙到申病、壬到申长生），配偶星引夫妻宫、六亲星引宫位；⑤**合化重气不重质**：如丁壬合木为丁火印气、乙生丁为“抱乙而孝”；不把化气当唯一标准。
 - **“做功”分层**：用户明确盲派/巾箱以做功为优先；当前 11 册**古书文本** OCR 语料 0 次“做功”。故“做功”是**盲派实战层核心操作词**，标 `[盲派实战层]`，**不冒充 11 册古书原文**；“做功为优先”≠“制财源=得财”（丙克庚在巾箱是口舌/起落/断源）。
 
@@ -56,7 +57,7 @@ description: "专业四柱八字解命规程（总则 v2.1）：实战优先；�
 - 必记：旺衰有无、做功/制财源、引字/十二长生、合化之气、重语转译、同格反例、星宿/神煞化用、壬丙/辰戌等条件差异。
 - 重语（不义人/阴险/血光/牢狱）保留原文并转译现代风险语言；不宿命恐吓。
 
-> 总则全文 `knowledge/curated/bazi/bazi_method_hierarchy.md`；巾箱细则 `jinxiang_zonggang.md`；实战要点 `bazi_shizhan_yaodian.md`；AI 互校摘要 `curated/bazi/ai_cross_review.md`。引用格式见总则 §十一。
+> 总则全文 `knowledge/curated/bazi/bazi_method_hierarchy.md`；巾箱细则 `jinxiang_zonggang.md`；实战要点 `bazi_shizhan_yaodian.md`；实战案例 `cases/README.md`；AI 互校摘要 `curated/bazi/ai_cross_review.md`。引用格式见总则 §十一。
 
 ---
 
@@ -240,7 +241,7 @@ B. 拦江网线（用神参考）：日干×月令调候/十干十二月喜忌/�
 
 ## 六、扩展知识库（2026-12-28 v2.1：实战优先 · 盲派巾箱核心 + 滴天髓/拦江网辅助 + 从属；随插件分发）
 
-插件仓库自带 `knowledge/`（**265 件书 + 实战纪要 + 校读笔记**）：**先读 `references/library.md`**，再按顺序读 `knowledge/curated/bazi/` 的 **`bazi_method_hierarchy.md`（总则 v2.1，先读）** → **`jinxiang_zonggang.md`（巾箱细则）** → `bazi_shizhan_yaodian.md`（实战要点）→ 辅助 `ditiansui_chanwei_notes.md`、`qiongtong_baojian_verification.md` → 从属 `ziping_zhenquan_notes.md` 等；原文在 `knowledge/extracted/bazi/`（含 `jinxiang_jia/yi/bing/ding/wu/ji/geng/xin/ren/gui/lijun.txt` 11 册、`qiongtong_baojian_shang/xia_ocr.txt`、`ditiansui_chanwei_ocr.txt`）与 `knowledge/extracted/bazi/bifa/`（实战纪要，非古籍）。若工具报找不到知识库，再以工具输出与 `references/classics.md` 为准。
+插件仓库自带 `knowledge/`（**265 件书 + 实战纪要 + 校读笔记 + 实战案例库**）：**先读 `references/library.md`**，再按顺序读 `knowledge/curated/bazi/` 的 **`bazi_method_hierarchy.md`（总则 v2.1，先读）** → **`jinxiang_zonggang.md`（巾箱细则）** → `bazi_shizhan_yaodian.md`（实战要点）→ `cases/README.md`（实战案例库 + `shizhan_jiaoyan.md` 校验札记）→ 辅助 `ditiansui_chanwei_notes.md`、`qiongtong_baojian_verification.md` → 从属 `ziping_zhenquan_notes.md` 等；原文在 `knowledge/extracted/bazi/`（含 `jinxiang_jia/yi/bing/ding/wu/ji/geng/xin/ren/gui/lijun.txt` 11 册、`qiongtong_baojian_shang/xia_ocr.txt`、`ditiansui_chanwei_ocr.txt`）与 `knowledge/extracted/bazi/bifa/`（实战纪要，非古籍）。若工具报找不到知识库，再以工具输出与 `references/classics.md` 为准。
 
 **校勘红线：**
 
@@ -253,4 +254,4 @@ B. 拦江网线（用神参考）：日干×月令调候/十干十二月喜忌/�
 7. **盲派实战纪要**是现代实战操作层（非古籍）；“做功/制财/绳索”等现代术语不升格为巾箱原文；与书冲突以书为准并记分歧账本；引用标 `[盲派实战层]`。
 8. **重语转译**：不义人/阴险狠毒/刑伤血光/牢狱等保留原文，转译为口舌/合同/合规/交通/过劳/信任边界等现代风险语言；不作人格、医疗、宿命判断。
 
-检索：`knowledge_search({query:"金重亢龙财富足", system:"bazi", book:"jinxiang_wu"})`；纪要：`knowledge_search({query:"枭神夺食", system:"bazi", book:"bifa"})`；读页/读要点：`knowledge_read({file:"extracted/bazi/jinxiang_wu.txt", page:38})`、`knowledge_read({file:"curated/bazi/bazi_shizhan_yaodian.md"})`。本地开发也可在工作区根目录运行 `python scripts/kb_search.py --query "金重亢龙财富足" --system bazi --book 'jinxiang_wu'`。**竖排/古本 OCR 与实战纪要都只作线索，勿把乱码当原文。**
+检索：`knowledge_search({query:"金重亢龙财富足", system:"bazi", book:"jinxiang_wu"})`；纪要：`knowledge_search({query:"枭神夺食", system:"bazi", book:"bifa"})`；案例：`knowledge_search({query:"CASE-BAZI", system:"bazi", limit:8})`；读页/读要点：`knowledge_read({file:"extracted/bazi/jinxiang_wu.txt", page:38})`、`knowledge_read({file:"curated/bazi/bazi_shizhan_yaodian.md"})`、`knowledge_read({file:"curated/bazi/cases/CASE-BAZI-1996-0501.md"})`。本地开发也可在工作区根目录运行 `python scripts/kb_search.py --query "金重亢龙财富足" --system bazi --book 'jinxiang_wu'`。**竖排/古本 OCR 与实战纪要都只作线索，勿把乱码当原文。**

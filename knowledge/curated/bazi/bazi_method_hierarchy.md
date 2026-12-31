@@ -6,7 +6,7 @@
 >
 > **用户 2026-12-28 补充（v2.1，最高优先，统摄全篇）**：四柱八字**最重实战**；巾箱与盲派重**实战案例**，以**字碰字、做功为优先**，**月令为提纲、万变不离其宗**；故《拦江网》可为**用神参考**；单论天干，《滴天髓》有独到见解——如丁火“**抱乙而孝，合壬而忠**”：乙木生丁火；丁壬合木为丁火印星，有生丁之象；**是否能合化并不重要，重在合成的气，而非实质**；十二长生亦重要——**天干的字看力量要引到月令看十二长生状态**；看配偶要**把配偶星引到夫妻宫**，同理。**实践出真知。**
 >
-> 配套：`jinxiang_zonggang.md`（巾箱断法细则与戊部案例）、`bazi_shizhan_yaodian.md`（盲派实战要点）、`ai_cross_review.md`（方法互校摘要）、`ditiansui_chanwei_notes.md`、`qiongtong_baojian_verification.md`、`extracted/bazi/bifa/`（实战纪要）。
+> 配套：`jinxiang_zonggang.md`（巾箱断法细则与戊部案例）、`bazi_shizhan_yaodian.md`（盲派实战要点）、`ai_cross_review.md`（方法互校摘要）、`cases/README.md`（实战案例库与校验札记）、`ditiansui_chanwei_notes.md`、`qiongtong_baojian_verification.md`、`extracted/bazi/bifa/`（实战纪要）。
 
 ---
 
@@ -246,8 +246,9 @@
 ## 十一、检索、引用与维护
 
 - **引用格式**：`《巾箱秘术·戊部》PDF p.38（已对原页）`；`《穷通宝鉴》上册 p.472（现行 2010 本，原文层）`；`《滴天髓阐微》任注 p.111`；`[现代解释]`/`[类推]`/`[待核]` 显式标注。
-- **检索**：`knowledge_search({query:"金重亢龙财富足", system:"bazi", book:"jinxiang_wu"})`；纪要：`knowledge_search({query:"字碰字", system:"bazi", book:"bifa"})`；`knowledge_read({file:"curated/bazi/bazi_shizhan_yaodian.md"})`。
+- **检索**：`knowledge_search({query:"金重亢龙财富足", system:"bazi", book:"jinxiang_wu"})`；纪要：`knowledge_search({query:"字碰字", system:"bazi", book:"bifa"})`；案例：`knowledge_search({query:"CASE-BAZI", system:"bazi", limit:8})`；`knowledge_read({file:"curated/bazi/bazi_shizhan_yaodian.md"})`。
 - **维护流程**：实战要点/案例 → 与巾箱诀言/案例互证 → 逐条过“去芜存真”清单 → 与巾箱/滴天髓/拦江网互校 → 入正文或分歧账本 → 更新 `bazi_shizhan_yaodian.md`/`jinxiang_zonggang.md`/技能。
+- **实战案例库（2026-12-31 起）**：`knowledge/curated/bazi/cases/`（索引、3 个命例、1 组合盘、`shizhan_jiaoyan.md`）。先断—后验—校准；新反馈回填案例，可通则入札记，再决定是否回写总则/技能；案例是验证集，不直接升格通则；检索：`knowledge_search({query:"CASE-BAZI", system:"bazi"})`；读：`knowledge_read({file:"curated/bazi/cases/README.md"})`。
 - **本次协同审稿留档**：摘要见 `ai_cross_review.md`。**裁决**：采纳 ChatGPT“方法/文献两轴（v2.1 加实战验证轴）、证据类别、核心不免检、三路由”；采纳 Gemini“双轨并行 + 分歧账本 + 诚实表述、分层审计、取消‘层级不成立’的绝对否定”；采纳两者共同点“巾箱 2005 整理本/穷通题名沿革只作假说/核心不免检/重语转译”。**用户 2026-12-28 补充（实战优先、做功为优先、月令提纲、拦江网用神参考、滴天髓论天干、十二长生引月令/配偶星引夫妻宫、实践出真知）为最高优先，已写入 v2.1 并覆盖两位审稿人“做功不是巾箱术语/拦江网仅调候旁注”等旧表述。** 未采纳：ChatGPT/Gemini 初稿把“做功”排除出核心、把《滴天髓》只作气势/《拦江网》只作调候旁注的定位。
 
 **本文件即“从此以后八字按这个方式断”的总则。** 与旧 `jinxiang_zonggang.md` 冲突处，以本文件的分层与流程为准；`jinxiang_zonggang.md` 继续作为巾箱断法细则与戊部案例库。

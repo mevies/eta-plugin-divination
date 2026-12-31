@@ -8,12 +8,12 @@
 |---|---:|---:|---:|---|---:|
 | 大六壬 | 125 件 / 2.27 GB | 125 件（15,785 PDF 页） | ≈813.8 万 | 新收 113 件：100 OCR + 5 文本层 + 8 Word | 4 篇 |
 | 紫微斗数 | 93 件 / 1.45 GB | 93 件（11,077 PDF 页） | ≈703.7 万 | 新收 61 件：55 OCR + 1 文本层 + 5 Word | 3 篇 |
-| 四柱八字 | 47 件书 / 2.15 GB | 47 件（14,052 PDF 页） | ≈831.9 万 | 三书库 36 件 + **巾箱 11 册**（李君 2005 整理本） | 8 篇 |
-| **合计** | **265 件书 / 6,019.3 MB** | **265 件（40,914 PDF 页）** | **≈2,349.4 万** | **OCR 201 件/38,010 页；文本层 47 件；Word/文本 17 件** | **15 个 md** |
+| 四柱八字 | 47 件书 / 2.15 GB | 47 件（14,052 PDF 页） | ≈831.9 万 | 三书库 36 件 + **巾箱 11 册**（李君 2005 整理本） | 14 篇（含案例库 6 篇） |
+| **合计** | **265 件书 / 6,019.3 MB** | **265 件（40,914 PDF 页）** | **≈2,349.4 万** | **OCR 201 件/38,010 页；文本层 47 件；Word/文本 17 件** | **21 个 md（含案例库 6 篇）** |
 
 > **265/265 书已抽取**，`catalog-only` 为 0。口径：PDF 页数来自源文件；OCR 201 件含三书库 OCR 191 件（36,306 页）+ 巾箱 OCR 10 件（1,704 页，共 38,010 页）；47 件走 PDF 文本层（三书库 46 件 + 巾箱丁部 159 页）；17 件为纯文本/Word 文本。**《巾箱秘术》11 册（1,863 页，约 140.8 万字符）是核心主读文本（李君 2005 整理本，不称古刻本）；`任部.pdf` 文件名有误，内容实为壬部。**
 >
-> **另**：`extracted/bazi/bifa/` 收现代盲派实战纪要（按编号；非古籍，不属 265 件书目录，不计入上表）；要点整理见 `curated/bazi/bazi_shizhan_yaodian.md`。
+> **另**：`extracted/bazi/bifa/` 收现代盲派实战纪要（按编号；非古籍，不属 265 件书目录，不计入上表）；要点整理见 `curated/bazi/bazi_shizhan_yaodian.md`。**案例库**：`curated/bazi/cases/`（3 个命例 + 1 组合盘 + 索引 + 实战校验札记；经分享者同意；只作实战验证/校准，不作规则来源）。
 >
 > **OCR 质量必须分层看**：现代横排书（多数白话/图解/注释本）OCR 可读；**繁体竖排、古刻本、手稿、彩印本的 raw OCR 错字、串行、漏字较多，只作检索线索**。逐字引用前回看原书影印页或 `curated/` 校读笔记；详见 `NOTICE.md` 与各系统 README。**OCR 不能替代原书，也不代表已经逐字点校。**
 
@@ -28,6 +28,7 @@ knowledge/
     daliuren/  README.md · rngui_core.md · cuiyan_jiuzongmen_bianfei.md · bifafu_100.md
     ziwei/     README.md · geju_conditions_and_critique.md · ziyun_xingqing_index.md
     bazi/      README.md · **bazi_method_hierarchy.md（总则 v2.1，先读）** · **jinxiang_zonggang.md（巾箱细则）** · **bazi_shizhan_yaodian.md（实战要点）** · ai_cross_review.md · ditiansui_chanwei_notes.md · qiongtong_baojian_verification.md · ziping_zhenquan_notes.md
+      cases/   README.md · CASE-BAZI-1996-0501.md · CASE-BAZI-1999-0125.md · CASE-BAZI-1999-0907.md · CASE-HEPAN-1996-0501-1999-0125.md · shizhan_jiaoyan.md
   extracted/                ← 全文/OCR（按系统；PDF 页标记 `=== PDF p.N ===`）
     daliuren/  ... 125 txt
     ziwei/     ... 93 txt
@@ -37,7 +38,7 @@ knowledge/
 - **查书优先用 MCP 工具**：`knowledge_search`（关键词/正则，返回文件、PDF 页、行号、片段）与 `knowledge_read`（按文件+页码读原文/读笔记）。
 - **本地开发**：本工作区把 `knowledge/` 通过目录联接挂在 `divination/knowledge/`；GitHub 上就是仓库根 `knowledge/`。本地维护脚本在 `scripts/`（不随插件仓库分发，见第 6 节）。
 
-## 3. 引用纪律：四级证据，不要混用
+## 3. 引用纪律：五级证据，不要混用
 
 | 级别 | 来源 | 怎么用 |
 |---|---|---|
@@ -45,6 +46,7 @@ knowledge/
 | **B. 校读笔记** | `knowledge/curated/<system>/*.md`、`skills/<system>-reading/references/library.md` | 可直接引「原文块」；必须带书名+PDF 页；「白话/要义」只能作转述。 |
 | **C. 全文/OCR 语料** | `knowledge/extracted/<system>/*.txt` | 用来查上下文、案例、异说；**逐字引用前回查原书页**；OCR 本可能错字/页眉混入；竖排/古本只作线索。 |
 | **D. 目录/书目信息** | `catalog.md` / `catalog.json` | 证明“有这本书/该查哪本/源文件在哪”；不能当内容引用。 |
+| **E. 实战案例/反馈** | `curated/bazi/cases/`（案例、合盘、索引、`shizhan_jiaoyan.md`） | 可复核的应验/未应/条件缺项；实战验证轴的直接证据 | 先断—后验—校准；标已验/未验/修正；不做事前神断证明；孤例不升格；重语转译；脱敏引用 |
 
 **三条硬规则：**
 
@@ -70,6 +72,7 @@ knowledge/
   - **断法总纲 v2.1（2026-12-28 晚）**：`curated/bazi/bazi_method_hierarchy.md`——**实战优先；核心＝盲派八字（巾箱秘术）：字碰字+做功为优先、月令为提纲、十二长生引月令、配偶星引夫妻宫、合化重气不重质；辅助＝《滴天髓》（天干专论+气势）+《拦江网》（现行《穷通宝鉴》题名系统；用神参考）两条独立线；其余从属**；方法轴/文献轴/实战验证轴三轴分开；分歧账本；去芜存真验收。**用户 2026-12-28 补充为最高优先；“做功”是盲派实战层核心词（11 册古书文本当前语料 0 次，不冒充古书原文）。** 现行《穷通宝鉴》p.4/6/8/13 述题名沿革与合并《造化元钥》正文/徐氏两次注文；未逐版校定，作工作假说。
   - **AI 互校（2026-12-28 晚）**：ChatGPT 初稿/二轮 + Gemini 初稿/二轮，组长裁决；进仓库摘要 `curated/bazi/ai_cross_review.md`。用户补充覆盖：做功入核心实战层、拦江网作用神参考、滴天髓论天干、十二长生/引字、实战验证轴。
   - **盲派实战纪要入库（2026-12-28 晚）**：`curated/bazi/bazi_shizhan_yaodian.md` 为按主题整理的实战要点；纪要正文 `extracted/bazi/bifa/`；**现代实战操作层，不是古籍**；与巾箱书冲突时以书为准，记分歧账本。
+  - **实战案例库入库（2026-12-31）**：`curated/bazi/cases/`（3 个命例 + 1 组合盘 + 索引 + `shizhan_jiaoyan.md` 校验札记）；经分享者同意；先断—后验—校准；2027+ 窗口待验；通则写入札记后再回写总则/技能。
 
 ## 5. 怎么检索
 
@@ -84,6 +87,8 @@ knowledge_search({ query: "金重亢龙财富足", system: "bazi", book: "jinxia
 knowledge_read({ file: "extracted/bazi/jinxiang_wu.txt", page: 38 })
 knowledge_search({ query: "枭神夺食", system: "bazi", book: "bifa", limit: 8 })
 knowledge_read({ file: "curated/bazi/bazi_shizhan_yaodian.md" })
+knowledge_search({ query: "CASE-BAZI", system: "bazi", limit: 8 })
+knowledge_read({ file: "curated/bazi/cases/CASE-BAZI-1996-0501.md" })
 knowledge_read({ file: "curated/bazi/bazi_method_hierarchy.md" })
 ```
 
@@ -132,3 +137,11 @@ $kb = 'E:\AI项目文件\山医命相卜\scripts\kb_search.py'
 - **低覆盖文件**：见 `artifacts/knowledge-update/full_validate.json` 的 `low_coverage` / `near_empty_pages`；空白页、纯图页、彩图页可能没有文字。
 - **《造化玄钥》**：旧 OCR 仅 9 KB，已重做 51 页 OCR；仍属低质量 raw OCR，**只存目不引用**（具体以重做后文件为准）。
 - **知识边界**：本库是**个人研习用检索库**，不是学术点校本；OCR/旧摘录可能有误，重要结论以原书影印页/校读笔记为准。书目与版权说明见 `NOTICE.md`。
+
+## 8. 实战案例库（`curated/bazi/cases/`）
+
+- **定位**：盲派实战“先断—后验—校准”的案例库；与校读笔记、实战纪要配套；**案例是验证集，不是规则来源**。
+- **索引**：`curated/bazi/cases/README.md`；3 个命例（`CASE-BAZI-1996-0501`、`CASE-BAZI-1999-0125`、`CASE-BAZI-1999-0907`）、1 组合盘（`CASE-HEPAN-1996-0501-1999-0125`）、校验札记（`shizhan_jiaoyan.md`）。
+- **授权**：案例由命主/分享者提供并同意收入公开知识库（2026-12-31）；对外二次引用建议脱敏；当事人要求可撤下。
+- **用法**：解盘前查同类盘/同类反馈；解盘后按“反馈 → 逐条校验（应验/未应/条件缺项） → 回填案例 → 可通则入札记 → 再决定是否回写总则/技能”的流程更新。
+- **边界**：2027+ 窗口均为待验；孤例不立通则；不做事前神断证明；重语转译；健康/法律/投资以专业意见为准。
