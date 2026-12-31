@@ -1,5 +1,5 @@
-# 三书库 + 巾箱总纲总目录（自动生成）
-> 源目录：`E:/BaiduNetdiskDownload/{大六壬书籍,紫微斗数书籍,四柱八字书籍}` 与 `E:/BaiduNetdiskDownload/巾箱秘术文本`。2026-12-27 三书库全量补全；**2026-12-28 新增《巾箱秘术》11 册（八字总纲）**；共 **265 件**，全部已抽取。状态：`embedded-full`=PDF 内嵌文本层全文；`ocr`=扫描本 OCR 全文；`txt`=原文本/Word 文本；`catalog-only`=已登记但未抽取正文（应为 0）。
+# 三书库 + 巾箱总纲 + 六爻心源/王虎应总目录（自动生成）
+> 源目录：`E:/BaiduNetdiskDownload/{大六壬书籍,紫微斗数书籍,四柱八字书籍}`、`E:/BaiduNetdiskDownload/巾箱秘术文本` 与 `E:/BaiduNetdiskDownload/六爻`。2026-12-27 三书库全量补全；**2026-12-28 新增《巾箱秘术》11 册（八字总纲）**；**2026-12-31 新增六爻 48 件（《六爻心源》1 + 王虎应资料 47）**；共 **313 件**，全部已抽取。状态：`embedded-full`=PDF 内嵌文本层全文；`ocr`=扫描本 OCR 全文；`txt`=原文本/Word 文本；`catalog-only`=已登记但未抽取正文（应为 0）。
 > 重新生成：`python scripts/kb_catalog.py`。
 
 ## 大六壬（125 件，2324.2 MB）
@@ -298,3 +298,57 @@
 - **[ocr]** 巾箱秘术·甲部（pdf，115页，5.82MB）— `巾箱秘术文本\甲部.pdf` → `extracted/bazi/jinxiang_jia.txt`
 - **[ocr]** 巾箱秘术·癸部（pdf，227页，9.27MB）— `巾箱秘术文本\癸部.pdf` → `extracted/bazi/jinxiang_gui.txt`
 - **[ocr]** 巾箱秘术·辛部（pdf，232页，10.44MB）— `巾箱秘术文本\辛部.pdf` → `extracted/bazi/jinxiang_xin.txt`
+
+## 六爻（48 件，105.6 MB）
+
+### 六爻心源（总纲）（1 件）
+- **[ocr]** 六爻心源（云飛）（pdf，428页，28.67MB）— `六爻心源（云飛）.pdf` → `extracted/liuyao/liuyao_001.txt`
+
+### 王虎应六爻资料（47 件）
+- **[ocr]** 38王虎应-命理真诀导读雷集66页（pdf，66页，15.08MB）— `【2】王虎应六爻资料全集（48个）\38王虎应-命理真诀导读雷集66页.pdf` → `extracted/liuyao/liuyao_002.txt`
+- **[txt]** 八卦卦象之乾宫八卦（修订）（doc，页数未测，0.04MB）— `【2】王虎应六爻资料全集（48个）\八卦卦象之乾宫八卦（修订）.doc` → `extracted/liuyao/liuyao_003.txt`
+- **[txt]** 八卦卦象之兑宫八卦（修订）（doc，页数未测，0.04MB）— `【2】王虎应六爻资料全集（48个）\八卦卦象之兑宫八卦（修订）.doc` → `extracted/liuyao/liuyao_004.txt`
+- **[txt]** 八卦卦象之坎宫八卦（修订）（doc，页数未测，0.04MB）— `【2】王虎应六爻资料全集（48个）\八卦卦象之坎宫八卦（修订）.doc` → `extracted/liuyao/liuyao_005.txt`
+- **[txt]** 八卦卦象之坤宫八卦（修订）（doc，页数未测，0.04MB）— `【2】王虎应六爻资料全集（48个）\八卦卦象之坤宫八卦（修订）.doc` → `extracted/liuyao/liuyao_006.txt`
+- **[txt]** 八卦卦象之巽宫八卦（修订）（doc，页数未测，0.04MB）— `【2】王虎应六爻资料全集（48个）\八卦卦象之巽宫八卦（修订）.doc` → `extracted/liuyao/liuyao_007.txt`
+- **[txt]** 八卦卦象之离宫八卦（修订）（doc，页数未测，0.04MB）— `【2】王虎应六爻资料全集（48个）\八卦卦象之离宫八卦（修订）.doc` → `extracted/liuyao/liuyao_008.txt`
+- **[txt]** 八卦卦象之艮宫八卦（修订）（doc，页数未测，0.04MB）— `【2】王虎应六爻资料全集（48个）\八卦卦象之艮宫八卦（修订）.doc` → `extracted/liuyao/liuyao_009.txt`
+- **[txt]** 八卦卦象之震宫八卦（修订）（doc，页数未测，0.04MB）— `【2】王虎应六爻资料全集（48个）\八卦卦象之震宫八卦（修订）.doc` → `extracted/liuyao/liuyao_010.txt`
+- **[txt]** 六爻分类占验技法王虎应（doc，页数未测，0.47MB）— `【2】王虎应六爻资料全集（48个）\六爻分类占验技法王虎应.doc` → `extracted/liuyao/liuyao_011.txt`
+- **[txt]** 六爻分类预测断语（王虎应）（txt，页数未测，0.02MB）— `【2】王虎应六爻资料全集（48个）\六爻分类预测断语（王虎应）.txt` → `extracted/liuyao/liuyao_012.txt`
+- **[txt]** 六爻初级知识（txt，页数未测，0.03MB）— `【2】王虎应六爻资料全集（48个）\六爻初级知识.txt` → `extracted/liuyao/liuyao_013.txt`
+- **[ocr]** 六爻卦象解密王虎应（pdf，155页，12.32MB）— `【2】王虎应六爻资料全集（48个）\六爻卦象解密王虎应.pdf` → `extracted/liuyao/liuyao_014.txt`
+- **[ocr]** 六爻测病分科详解王虎应中（pdf，279页，4.9MB）— `【2】王虎应六爻资料全集（48个）\六爻测病分科详解王虎应中.pdf` → `extracted/liuyao/liuyao_015.txt`
+- **[ocr]** 六爻疑惑指迷（王虎应）（pdf，129页，4.76MB）— `【2】王虎应六爻资料全集（48个）\六爻疑惑指迷（王虎应）.pdf` → `extracted/liuyao/liuyao_016.txt`
+- **[txt]** 六爻用神答疑（51页）王虎应（doc，页数未测，0.36MB）— `【2】王虎应六爻资料全集（48个）\六爻自修宝典\六爻用神答疑（51页）王虎应.doc` → `extracted/liuyao/liuyao_017.txt`
+- **[txt]** 王虎应问题答疑汇总最新版（doc，页数未测，4.04MB）— `【2】王虎应六爻资料全集（48个）\六爻自修宝典\王虎应问题答疑汇总最新版.doc` → `extracted/liuyao/liuyao_018.txt`
+- **[txt]** 王虎应：六爻预测自修宝典（doc，页数未测，0.41MB）— `【2】王虎应六爻资料全集（48个）\六爻自修宝典\王虎应：六爻预测自修宝典.doc` → `extracted/liuyao/liuyao_019.txt`
+- **[ocr]** 六爻趋避初探 王虎应（pdf，179页，16.3MB）— `【2】王虎应六爻资料全集（48个）\六爻趋避初探 王虎应.pdf` → `extracted/liuyao/liuyao_020.txt`
+- **[embedded-full]** 刘虹言《点评王虎应化解密传》（pdf，99页，1.5MB）— `【2】王虎应六爻资料全集（48个）\刘虹言《点评王虎应化解密传》.pdf` → `extracted/liuyao/liuyao_021.txt`
+- **[ocr]** 初学六爻预测王虎应1（pdf，241页，7.38MB）— `【2】王虎应六爻资料全集（48个）\初学六爻预测王虎应1.pdf` → `extracted/liuyao/liuyao_022.txt`
+- **[txt]** 初学断卦应该如何入手？（doc，页数未测，0.01MB）— `【2】王虎应六爻资料全集（48个）\初学断卦应该如何入手？.doc` → `extracted/liuyao/liuyao_023.txt`
+- **[embedded-full]** 卦例集锦(含讲课记录)王虎应1（pdf，141页，1.72MB）— `【2】王虎应六爻资料全集（48个）\卦例集锦(含讲课记录)王虎应1.pdf` → `extracted/liuyao/liuyao_024.txt`
+- **[txt]** 增删卜易评释答疑（王虎应老师）（txt，页数未测，0.1MB）— `【2】王虎应六爻资料全集（48个）\增删卜易评释答疑（王虎应老师）.txt` → `extracted/liuyao/liuyao_025.txt`
+- **[txt]** 爻位所代表的各种象（txt，页数未测，0.0MB）— `【2】王虎应六爻资料全集（48个）\爻位所代表的各种象.txt` → `extracted/liuyao/liuyao_026.txt`
+- **[txt]** 王虎应 六爻中高级班讲课记录（doc，页数未测，0.24MB）— `【2】王虎应六爻资料全集（48个）\王虎应 六爻中高级班讲课记录.doc` → `extracted/liuyao/liuyao_027.txt`
+- **[txt]** 王虎应- 化解物应注意哪些（txt，页数未测，0.0MB）— `【2】王虎应六爻资料全集（48个）\王虎应- 化解物应注意哪些.txt` → `extracted/liuyao/liuyao_028.txt`
+- **[txt]** 王虎应--六爻指迷（txt，页数未测，0.17MB）— `【2】王虎应六爻资料全集（48个）\王虎应--六爻指迷.txt` → `extracted/liuyao/liuyao_029.txt`
+- **[txt]** 王虎应-六爻的技法与运用（整理）（txt，页数未测，0.03MB）— `【2】王虎应六爻资料全集（48个）\王虎应-六爻的技法与运用（整理）.txt` → `extracted/liuyao/liuyao_030.txt`
+- **[txt]** 王虎应-六爻趋吉化解密传（doc，页数未测，0.33MB）— `【2】王虎应六爻资料全集（48个）\王虎应-六爻趋吉化解密传.doc` → `extracted/liuyao/liuyao_031.txt`
+- **[txt]** 王虎应-浅谈六爻太极裂变（doc，页数未测，0.27MB）— `【2】王虎应六爻资料全集（48个）\王虎应-浅谈六爻太极裂变.doc` → `extracted/liuyao/liuyao_032.txt`
+- **[txt]** 王虎应-理象思维篇（txt，页数未测，0.02MB）— `【2】王虎应六爻资料全集（48个）\王虎应-理象思维篇.txt` → `extracted/liuyao/liuyao_033.txt`
+- **[ocr]** 王虎应-象断六爻实战详解（pdf，16页，3.76MB）— `【2】王虎应六爻资料全集（48个）\王虎应-象断六爻实战详解.pdf` → `extracted/liuyao/liuyao_034.txt`
+- **[txt]** 王虎应——浅谈六爻股票（doc，页数未测，0.03MB）— `【2】王虎应六爻资料全集（48个）\王虎应——浅谈六爻股票.doc` → `extracted/liuyao/liuyao_035.txt`
+- **[txt]** 王虎应《六爻卦例说真》答疑（txt，页数未测，0.03MB）— `【2】王虎应六爻资料全集（48个）\王虎应《六爻卦例说真》答疑.txt` → `extracted/liuyao/liuyao_036.txt`
+- **[txt]** 王虎应六爻化解避灾经典资料集（doc，页数未测，0.51MB）— `【2】王虎应六爻资料全集（48个）\王虎应六爻化解避灾经典资料集.doc` → `extracted/liuyao/liuyao_037.txt`
+- **[txt]** 王虎应六爻十二支解灾（doc，页数未测，0.04MB）— `【2】王虎应六爻资料全集（48个）\王虎应六爻十二支解灾.doc` → `extracted/liuyao/liuyao_038.txt`
+- **[txt]** 王虎应六爻资料集（doc，页数未测，0.15MB）— `【2】王虎应六爻资料全集（48个）\王虎应六爻资料集.doc` → `extracted/liuyao/liuyao_039.txt`
+- **[txt]** 王虎应墓库论（doc，页数未测，0.05MB）— `【2】王虎应六爻资料全集（48个）\王虎应墓库论.doc` → `extracted/liuyao/liuyao_040.txt`
+- **[txt]** 王虎应增删卜易评释（整理）（txt，页数未测，0.41MB）— `【2】王虎应六爻资料全集（48个）\王虎应增删卜易评释（整理）.txt` → `extracted/liuyao/liuyao_041.txt`
+- **[txt]** 王虎应断风水（doc，页数未测，0.02MB）— `【2】王虎应六爻资料全集（48个）\王虎应断风水.doc` → `extracted/liuyao/liuyao_042.txt`
+- **[txt]** 王虎应秘论长生十二宫（doc，页数未测，0.03MB）— `【2】王虎应六爻资料全集（48个）\王虎应秘论长生十二宫.doc` → `extracted/liuyao/liuyao_043.txt`
+- **[txt]** 王虎应网络卦例收集（doc，页数未测，0.37MB）— `【2】王虎应六爻资料全集（48个）\王虎应网络卦例收集.doc` → `extracted/liuyao/liuyao_044.txt`
+- **[txt]** 王虎应老师六爻随笔（txt，页数未测，0.13MB）— `【2】王虎应六爻资料全集（48个）\王虎应老师六爻随笔.txt` → `extracted/liuyao/liuyao_045.txt`
+- **[txt]** 王虎应老师问答录（doc，页数未测，0.3MB）— `【2】王虎应六爻资料全集（48个）\王虎应老师问答录.doc` → `extracted/liuyao/liuyao_046.txt`
+- **[txt]** 王虎应讲课记录整理版之墓库作用篇（doc，页数未测，0.12MB）— `【2】王虎应六爻资料全集（48个）\王虎应讲课记录整理版之墓库作用篇.doc` → `extracted/liuyao/liuyao_047.txt`
+- **[txt]** 王虎应－六爻卦例说真（整理）（doc，页数未测，0.24MB）— `【2】王虎应六爻资料全集（48个）\王虎应－六爻卦例说真（整理）.doc` → `extracted/liuyao/liuyao_048.txt`

@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 export interface KnowledgeSearchArgs {
   query: string;
-  system?: "all" | "daliuren" | "ziwei" | "bazi";
+  system?: "all" | "daliuren" | "ziwei" | "bazi" | "liuyao";
   book?: string;
   limit?: number;
   context?: number;
@@ -87,8 +87,8 @@ function titleFor(text: string, fallback: string): string {
 function systemFor(rel: string, text: string): string {
   const parts = rel.split("/");
   const candidate = parts[0] === "curated" || parts[0] === "extracted" ? parts[1] : parts[0];
-  if (candidate === "daliuren" || candidate === "ziwei" || candidate === "bazi") return candidate;
-  const m = text.slice(0, 500).match(/^#\s*system:\s*(daliuren|ziwei|bazi)\b/m);
+  if (candidate === "daliuren" || candidate === "ziwei" || candidate === "bazi" || candidate === "liuyao") return candidate;
+  const m = text.slice(0, 500).match(/^#\s*system:\s*(daliuren|ziwei|bazi|liuyao)\b/m);
   return m?.[1] ?? "general";
 }
 
@@ -126,7 +126,7 @@ export function searchKnowledge(args: KnowledgeSearchArgs, pluginRoot: string): 
     throw new Error(`query 正则无效：${e instanceof Error ? e.message : String(e)}`);
   }
   const book = args.book?.trim().toLowerCase();
-  const bookNumPrefix = book?.match(/((?:bazi|daliuren|ziwei)_\d{3})_/)?.[1];
+  const bookNumPrefix = book?.match(/((?:bazi|daliuren|ziwei|liuyao)_\d{3})_/)?.[1];
   const bookZiyunKey = book?.match(/ziyun_xingqing_([^./\\]+)/)?.[1];
   const bookZiyunAlt = bookZiyunKey
     ? (LEGACY_ZIYUN_ALIAS[bookZiyunKey] ?? REVERSE_ZIYUN_ALIAS[bookZiyunKey])
@@ -215,13 +215,13 @@ const REVERSE_ZIYUN_ALIAS: Record<string, string> = Object.fromEntries(
 function resolveLegacyKnowledgeRel(rel: string, knowledgeDir: string): string {
   if (existsSync(resolve(knowledgeDir, rel))) return rel;
   // 1. Legacy Chinese filename -> new ASCII filename
-  const numMatch = rel.match(/^(extracted\/(?:bazi|daliuren|ziwei)\/(?:bazi|daliuren|ziwei)_\d{3})_.+\.txt$/);
+  const numMatch = rel.match(/^(extracted\/(?:bazi|daliuren|ziwei|liuyao)\/(?:bazi|daliuren|ziwei|liuyao)_\d{3})_.+\.txt$/);
   if (numMatch) {
     const candidate = `${numMatch[1]}.txt`;
     if (existsSync(resolve(knowledgeDir, candidate))) return candidate;
   }
   // 2. New ASCII numbered filename -> external legacy Chinese directory (DIVINATION_KNOWLEDGE_DIR)
-  const asciiNumMatch = rel.match(/^extracted\/(bazi|daliuren|ziwei)\/((?:bazi|daliuren|ziwei)_\d{3})\.txt$/);
+  const asciiNumMatch = rel.match(/^extracted\/(bazi|daliuren|ziwei|liuyao)\/((?:bazi|daliuren|ziwei|liuyao)_\d{3})\.txt$/);
   if (asciiNumMatch) {
     const sysDir = resolve(knowledgeDir, "extracted", asciiNumMatch[1]!);
     const prefix = `${asciiNumMatch[2]}_`;

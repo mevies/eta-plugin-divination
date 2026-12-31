@@ -52508,8 +52508,8 @@ function titleFor(text, fallback) {
 function systemFor(rel, text) {
   const parts = rel.split("/");
   const candidate = parts[0] === "curated" || parts[0] === "extracted" ? parts[1] : parts[0];
-  if (candidate === "daliuren" || candidate === "ziwei" || candidate === "bazi") return candidate;
-  const m = text.slice(0, 500).match(/^#\s*system:\s*(daliuren|ziwei|bazi)\b/m);
+  if (candidate === "daliuren" || candidate === "ziwei" || candidate === "bazi" || candidate === "liuyao") return candidate;
+  const m = text.slice(0, 500).match(/^#\s*system:\s*(daliuren|ziwei|bazi|liuyao)\b/m);
   return m?.[1] ?? "general";
 }
 function collectFiles(knowledgeDir, system) {
@@ -52543,7 +52543,7 @@ function searchKnowledge(args, pluginRoot) {
     throw new Error(`query \u6B63\u5219\u65E0\u6548\uFF1A${e instanceof Error ? e.message : String(e)}`);
   }
   const book = args.book?.trim().toLowerCase();
-  const bookNumPrefix = book?.match(/((?:bazi|daliuren|ziwei)_\d{3})_/)?.[1];
+  const bookNumPrefix = book?.match(/((?:bazi|daliuren|ziwei|liuyao)_\d{3})_/)?.[1];
   const bookZiyunKey = book?.match(/ziyun_xingqing_([^./\\]+)/)?.[1];
   const bookZiyunAlt = bookZiyunKey ? LEGACY_ZIYUN_ALIAS[bookZiyunKey] ?? REVERSE_ZIYUN_ALIAS[bookZiyunKey] : void 0;
   const results = [];
@@ -52620,12 +52620,12 @@ var REVERSE_ZIYUN_ALIAS = Object.fromEntries(
 );
 function resolveLegacyKnowledgeRel(rel, knowledgeDir) {
   if (existsSync(resolve2(knowledgeDir, rel))) return rel;
-  const numMatch = rel.match(/^(extracted\/(?:bazi|daliuren|ziwei)\/(?:bazi|daliuren|ziwei)_\d{3})_.+\.txt$/);
+  const numMatch = rel.match(/^(extracted\/(?:bazi|daliuren|ziwei|liuyao)\/(?:bazi|daliuren|ziwei|liuyao)_\d{3})_.+\.txt$/);
   if (numMatch) {
     const candidate = `${numMatch[1]}.txt`;
     if (existsSync(resolve2(knowledgeDir, candidate))) return candidate;
   }
-  const asciiNumMatch = rel.match(/^extracted\/(bazi|daliuren|ziwei)\/((?:bazi|daliuren|ziwei)_\d{3})\.txt$/);
+  const asciiNumMatch = rel.match(/^extracted\/(bazi|daliuren|ziwei|liuyao)\/((?:bazi|daliuren|ziwei|liuyao)_\d{3})\.txt$/);
   if (asciiNumMatch) {
     const sysDir = resolve2(knowledgeDir, "extracted", asciiNumMatch[1]);
     const prefix = `${asciiNumMatch[2]}_`;
@@ -60831,13 +60831,13 @@ var DIVINATION_TOOLS = [
   },
   {
     name: "knowledge_search",
-    title: "\u4E09\u4E66\u5E93\u77E5\u8BC6\u5E93\u5168\u6587\u68C0\u7D22",
-    description: "\u5728\u968F\u63D2\u4EF6\u5206\u53D1\u7684\u77E5\u8BC6\u5E93\uFF08knowledge/\uFF0C\u542B\u4E09\u4E66\u5E93 254 \u4EF6\u4E0E\u300A\u5DFE\u7BB1\u79D8\u672F\u300B11 \u518C\uFF0C\u5171 265 \u4EF6\u4E66\u7684 OCR/\u5168\u6587\u300121 \u7BC7\u6821\u8BFB/\u6848\u4F8B\u7B14\u8BB0\u3001\u76F2\u6D3E\u5B9E\u6218\u7EAA\u8981\uFF09\u4E2D\u6309\u5173\u952E\u8BCD\u6216\u6B63\u5219\u68C0\u7D22\u3002\u8FD4\u56DE\u6587\u4EF6\u3001PDF \u9875\u3001\u884C\u53F7\u4E0E\u4E0A\u4E0B\u6587\u7247\u6BB5\uFF1B\u7528\u4E8E\u5F15\u7528\u539F\u4E66\u539F\u6587\u3001\u67E5\u627E\u8BFE\u4F8B/\u683C\u5C40/\u547D\u4F8B\u3002OCR \u4E3A\u539F\u59CB\u8BC6\u522B\uFF0C\u9010\u5B57\u5F15\u7528\u524D\u7528 knowledge_read \u67E5\u770B\u4E0A\u4E0B\u6587\u6216\u56DE\u770B\u6821\u8BFB\u7B14\u8BB0\u3002",
+    title: "\u547D\u7406\u77E5\u8BC6\u5E93\u5168\u6587\u68C0\u7D22",
+    description: "\u5728\u968F\u63D2\u4EF6\u5206\u53D1\u7684\u77E5\u8BC6\u5E93\uFF08knowledge/\uFF0C\u542B\u4E09\u4E66\u5E93 254 \u4EF6\u3001\u300A\u5DFE\u7BB1\u79D8\u672F\u300B11 \u518C\u4E0E\u516D\u723B 48 \u4EF6\u3014\u300A\u516D\u723B\u5FC3\u6E90\u300B+\u738B\u864E\u5E94\u8D44\u6599\u3015\uFF0C\u5171 313 \u4EF6\u4E66\u7684 OCR/\u5168\u6587\u3001\u6821\u8BFB/\u6848\u4F8B\u7B14\u8BB0\u3001\u5B9E\u6218\u7EAA\u8981\uFF09\u4E2D\u6309\u5173\u952E\u8BCD\u6216\u6B63\u5219\u68C0\u7D22\u3002\u8FD4\u56DE\u6587\u4EF6\u3001PDF \u9875\u3001\u884C\u53F7\u4E0E\u4E0A\u4E0B\u6587\u7247\u6BB5\uFF1B\u7528\u4E8E\u5F15\u7528\u539F\u4E66\u539F\u6587\u3001\u67E5\u627E\u8BFE\u4F8B/\u5366\u4F8B/\u683C\u5C40/\u547D\u4F8B\u3002OCR \u4E3A\u539F\u59CB\u8BC6\u522B\uFF0C\u9010\u5B57\u5F15\u7528\u524D\u7528 knowledge_read \u67E5\u770B\u4E0A\u4E0B\u6587\u6216\u56DE\u770B\u6821\u8BFB\u7B14\u8BB0\u3002\u516D\u723B\u4EE5\u300A\u516D\u723B\u5FC3\u6E90\u300B\u4E3A\u6838\u5FC3\u3001\u738B\u864E\u5E94\u8D44\u6599\u4E3A\u73B0\u4EE3\u5B9E\u6218\u8F85\u52A9\u3002",
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "\u68C0\u7D22\u5173\u952E\u8BCD\uFF1Bregex=true \u65F6\u4E3A JavaScript \u6B63\u5219" },
-        system: { type: "string", enum: ["all", "daliuren", "ziwei", "bazi"], default: "all" },
+        system: { type: "string", enum: ["all", "daliuren", "ziwei", "bazi", "liuyao"], default: "all" },
         book: { type: "string", description: "\u53EF\u9009\u4E66\u540D/\u6587\u4EF6\u540D\u8FC7\u6EE4\uFF08\u5B50\u4E32\u5339\u914D\uFF09" },
         limit: { type: "integer", minimum: 1, maximum: 20, default: 8 },
         context: { type: "integer", minimum: 20, maximum: 600, default: 140, description: "\u547D\u4E2D\u524D\u540E\u4FDD\u7559\u7684\u4E0A\u4E0B\u6587\u5B57\u7B26\u6570" },
@@ -60849,7 +60849,7 @@ var DIVINATION_TOOLS = [
   {
     name: "knowledge_read",
     title: "\u8BFB\u53D6\u77E5\u8BC6\u5E93\u9875\u9762\u6216\u7B14\u8BB0",
-    description: "\u8BFB\u53D6 knowledge/ \u4E0B\u67D0\u4E2A\u6587\u4EF6\u7684\u5185\u5BB9\u3002\u4F20 page \u65F6\u53EA\u8FD4\u56DE\u8BE5 PDF \u9875\u7684 OCR/\u539F\u6587\uFF08\u9875\u6807\u8BB0 === PDF p.N ===\uFF09\uFF1B\u4E0D\u4F20\u5219\u8FD4\u56DE\u6587\u4EF6\u5F00\u5934\uFF0C\u6700\u591A maxChars \u5B57\u7B26\u3002file \u5FC5\u987B\u662F knowledge/ \u4E0B\u76F8\u5BF9\u8DEF\u5F84\uFF08\u5982 extracted/bazi/xxx.txt \u6216 curated/daliuren/rngui_core.md\uFF09\u3002",
+    description: "\u8BFB\u53D6 knowledge/ \u4E0B\u67D0\u4E2A\u6587\u4EF6\u7684\u5185\u5BB9\u3002\u4F20 page \u65F6\u53EA\u8FD4\u56DE\u8BE5 PDF \u9875\u7684 OCR/\u539F\u6587\uFF08\u9875\u6807\u8BB0 === PDF p.N ===\uFF09\uFF1B\u4E0D\u4F20\u5219\u8FD4\u56DE\u6587\u4EF6\u5F00\u5934\uFF0C\u6700\u591A maxChars \u5B57\u7B26\u3002file \u5FC5\u987B\u662F knowledge/ \u4E0B\u76F8\u5BF9\u8DEF\u5F84\uFF08\u5982 extracted/liuyao/liuyao_001.txt \u6216 curated/liuyao/liuyaoxinuan_core.md\uFF09\u3002",
     inputSchema: {
       type: "object",
       properties: {
@@ -61274,7 +61274,7 @@ function createDivinationMcpServer(envOverride) {
   const server = new Server(
     {
       name: "divination",
-      version: "0.5.1"
+      version: "0.6.0"
     },
     {
       capabilities: {

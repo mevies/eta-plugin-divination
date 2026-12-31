@@ -1,6 +1,10 @@
-# 山医命相卜 · 三书库 + 盲派巾箱知识底座（2026-12-28 v2.1）
+# 山医命相卜 · 三书库 + 盲派巾箱 + 六爻心源知识底座（2026-12-31 v3.0）
 
-本目录把三套藏书（`E:/BaiduNetdiskDownload/{大六壬书籍,紫微斗数书籍,四柱八字书籍}`）与《巾箱秘术》11 册（`E:/BaiduNetdiskDownload/巾箱秘术文本/`）全部 OCR / 抽取、校读，另收现代盲派实战纪要（非古籍），变成**可检索、可回源、可校勘**的知识库；随 `eta-plugin-divination` 插件仓库分发，任何人 clone 仓库后可用 `knowledge_search` / `knowledge_read` 直接调用。**四柱八字断法总纲 v2.1：盲派八字（巾箱秘术）为核心主读（字碰字+做功、月令提纲、引字/十二长生、合化重气）；《滴天髓》（天干专论+气势）+《拦江网》（现行《穷通宝鉴》题名系统；用神参考）为两条独立辅助线；其余从属；实战优先、互校、去芜存真、古籍优先（文献轴）。**
+本目录把三套藏书（`E:/BaiduNetdiskDownload/{大六壬书籍,紫微斗数书籍,四柱八字书籍}`）、《巾箱秘术》11 册（`E:/BaiduNetdiskDownload/巾箱秘术文本/`）与六爻资料 48 件（`E:/BaiduNetdiskDownload/六爻/`：**《六爻心源》1 + 王虎应资料 47**）全部 OCR / 抽取、校读，另收现代盲派实战纪要（非古籍），变成**可检索、可回源、可校勘**的知识库；随 `eta-plugin-divination` 插件仓库分发，任何人 clone 仓库后可用 `knowledge_search` / `knowledge_read` 直接调用。
+
+**四柱八字总纲 v2.1**：盲派八字（巾箱秘术）为核心主读（字碰字+做功、月令提纲、引字/十二长生、合化重气）；《滴天髓》（天干专论+气势）+《拦江网》（现行《穷通宝鉴》题名系统；用神参考）为两条独立辅助线；其余从属；实战优先、互校、去芜存真、古籍优先（文献轴）。
+
+**六爻总纲 v1.0（2026-12-31）**：以《六爻心源》（云飛/张贞一，2024；现代教学著作，非古籍）为核心主读——三象合一、先格局/验卦/找切入点再取用、病药定吉凶、旺衰定程度、组合取象、应期推步/直告；王虎应资料 47 件为现代实战补足（理象、取用变体、分类占、墓库、十二长生、增删评释）；《增删卜易》/《周易》辞象为文献与辞象校真；分歧留账、实战验真。
 
 ## 1. 一眼看规模
 
@@ -9,11 +13,12 @@
 | 大六壬 | 125 件 / 2.27 GB | 125 件（15,785 PDF 页） | ≈813.8 万 | 新收 113 件：100 OCR + 5 文本层 + 8 Word | 4 篇 |
 | 紫微斗数 | 93 件 / 1.45 GB | 93 件（11,077 PDF 页） | ≈703.7 万 | 新收 61 件：55 OCR + 1 文本层 + 5 Word | 3 篇 |
 | 四柱八字 | 47 件书 / 2.15 GB | 47 件（14,052 PDF 页） | ≈831.9 万 | 三书库 36 件 + **巾箱 11 册**（李君 2005 整理本） | 14 篇（含案例库 6 篇） |
-| **合计** | **265 件书 / 6,019.3 MB** | **265 件（40,914 PDF 页）** | **≈2,349.4 万** | **OCR 201 件/38,010 页；文本层 47 件；Word/文本 17 件** | **21 个 md（含案例库 6 篇）** |
+| **六爻** | **48 件 / 105.6 MB** | **48 件（1,733 PDF 页，抽取正文约 405.2 万字）** | **≈405.2 万** | **《六爻心源》1（428 页 OCR）+ 王虎应 47**；OCR 8 件/1,493 页；文本层 2 件/240 页；Word/文本 38 件 | **14 篇（含案例库 8 篇）** |
+| **合计** | **313 件 / 6,124.9 MB** | **313 件（42,647 PDF 页）** | **≈2,754.6 万** | **OCR 209 件/39,503 页；文本层 49 件；Word/文本 55 件** | **35 个 md（含八字案例库 6 + 六爻 14）** |
 
-> **265/265 书已抽取**，`catalog-only` 为 0。口径：PDF 页数来自源文件；OCR 201 件含三书库 OCR 191 件（36,306 页）+ 巾箱 OCR 10 件（1,704 页，共 38,010 页）；47 件走 PDF 文本层（三书库 46 件 + 巾箱丁部 159 页）；17 件为纯文本/Word 文本。**《巾箱秘术》11 册（1,863 页，约 140.8 万字符）是核心主读文本（李君 2005 整理本，不称古刻本）；`任部.pdf` 文件名有误，内容实为壬部。**
+> **313/313 书已抽取**，`catalog-only` 为 0。口径：PDF 页数来自源文件；OCR 209 件含三书库 OCR 191 件（36,306 页）+ 巾箱 OCR 10 件（1,704 页）+ **六爻 OCR 8 件（1,493 页）**，共 39,503 页；49 件走 PDF 文本层（三书库 46 + 巾箱丁部 159 页 + 六爻文本层 2 件/240 页）；55 件为纯文本/Word 文本（原 17 + 六爻 38）。**《巾箱秘术》11 册（1,863 页，约 140.8 万字符）是八字核心主读文本（李君 2005 整理本，不称古刻本）；`任部.pdf` 文件名有误，内容实为壬部。六爻《六爻心源》是 2024 年现代教学著作（OCR 428 页），王虎应资料为现代实战层，均非古籍。**
 >
-> **另**：`extracted/bazi/bifa/` 收现代盲派实战纪要（按编号；非古籍，不属 265 件书目录，不计入上表）；要点整理见 `curated/bazi/bazi_shizhan_yaodian.md`。**案例库**：`curated/bazi/cases/`（3 个命例 + 1 组合盘 + 索引 + 实战校验札记；经分享者同意；只作实战验证/校准，不作规则来源）。
+> **另**：`extracted/bazi/bifa/` 收现代盲派实战纪要（按编号；非古籍，不属 313 件书目录，不计入上表）；要点整理见 `curated/bazi/bazi_shizhan_yaodian.md`。**八字案例库**：`curated/bazi/cases/`（3 个命例 + 1 组合盘 + 索引 + 实战校验札记；经分享者同意；只作实战验证/校准，不作规则来源）。**六爻校读/案例**：`curated/liuyao/`（总则、心源核心、王虎应实战、古籍互校、AI互校；`cases/` 6 个书载案例 + 索引 + 札记）。
 >
 > **OCR 质量必须分层看**：现代横排书（多数白话/图解/注释本）OCR 可读；**繁体竖排、古刻本、手稿、彩印本的 raw OCR 错字、串行、漏字较多，只作检索线索**。逐字引用前回看原书影印页或 `curated/` 校读笔记；详见 `NOTICE.md` 与各系统 README。**OCR 不能替代原书，也不代表已经逐字点校。**
 
@@ -23,16 +28,19 @@
 knowledge/
   README.md                 ← 本文件：总说明、引用纪律、检索、质量分层
   NOTICE.md                 ← 来源、版权与 OCR 质量说明
-  catalog.md / catalog.json ← 265 件书的总目录（系统/类别/书名/格式/页数/状态/抽取文件）
+  catalog.md / catalog.json ← 313 件书的总目录（系统/类别/书名/格式/页数/状态/抽取文件）
   curated/                  ← 经校读的笔记（优先读这里）
     daliuren/  README.md · rngui_core.md · cuiyan_jiuzongmen_bianfei.md · bifafu_100.md
     ziwei/     README.md · geju_conditions_and_critique.md · ziyun_xingqing_index.md
     bazi/      README.md · **bazi_method_hierarchy.md（总则 v2.1，先读）** · **jinxiang_zonggang.md（巾箱细则）** · **bazi_shizhan_yaodian.md（实战要点）** · ai_cross_review.md · ditiansui_chanwei_notes.md · qiongtong_baojian_verification.md · ziping_zhenquan_notes.md
       cases/   README.md · CASE-BAZI-1996-0501.md · CASE-BAZI-1999-0125.md · CASE-BAZI-1999-0907.md · CASE-HEPAN-1996-0501-1999-0125.md · shizhan_jiaoyan.md
+    liuyao/    README.md · **liuyao_method_hierarchy.md（总则 v1.0，先读）** · **liuyaoxinuan_core.md（心源核心）** · **wanghuying_shizhan.md（王虎应实战）** · classics_crosscheck.md · ai_cross_review.md
+      cases/   README.md · CASE-LIUYAO-XY-001~004.md · CASE-LIUYAO-WH-001~002.md · shizhan_jiaoyan.md
   extracted/                ← 全文/OCR（按系统；PDF 页标记 `=== PDF p.N ===`）
     daliuren/  ... 125 txt
     ziwei/     ... 93 txt
     bazi/      ... 47 书 + bifa/（现代盲派实战纪要，非古籍，按编号）
+    liuyao/    ... 48 txt（liuyao_001 心源 + liuyao_002..048 王虎应；OCR/文本层/Word/文本）
 ```
 
 - **查书优先用 MCP 工具**：`knowledge_search`（关键词/正则，返回文件、PDF 页、行号、片段）与 `knowledge_read`（按文件+页码读原文/读笔记）。
@@ -43,10 +51,10 @@ knowledge/
 | 级别 | 来源 | 怎么用 |
 |---|---|---|
 | **A. 工具确定性原句** | `bazi_chart.classicalNotes`、`ziwei_chart.focusSummary.classicalNotes/patterns[].classicalQuote`、`liuyao_cast` 卦爻辞/classicalNotes、`daliuren_cast` classicalNotes/patterns[].classicalQuote | 解盘/解课优先直接引用；必须带出处。 |
-| **B. 校读笔记** | `knowledge/curated/<system>/*.md`、`skills/<system>-reading/references/library.md` | 可直接引「原文块」；必须带书名+PDF 页；「白话/要义」只能作转述。 |
+| **B. 校读笔记** | `knowledge/curated/<system>/*.md`、`skills/<system>-reading/references/library.md` | 可直接引「原文块」；必须带书名+PDF 页；「白话/要义」只能作转述。六爻：`curated/liuyao/`；心源页码=PDF 页；王虎应除 `liuyao_021` 外无页，引篇名/小节。 |
 | **C. 全文/OCR 语料** | `knowledge/extracted/<system>/*.txt` | 用来查上下文、案例、异说；**逐字引用前回查原书页**；OCR 本可能错字/页眉混入；竖排/古本只作线索。 |
 | **D. 目录/书目信息** | `catalog.md` / `catalog.json` | 证明“有这本书/该查哪本/源文件在哪”；不能当内容引用。 |
-| **E. 实战案例/反馈** | `curated/bazi/cases/`（案例、合盘、索引、`shizhan_jiaoyan.md`） | 可复核的应验/未应/条件缺项；实战验证轴的直接证据 | 先断—后验—校准；标已验/未验/修正；不做事前神断证明；孤例不升格；重语转译；脱敏引用 |
+| **E. 实战案例/反馈** | `curated/bazi/cases/`、`curated/liuyao/cases/`（书载案例/索引/札记） | 可复核的应验/未应/条件缺项；实战验证轴的直接证据 | 先断—后验—校准；标已验/未验/修正；书载与独立反馈分开；不做事前神断证明；孤例不升格；重语转译；脱敏引用 |
 
 **三条硬规则：**
 
@@ -73,6 +81,12 @@ knowledge/
   - **AI 互校（2026-12-28 晚）**：ChatGPT 初稿/二轮 + Gemini 初稿/二轮，组长裁决；进仓库摘要 `curated/bazi/ai_cross_review.md`。用户补充覆盖：做功入核心实战层、拦江网作用神参考、滴天髓论天干、十二长生/引字、实战验证轴。
   - **盲派实战纪要入库（2026-12-28 晚）**：`curated/bazi/bazi_shizhan_yaodian.md` 为按主题整理的实战要点；纪要正文 `extracted/bazi/bifa/`；**现代实战操作层，不是古籍**；与巾箱书冲突时以书为准，记分歧账本。
   - **实战案例库入库（2026-12-31）**：`curated/bazi/cases/`（3 个命例 + 1 组合盘 + 索引 + `shizhan_jiaoyan.md` 校验札记）；经分享者同意；先断—后验—校准；2027+ 窗口待验；通则写入札记后再回写总则/技能。
+- **六爻（2026-12-31 新增）**
+  - **48 件入库**：`liuyao_001`《六爻心源》（云飛/张贞一，2024；428 页 OCR）+ 王虎应 47 件（PDF 9、DOC 27、TXT 11）；OCR 8 件/1,493 页、文本层 2 件/240 页、Word/文本 38 件；1,733 PDF 页、约 405.2 万字。
+  - **总则 v1.0**：`curated/liuyao/liuyao_method_hierarchy.md`——**心源主读（三象合一、先格局/验卦/找切入点再取用、病药定吉凶、旺衰定程度、组合取象、应期推步/直告）；王虎应现代实战补足；《增删卜易》/《周易》辞象校真；三条轴（方法/文献/实战）分开，分歧留账。**
+  - **关键校勘/分歧**：心源明确反对“先取用神”、无日破/日冲皆暗动（《增删》有日破）、批评传统应期（主张推步/直告）、反对化解转运（王虎应趋避只作风险/环境/行为调整）、主张摇卦（工具时间/报数注明方便法）；墓库心源更严（月不论墓等），王虎应墓象作细节。均已入 `liuyaoxinuan_core.md`/`classics_crosscheck.md`/总则 §十一。
+  - **AI 互校**：ChatGPT × Gemini × 组长，摘要 `curated/liuyao/ai_cross_review.md`。
+  - **案例/札记**：`curated/liuyao/cases/`（6 个书载案例：心源 4 + 王虎应 2；索引；`shizhan_jiaoyan.md` 校验札记）；书载案例不是独立统计；本地 4 个 `已反馈卦例` 未上传。
 
 ## 5. 怎么检索
 
@@ -90,6 +104,11 @@ knowledge_read({ file: "curated/bazi/bazi_shizhan_yaodian.md" })
 knowledge_search({ query: "CASE-BAZI", system: "bazi", limit: 8 })
 knowledge_read({ file: "curated/bazi/cases/CASE-BAZI-1996-0501.md" })
 knowledge_read({ file: "curated/bazi/bazi_method_hierarchy.md" })
+knowledge_search({ query: "三象合一", system: "liuyao", book: "liuyao_001", limit: 5 })
+knowledge_read({ file: "extracted/liuyao/liuyao_001.txt", page: 208 })
+knowledge_search({ query: "理象", system: "liuyao", book: "liuyao_033" })
+knowledge_search({ query: "CASE-LIUYAO", system: "liuyao", limit: 8 })
+knowledge_read({ file: "curated/liuyao/liuyao_method_hierarchy.md" })
 ```
 
 **本地脚本（工作区根目录）**：
@@ -103,6 +122,8 @@ $kb = 'E:\AI项目文件\山医命相卜\scripts\kb_search.py'
 & $py $kb --query "紫府同宫" --system ziwei --limit 6
 & $py $kb --query "能知衰旺之真机" --system bazi --limit 6
 & $py $kb --query "用神专求月令" --book ziping_zhenquan_pingzhu
+& $py $kb --query "三象合一" --system liuyao --limit 6
+& $py $kb --query "用神两现" --system liuyao --limit 6
 ```
 
 输出含：`[文件] p.页 L行号：…snippet…`。也可以直接打开 `extracted/...txt`（页面标记 `=== PDF p.N ===`）。
@@ -119,16 +140,20 @@ $kb = 'E:\AI项目文件\山医命相卜\scripts\kb_search.py'
 | `scripts/kb_extract_embedded.py` | 原有 55 篇中的文本层抽取（历史脚本） |
 | `scripts/kb_catalog.py` | 重建 `knowledge/catalog.json` / `catalog.md` |
 | `scripts/kb_jinxiang_extract.py` | 《巾箱秘术》11 册抽取（丁部文本层，其余 OCR）；输出 `extracted/bazi/jinxiang_*.txt` |
-| `scripts/kb_validate_full.py` | 全量验收：265 件书、页标记、缺失/页数不符/低覆盖清单（`extracted/bazi/bifa/` 纪要另计） |
+| `scripts/kb_validate_full.py` | 全量验收：313 件书、页标记、缺失/页数不符/低覆盖清单（`extracted/bazi/bifa/` 纪要另计） |
+| `scripts/liuyao_extract.py` | 六爻 48 件抽取：计划/文本层/OCR/清单；OCR 断点续跑（`--stage plan|text|ocr|manifest`；`--id`/`--match`/`--force`） |
+| `scripts/liuyao_docs.mjs` | 王虎应 27 个 .doc 抽取（word-extractor；含 GBK 文本/RTF 伪装 .doc 处理）；输出 `artifacts/liuyao-extract/doc_text/` |
+| `scripts/extract_rtf.ps1` | RTF 伪装 .doc 转文本（Windows RichTextBox，STA） |
 | `scripts/kb_search.py` / `kb_page.py` | 本地全文检索/读页（无外部依赖） |
 | `scripts/ocr_pages.ps1` | Windows.Media.Ocr（zh-Hans-CN）封装 |
 | `scripts/keep_awake.ps1` | 长 OCR 期间阻止系统休眠 |
 
-**全量复跑**：`python scripts/kb_full_extract.py --prepare` → `--run --workers 10`；`node scripts/kb_doc_extract.mjs` 处理 Word；`python scripts/kb_catalog.py` 重建目录；`python scripts/kb_validate_full.py` 验收。**断点**在 `artifacts/knowledge-update/ocr_parts/`；`--force` 会清掉对应输出重做。
+**全量复跑**：`python scripts/kb_full_extract.py --prepare` → `--run --workers 10`；`node scripts/kb_doc_extract.mjs` 处理 Word；六爻：`python scripts/liuyao_extract.py --stage plan` → `node scripts/liuyao_docs.mjs` → `python scripts/liuyao_extract.py --stage text` → 按 `--id` 分路 `--stage ocr` → `--stage manifest`；`python scripts/kb_catalog.py` 重建目录；`python scripts/kb_validate_full.py` 验收。**断点**在 `artifacts/knowledge-update/ocr_parts/` 与 `artifacts/liuyao-extract/`；`--force` 会清掉对应输出重做。
 
 ## 7. 覆盖与质量分层（实话实说）
 
-- **覆盖**：265/265 件书均已抽取；PDF 总 40,914 页，其中 OCR 38,010 页（201 件）、文本层 47 件、Word/文本 17 件。所有 265 件书都能在目录中定位到源文件与抽取文本；另 `extracted/bazi/bifa/` 收现代盲派实战纪要（非古籍，不计入 265 书）。
+- **覆盖**：313/313 件书均已抽取；PDF 总 42,647 页，其中 OCR 39,503 页（209 件）、文本层 49 件、Word/文本 55 件。所有 313 件书都能在目录中定位到源文件与抽取文本；另 `extracted/bazi/bifa/` 收现代盲派实战纪要（非古籍，不计入 313 书）。
+- **六爻专项（2026-12-31）**：48 件（心源 1 + 王虎应 47）；1,733 PDF 页；OCR 1,493 页（心源 428 + 王虎应 1,065）、文本层 240 页、Word/文本 38 件；抽取正文约 405.2 万字。心源 OCR 形近错字多；王虎应 Word/TXT 为整理稿；`liuyao_023` GBK 文本、`liuyao_027` RTF 已分别处理；`liuyao_018` 是论坛问答汇总含网友批评；`liuyao_021` 是刘虹言点评本。**心源/王虎应书载案例只作方法/验证线索，不是独立统计；医疗/法律/投资以专业意见为准。**
 - **巾箱专项**：11 册（10 部 + 李君）1,863 页、约 140.8 万字符；丁部为内嵌文本层（159 页），其余 10 册为两页跨页扫描 OCR；关键诀与关键例已对原页（戊部 p.38/p.44/p.14/p.69/p.24/p.22），其余只作检索线索、未逐字点校。**巾箱不论旺衰、不用「做功」；引用带部+PDF 页，重语转译。**
 - **实战纪要**：`extracted/bazi/bifa/`（现代盲派实战操作层；非古籍；同音字、断句错误较多，只作检索线索/要点参考；关键句以巾箱诀言/案例为准）。要点整理见 `curated/bazi/bazi_shizhan_yaodian.md`。
 - **质量 A：文本层/Word**：原有 40 件 + 新 6 件 PDF 文本层，内容来自出版/电子版可复制文本；13 件 Word（含《紫微斗数精成》Word 全本）为原文文本；质量最高，但仍可能有转换错字。
@@ -145,3 +170,11 @@ $kb = 'E:\AI项目文件\山医命相卜\scripts\kb_search.py'
 - **授权**：案例由命主/分享者提供并同意收入公开知识库（2026-12-31）；对外二次引用建议脱敏；当事人要求可撤下。
 - **用法**：解盘前查同类盘/同类反馈；解盘后按“反馈 → 逐条校验（应验/未应/条件缺项） → 回填案例 → 可通则入札记 → 再决定是否回写总则/技能”的流程更新。
 - **边界**：2027+ 窗口均为待验；孤例不立通则；不做事前神断证明；重语转译；健康/法律/投资以专业意见为准。
+
+## 9. 六爻校读与案例库（`curated/liuyao/`，2026-12-31）
+
+- **定位**：以《六爻心源》（云飛/张贞一，2024；现代教学著作，非古籍）为主读，王虎应资料 47 件为现代实战补足，《增删卜易》/《周易》辞象为文献校真；总则 `curated/liuyao/liuyao_method_hierarchy.md`。
+- **核心差异记录**：①心源反对“先取用神”，主张先格局/验卦/找切入点；本库按心源，把王虎应用神答疑作取用后的细化。②心源“无日破、日冲皆暗动”，与《增删》/工具 `isDayBroken` 冲突；工具标签只作传统提示。③心源批评传统应期，主张推步/直告；传统应期作候选窗口。④心源反对化解/转运；王虎应趋避只作现实风险/环境/行为调整。⑤心源主张摇卦、不取时间/报数；工具时间/报数注明方便法。
+- **案例**：`cases/` 6 个书载案例（心源 4：三象/先验卦/用神两现/应期直告；王虎应 2：理象/墓库）+ 索引 + `shizhan_jiaoyan.md` 校验札记；**书载案例不是独立统计**；本地 `六爻排盘/已反馈卦例` 4 个 TXT 未上传（隐私/授权）。
+- **使用**：`knowledge_search({query:"CASE-LIUYAO", system:"liuyao"})`；`knowledge_read({file:"curated/liuyao/README.md"})`；`knowledge_read({file:"curated/liuyao/liuyaoxinuan_core.md"})`。
+- **边界**：OCR 未逐页点校；心源 2024 年著作不称古法；王虎应资料为现代实战层不称古籍；心源引文页码=PDF 页；王虎应除 `liuyao_021` 外无页，标篇名/小节。

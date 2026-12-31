@@ -192,18 +192,23 @@ bun run build
 
 > 项目已改用 `esbuild` 打包（`src/server.ts` → `dist/server.mjs`，Node 20 目标）；如本机有 Bun，也可继续用 `bun test` 跑单元测试。
 
-### 内置三书库 + 盲派巾箱知识库（`knowledge/`，随仓库分发）
+### 内置三书库 + 盲派巾箱 + 六爻心源知识库（`knowledge/`，随仓库分发）
 
-本仓库自带 `knowledge/`：三书库 **254 件 / 约 5.9 GB 藏书** + **《巾箱秘术》11 册（十部按日干 + 李君《卜易神断》；1,863 页、约 140.8 万字符；李君 2005 年整理本）** + 现代盲派实战纪要（非古籍，`extracted/bazi/bifa/`），共 **265 件书、40,914 页 PDF**（OCR 201 件 / 38,010 页；文本层 47 件；Word/文本 17 件；约 2,349.4 万字符），加 **21 篇校读与案例笔记**（15 篇校读笔记 + 案例库 6 篇）、265 行书目录。任何人 clone 本仓库后，都可通过 MCP 工具 **`knowledge_search`** / **`knowledge_read`** 调用，无需本机安装 Python 或原始 PDF。
+本仓库自带 `knowledge/`：三书库 **254 件 / 约 5.9 GB 藏书** + **《巾箱秘术》11 册（十部按日干 + 李君《卜易神断》；1,863 页、约 140.8 万字符；李君 2005 年整理本）** + **六爻 48 件（《六爻心源》428 页 OCR + 王虎应资料 47 件）** + 现代盲派实战纪要（非古籍，`extracted/bazi/bifa/`），共 **313 件书、42,647 页 PDF**（OCR 209 件 / 39,503 页；文本层 49 件；Word/文本 55 件；约 2,754.6 万字符），加 **35 篇校读与案例笔记**（八字 14 篇含案例库 6；六爻 14 篇含案例库 8；其他 7 篇）、313 行书目录。任何人 clone 本仓库后，都可通过 MCP 工具 **`knowledge_search`** / **`knowledge_read`** 调用，无需本机安装 Python 或原始 PDF。
 
 - **八字断法总纲 v2.1（2026-12-28，先读）**：`knowledge/curated/bazi/bazi_method_hierarchy.md` —— **实战优先**；**核心＝盲派八字（巾箱秘术）**（**字碰字+做功为优先、月令为提纲、十二长生引月令、配偶星引夫妻宫、合化重气不重质**）；**辅助＝《滴天髓》（天干专论/十干体象 + 气势/衰旺/源流/通关）+《拦江网》（现行《穷通宝鉴》题名系统；**用神参考**）两条独立线**；**其余从属**。流程：巾箱主读 → 滴天髓校验 → 拦江网（用神参考）→ 从属参照 → 分歧账本 → 实战案例/反馈校验。**实战为验，巾箱主断，古籍校真；三条轴分开走，分歧留账本。** 巾箱 11 册是 2005 整理本（不称明代古法）；“做功”是盲派实战层核心词（11 册古书文本当前语料 0 次，不冒充古书原文）；“做功为优先”≠“制财源=得财”；“古籍优先”是文献轴（原文>古注>现代注>今译），不是让“更早”推翻主断法脉。
 - **AI 互校**：`knowledge/curated/bazi/ai_cross_review.md`（ChatGPT × Gemini × 组长两轮互校摘要与裁决）；用户 2026-12-28 补充（实战/做功/月令/用神参考/天干/引字/合化气）为最高优先，已写入 v2.1。
 - **巾箱细则**：`knowledge/curated/bazi/jinxiang_zonggang.md`（字碰字、六亲、戊部辰月/申月/酉月诀与实例、丙申运重读）。
 - **实战要点**：`knowledge/curated/bazi/bazi_shizhan_yaodian.md`（字碰字/做功/十二长生/十神组合/六亲/应期/一字一太极）+ 纪要正文 `knowledge/extracted/bazi/bifa/`（现代实战操作层，非古籍；与书冲突以书为准，记分歧账本）。
 - **实战案例库（2026-12-31）**：`knowledge/curated/bazi/cases/`（`README.md` 索引；3 个命例、1 组合盘、`shizhan_jiaoyan.md` 实战校验札记）；经分享者同意；先断—后验—校准；2027+ 窗口待验；可通则回写总则/技能。
-- **ASCII 路径（2026-12-28）**：全书 `extracted_file` 统一为纯 ASCII（`bazi_001.txt`…、`jinxiang_jia/yi/bing/ding/wu/ji/geng/xin/ren/gui/lijun.txt`、`bifa/bifa_01.txt…`），兼容 Windows `tar.exe` 解包与跨宿主；旧的「编号+中文名」路径仍可通过 `knowledge_read` 自动回退读取。
+- **六爻断法总纲 v1.0（2026-12-31，先读）**：`knowledge/curated/liuyao/liuyao_method_hierarchy.md` —— **心源主读**：以云飛（张贞一）《六爻心源》（2024，现代教学著作，非古籍）为核心，三象合一（卦象/爻象/辞象）、先格局/验卦/找切入点再取用（Step 1 只做显性扫描，不下吉凶；Step 2 锁用神；Step 3 病药）、病药定吉凶、旺衰定程度、组合取象、应期推步/直告；**王虎应现代实战补足**（理象、取用变体、分类占、墓库、十二长生、增删评释）；**古籍/周易校辞**（《增删卜易》/`liuyao_cast` 原句）；**三条轴分开、分歧留账、实战验真**。
+- **心源核心/王虎应实战/古籍互校**：`knowledge/curated/liuyao/liuyaoxinuan_core.md`（带 PDF 页原文；含先格局与 p.65/p.97 内部张力、三象局限、推步不可复现、身命自降、六亲类象冲突）；`wanghuying_shizhan.md`（理象/取用/墓库/十二长生/太极裂变边界/一卦多断/分类占/应期/化解边界）；`classics_crosscheck.md`（《增删》日破/月破/旬空/两现/墓库/应期互校；旧 classics 校勘）。
+- **AI 互校（2026-12-31）**：`knowledge/curated/liuyao/ai_cross_review.md`：Gemini 第一轮独立审稿 + 第二轮修订复核（桌面 App；直接复核被拒后以编辑视角成功）；ChatGPT（`gpt-6-luna`）本轮 TIMEOUT/适配器不可用、未交付（如实记录，不编造）；组长逐条采纳/拒绝/待办。
+- **六爻案例/札记（2026-12-31）**：`knowledge/curated/liuyao/cases/`（6 个书载案例：心源 4 + 王虎应 2；索引；`shizhan_jiaoyan.md` 校验札记）；书载案例不是独立统计；本地 `六爻排盘/已反馈卦例` 4 个 TXT 未上传（隐私/授权）。
+- **ASCII 路径（2026-12-28/2026-12-31）**：全书 `extracted_file` 统一为纯 ASCII（`bazi_001.txt`…、`jinxiang_*`、`bifa/bifa_01.txt…`、`liuyao_001.txt…liuyao_048.txt`），兼容 Windows `tar.exe` 解包与跨宿主；旧的「编号+中文名」路径仍可通过 `knowledge_read` 自动回退读取。
 
-- 总入口：`knowledge/README.md`；总目录：`knowledge/catalog.md`；分系统校读索引：`knowledge/curated/{daliuren,ziwei,bazi}/README.md`。
+- 总入口：`knowledge/README.md`；总目录：`knowledge/catalog.md`；分系统校读索引：`knowledge/curated/{daliuren,ziwei,bazi,liuyao}/README.md`。
+- **六爻来源/质量**：`E:/BaiduNetdiskDownload/六爻/六爻心源（云飛）.pdf`（428 页 OCR）+ `【2】王虎应六爻资料全集（48个）/`（实际 47 件：PDF 9、DOC 27、TXT 11）；心源 OCR 形近错字多、未逐页校对；王虎应 DOC/TXT 为整理稿，除 `liuyao_021` 外无可靠 PDF 页；`liuyao_018` 是论坛问答含网友批评；`liuyao_021` 是刘虹言点评本。
 - **OCR 质量**：现代横排书可读；繁体竖排、古刻本、手稿的 raw OCR 错字/串行较多，**只作检索线索，逐字引用前回看原书页或校读笔记**。详见 `knowledge/README.md`。
 - **来源与版权**：`knowledge/` 的 OCR/全文来自研究者自备藏书，原书版权归原作者/出版社所有，仅供研习与检索；若权利人提出异议，请联系删除。插件代码（MIT）与书籍内容版权分开。
 

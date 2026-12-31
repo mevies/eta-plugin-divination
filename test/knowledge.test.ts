@@ -7,7 +7,7 @@ const ROOT = resolve(import.meta.dir, "..");
 const KB = join(ROOT, "knowledge");
 
 describe("bundled three-library knowledge corpus", () => {
-  test("all 265 catalog entries are extracted and present in the repo", () => {
+  test("all 313 catalog entries are extracted and present in the repo", () => {
     const catalogPath = join(KB, "catalog.json");
     expect(existsSync(catalogPath)).toBe(true);
     const catalog = JSON.parse(readFileSync(catalogPath, "utf8")) as {
@@ -16,7 +16,7 @@ describe("bundled three-library knowledge corpus", () => {
       extracted_file: string;
       pages?: number;
     }[];
-    expect(catalog.length).toBe(265);
+    expect(catalog.length).toBe(313);
     expect(catalog.filter((r) => r.status === "catalog-only").length).toBe(0);
     for (const row of catalog) {
       expect(row.extracted_file.length).toBeGreaterThan(0);
@@ -84,6 +84,39 @@ describe("bundled three-library knowledge corpus", () => {
     const page = readKnowledge({ file: pageHit!.file, page: pageHit!.page!, maxChars: 4000 }, ROOT);
     expect(page.page).toBe(pageHit!.page);
     expect(page.text).toContain("能知衰旺之真机");
+  });
+
+  test("LiuYao corpus: 六爻心源 is searchable and curated LiuYao notes are readable", () => {
+    const catalog = JSON.parse(readFileSync(join(KB, "catalog.json"), "utf8")) as {
+      system: string;
+      title: string;
+      extracted_file: string;
+    }[];
+    expect(catalog.filter((r) => r.system === "liuyao").length).toBe(48);
+    expect(catalog.some((r) => r.title === "六爻心源（云飛）" && r.extracted_file === "extracted/liuyao/liuyao_001.txt")).toBe(true);
+
+    const found = searchKnowledge({ query: "爻象定真", system: "liuyao", book: "liuyao_001", limit: 10 }, ROOT);
+    expect(found.count).toBeGreaterThan(0);
+    const hit = found.results.find((r) => r.page != null);
+    expect(hit).toBeDefined();
+    const page = readKnowledge({ file: hit!.file, page: hit!.page!, maxChars: 4000 }, ROOT);
+    expect(page.system).toBe("liuyao");
+    expect(page.text).toContain("爻象定真");
+
+    const sanxiang = searchKnowledge({ query: "三象合一", system: "liuyao", book: "liuyao_001", limit: 10 }, ROOT);
+    expect(sanxiang.count).toBeGreaterThan(0);
+    const wang = searchKnowledge({ query: "理象", system: "liuyao", book: "liuyao_033", limit: 10 }, ROOT);
+    expect(wang.count).toBeGreaterThan(0);
+    expect(wang.results.some((r) => r.file === "extracted/liuyao/liuyao_033.txt")).toBe(true);
+
+    const core = readKnowledge({ file: "curated/liuyao/liuyaoxinuan_core.md" }, ROOT);
+    expect(core.system).toBe("liuyao");
+    expect(core.text).toContain("三象合一");
+    const hierarchy = readKnowledge({ file: "curated/liuyao/liuyao_method_hierarchy.md" }, ROOT);
+    expect(hierarchy.text).toContain("心源主读");
+    expect(hierarchy.text).toContain("先格局");
+    const cross = readKnowledge({ file: "curated/liuyao/classics_crosscheck.md" }, ROOT);
+    expect(cross.text).toContain("增删卜易");
   });
 
   test("knowledge_read supports curated notes and rejects path traversal", () => {

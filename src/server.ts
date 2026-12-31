@@ -496,14 +496,14 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
   },
   {
     name: "knowledge_search",
-    title: "三书库知识库全文检索",
+    title: "命理知识库全文检索",
     description:
-      "在随插件分发的知识库（knowledge/，含三书库 254 件与《巾箱秘术》11 册，共 265 件书的 OCR/全文、21 篇校读/案例笔记、盲派实战纪要）中按关键词或正则检索。返回文件、PDF 页、行号与上下文片段；用于引用原书原文、查找课例/格局/命例。OCR 为原始识别，逐字引用前用 knowledge_read 查看上下文或回看校读笔记。",
+      "在随插件分发的知识库（knowledge/，含三书库 254 件、《巾箱秘术》11 册与六爻 48 件〔《六爻心源》+王虎应资料〕，共 313 件书的 OCR/全文、校读/案例笔记、实战纪要）中按关键词或正则检索。返回文件、PDF 页、行号与上下文片段；用于引用原书原文、查找课例/卦例/格局/命例。OCR 为原始识别，逐字引用前用 knowledge_read 查看上下文或回看校读笔记。六爻以《六爻心源》为核心、王虎应资料为现代实战辅助。",
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "检索关键词；regex=true 时为 JavaScript 正则" },
-        system: { type: "string", enum: ["all", "daliuren", "ziwei", "bazi"], default: "all" },
+        system: { type: "string", enum: ["all", "daliuren", "ziwei", "bazi", "liuyao"], default: "all" },
         book: { type: "string", description: "可选书名/文件名过滤（子串匹配）" },
         limit: { type: "integer", minimum: 1, maximum: 20, default: 8 },
         context: { type: "integer", minimum: 20, maximum: 600, default: 140, description: "命中前后保留的上下文字符数" },
@@ -516,7 +516,7 @@ export const DIVINATION_TOOLS: readonly Tool[] = [
     name: "knowledge_read",
     title: "读取知识库页面或笔记",
     description:
-      "读取 knowledge/ 下某个文件的内容。传 page 时只返回该 PDF 页的 OCR/原文（页标记 === PDF p.N ===）；不传则返回文件开头，最多 maxChars 字符。file 必须是 knowledge/ 下相对路径（如 extracted/bazi/xxx.txt 或 curated/daliuren/rngui_core.md）。",
+      "读取 knowledge/ 下某个文件的内容。传 page 时只返回该 PDF 页的 OCR/原文（页标记 === PDF p.N ===）；不传则返回文件开头，最多 maxChars 字符。file 必须是 knowledge/ 下相对路径（如 extracted/liuyao/liuyao_001.txt 或 curated/liuyao/liuyaoxinuan_core.md）。",
     inputSchema: {
       type: "object",
       properties: {
@@ -1009,7 +1009,7 @@ export function createDivinationMcpServer(
   const server = new Server(
     {
       name: "divination",
-    version: "0.5.1",
+version: "0.6.0",
     },
     {
       capabilities: {
