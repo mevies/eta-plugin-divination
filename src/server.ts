@@ -1141,7 +1141,7 @@ export function createDivinationMcpServer(
   const server = new Server(
     {
       name: "divination",
-version: "0.7.0",
+      version: "0.8.0",
     },
     {
       capabilities: {

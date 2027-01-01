@@ -1,7 +1,7 @@
 # Eta 独立插件方案：六爻与紫微斗数排盘 + 每日自动化（`eta-plugin-divination`）
 
 > 版本：v1.0（架构与接口冻结版）  
-> **2026-12-31 增补**：本文件是早期架构草案，部分工具/系统数量已过时。现行插件为 **0.7.0**：五套体系（八字、六爻、梅花、紫微、大六壬）、9 个 MCP 工具、5 套技能；梅花主参考《皇极观物心易》（现代整理本），工具 `meihua_cast` 只做通行梅花体用排盘 + 原书原文索引，本书先天策数/后天轨数/测字未入引擎。现行说明以仓库 `README.md`、`AGENTS.md`、`knowledge/curated/meihua/` 为准。  
+> **2027-01-01 增补**：本文件是早期架构草案，部分工具/系统数量已过时。现行插件为 **0.8.0**：五套体系（八字、六爻、梅花、紫微、大六壬）、9 个 MCP 工具、5 套技能；梅花主参考《皇极观物心易》（现代整理本），工具 `meihua_cast` 只做通行梅花体用排盘 + 原书原文索引，本书先天策数/后天轨数/测字未入引擎。八字盲派实战纪要已续至 67 讲（六亲/神煞/案例），要点见 `knowledge/curated/bazi/bazi_shizhan_yaodian.md`。现行说明以仓库 `README.md`、`AGENTS.md`、`knowledge/curated/meihua/` 为准。  
 > 目标目录：`E:\work\eta-plugin-divination`  
 > 适用宿主：Eta（兼容 Agent Plugin Spec 1.0.0、Claude Code / Cursor 插件规范）  
 > 核心原则：**100% 确定性算法排盘 + 单轮 LLM 结构化解盘 + 零侵入 `eta` 主仓库**
