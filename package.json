@@ -1,6 +1,6 @@
 {
   "name": "eta-plugin-divination",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Deterministic BaZi, LiuYao (Jingfang Najia), MeiHua (body/use), ZiWei DouShu & Da Liu Ren MCP plugin with a bundled three-library knowledge corpus plus the Jinxiang Mizhu (巾箱秘术) BaZi zonggang, LiuYao Xinyuan (六爻心源) + Wang Huying corpus, and Huangji Guanwu Xinyi (皇极观物心易) as the MeiHua main reference for Eta / DSH",
   "type": "module",
   "private": true,

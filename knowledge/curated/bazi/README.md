@@ -14,7 +14,7 @@
 
 ## 1. 本次新增
 
-`E:/BaiduNetdiskDownload/四柱八字书籍/` 共 **36 件，约 2.07 GB，12,189 页 PDF**，本次已全部 OCR 入 `knowledge/extracted/bazi/`（原有 11 部核心典籍约 4,272 页 + 新收 25 件约 7,917 页），并配 3 篇校读笔记；2026-12-28 又增 `bazi_method_hierarchy.md`（总则 v2.1）、`jinxiang_zonggang.md`（巾箱细则）、`bazi_shizhan_yaodian.md`（实战要点）与纪要正文 `extracted/bazi/bifa/`；2027-01-01 纪要续至 **67 讲**（六亲断法之二、神煞详解五讲、案例详解之二十五），实战要点同步增补“六亲续法/神煞/案例示范”。旧版 `classics.md` 只有 18 KB 的“纲要+部分原文”；本次补到 **原书可检索、关键篇目可回查、错误引文可纠正**。
+`E:/BaiduNetdiskDownload/四柱八字书籍/` 共 **36 件，约 2.07 GB，12,189 页 PDF**，本次已全部 OCR 入 `knowledge/extracted/bazi/`（原有 11 部核心典籍约 4,272 页 + 新收 25 件约 7,917 页），并配 3 篇校读笔记；2026-12-28 又增 `bazi_method_hierarchy.md`（总则 v2.1）、`jinxiang_zonggang.md`（巾箱细则）、`bazi_shizhan_yaodian.md`（实战要点）与纪要正文 `extracted/bazi/bifa/`；2027-01-01 纪要续至 **67 讲**（六亲断法之二、神煞详解五讲、案例详解之二十五），并新增重点文档 `yinzifa_zuogong_shiershengzhang.md`（十二长生引字×做功×神煞灵活用法）。旧版 `classics.md` 只有 18 KB 的“纲要+部分原文”；本次补到 **原书可检索、关键篇目可回查、错误引文可纠正**。
 
 ### 校读笔记（先读）
 
@@ -23,12 +23,13 @@
 | [bazi_method_hierarchy.md](bazi_method_hierarchy.md) | **总则 v2.1（先读）**：实战优先；三层分工；方法/文献/实战三轴；字碰字+做功、月令提纲、引字/十二长生、合化重气；证据类别；断盘流程；冲突裁决；去芜存真验收；实战要点索引；术语边界；分歧账本 | **八字第一读本**；从此按此流程断 |
 | [jinxiang_zonggang.md](jinxiang_zonggang.md) | 巾箱细则：字碰字断法、六亲、戊部辰月/申月/酉月诀与实例、丙申运重读 | 核心主读的细则与案例库 |
 | [bazi_shizhan_yaodian.md](bazi_shizhan_yaodian.md) | 盲派实战要点：字碰字/做功、藏干、十二长生、五合/勾合、地支作用、食伤生财、枭神夺食、六亲（含百变六亲/暗引）、神煞（天罗地网/亡神劫煞/红鸾天喜/红艳/桃花/将军箭/孤鸾/孤寡/贵人）、应期、一字一太极、断运歌、十二长生断排行、案例示范、与巾箱书互校 | 现代实战操作层；操作法/取象/案例验证索引 |
+| [yinzifa_zuogong_shiershengzhang.md](yinzifa_zuogong_shiershengzhang.md) | **重点**：十二长生表/状态义；引字法（财星在月上→引年/月/日/时）；财星×神煞；财星×做功；操作模板；课程示例（61/62） | 灵活用法/财星引四宫/神煞与做功合参；现代实战层 |
 | [ai_cross_review.md](ai_cross_review.md) | ChatGPT × Gemini × 组长两轮互校摘要与裁决（v2.1：用户补充覆盖项） | 方法论审计与分歧留档；知道哪些被采纳/改判/不采纳 |
 | [ditiansui_chanwei_notes.md](ditiansui_chanwei_notes.md) | 《滴天髓阐微》任铁樵注：**衰旺、中和、月令、生时、源流、通关、寒暖燥湿、隐显、众寡** 原文 + 白话；含“得时失令是死法”“通根比干多重要”“旺极不可损”等 | 真正用来定旺衰/取气势/看源流的章节 |
 | [ziping_zhenquan_notes.md](ziping_zhenquan_notes.md) | 《子平真诠评注》徐乐吾评：**用神专求月令、取用五法（补病药）、成败救应、相神紧要** | 修正旧版“取用四法”；补上“相神/救应” |
 | [qiongtong_baojian_verification.md](qiongtong_baojian_verification.md) | 《穷通宝鉴》调候表抽查（甲寅、戊辰、庚酉、癸酉）原文对照；指出全表尚未逐条点校 | 防止把旧速查表当“原文点校版” |
 
-> 本目录另含 `README.md`（本文件）与 `cases/` 案例库；共 14 个 md（其中案例库 6 篇）。
+> 本目录另含 `README.md`（本文件）与 `cases/` 案例库；共 15 个 md（其中案例库 6 篇）。
 
 ### 实战案例库（`cases/`）
 
